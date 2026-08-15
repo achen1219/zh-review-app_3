@@ -261,6 +261,7 @@
 
     .study-fields { display: grid; gap: 8px; font-weight: 800; }
     .study-line span { color: var(--muted); margin-right: 6px; }
+    .study-en strong { color: var(--blue); font-family: var(--font-ui); font-style: italic; }
     .phrase-group { margin-top: 8px; }
     .phrase-group h3 { margin: 0 0 6px; font-size: 1rem; color: var(--blue); }
     .phrase-group ul { margin: 0; padding-left: 20px; }
@@ -1003,6 +1004,7 @@
               <div class="study-line"><span>注音：</span><strong id="studyBopomofo"></strong></div>
               <div class="study-line"><span>部首：</span><strong id="studyRadical"></strong></div>
               <div class="study-line"><span>定義：</span><strong id="studyDefinition" class="zhuyin-text"></strong></div>
+              <div class="study-line study-en"><span>English：</span><strong id="studyEnglish"></strong></div>
               <div id="studyPhrases"></div>
             </div>
           </div>
@@ -1201,6 +1203,7 @@
           <div class="study-line"><span>注音：</span><strong id="missedBopomofo"></strong></div>
           <div class="study-line"><span>部首：</span><strong id="missedRadical"></strong></div>
           <div class="study-line"><span>定義：</span><strong id="missedDef" class="zhuyin-text"></strong></div>
+          <div class="study-line study-en"><span>English：</span><strong id="missedEnglish"></strong></div>
           <div id="missedPhrases"></div>
         </div>
       </div>
@@ -1342,6 +1345,7 @@
       studyBopomofo:   document.querySelector("#studyBopomofo"),
       studyRadical:    document.querySelector("#studyRadical"),
       studyDefinition: document.querySelector("#studyDefinition"),
+      studyEnglish:    document.querySelector("#studyEnglish"),
       studyPhrases:    document.querySelector("#studyPhrases"),
       prevCard:        document.querySelector("#prevCard"),
       nextCard:        document.querySelector("#nextCard"),
@@ -1374,6 +1378,7 @@
       missedBopomofo:  document.querySelector("#missedBopomofo"),
       missedRadical:   document.querySelector("#missedRadical"),
       missedDef:       document.querySelector("#missedDef"),
+      missedEnglish:   document.querySelector("#missedEnglish"),
       missedPhrases:   document.querySelector("#missedPhrases"),
       penaltyOverlay:  document.querySelector("#penaltyOverlay"),
       penaltyIconBig:  document.querySelector("#penaltyIconBig"),
@@ -1766,6 +1771,8 @@
       el.missedBopomofo.textContent = entry.bopomofo   || "";
       el.missedRadical.textContent  = entry.radical    || "";
       el.missedDef.textContent      = entry.definition || "";
+      el.missedEnglish.textContent  = entry.en || "";
+      el.missedEnglish.closest(".study-en").hidden = !entry.en;
       const groups = {};
       (entry.phrases || []).forEach(p => {
         const len = Math.min([...p.word].length, 4);
@@ -1881,6 +1888,8 @@
       el.studyBopomofo.textContent     = item.bopomofo   || "";
       el.studyRadical.textContent      = item.radical    || "";
       el.studyDefinition.textContent   = item.definition || "";
+      el.studyEnglish.textContent      = item.en || "";
+      el.studyEnglish.closest(".study-en").hidden = !item.en;
       const groups = {};
       (item.phrases || []).forEach(p => {
         const len = Math.min([...p.word].length, 4);
