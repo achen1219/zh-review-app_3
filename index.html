@@ -2772,6 +2772,7 @@
           _matchSelectedChip = null; _matchSelectedChar = null; _matchSelectedSide = null;
           state.streak = 0;
           recordQuestion("wrong", 0);
+          hurtPets();
           updateUi();
           setTimeout(() => {
             aChip.classList.remove("wrong");
@@ -2870,6 +2871,7 @@
       state.bubbleLives -= 1;
       state.streak = 0;
       recordQuestion("wrong", 0);
+      hurtPets();
       updateUi();
       setFeedback(`${reason}：「${state.current.answer}」。剩 ${state.bubbleLives} 次機會。`, "wrong");
       if (state.bubbleLives <= 0) endBubbleRound();
@@ -2974,6 +2976,7 @@
       state.locked = true;
       state.streak = 0;
       recordQuestion("wrong", 0);
+      hurtPets();
       revealCorrectAnswer();
       updateUi();
       const charToReview = state.current.answerChar || state.current.answer;
@@ -3010,7 +3013,8 @@
        Pets get hungry, bored and dirty as real time passes, not per question (it used to drop
        every stat by 1 on every answer, so a full pet emptied in minutes of 泡泡快打). From 100:
        hunger and happiness last about 4 days, cleanliness about 5½. Each correct answer cheers
-       all her pets up (+1 happy), so practising keeps them happy; food and baths are bought. */
+       all her pets up (+1 happy); each wrong answer (a question missed twice, a wrong match, a
+       missed bubble) costs every pet 1 hunger, 1 happy and 1 clean. Food and baths are bought. */
     const PET_DECAY_PER_HOUR = { hunger: 1, happy: 1, clean: 0.75 };
 
     function decayPets(now = Date.now()) {
@@ -3023,6 +3027,16 @@
       });
       state.petTickAt = now;
       state.stats = state.petStats[state.inventory.pet] || state.stats;
+    }
+
+    function hurtPets() {
+      decayPets();
+      state.inventory.ownedPets.forEach(pet => {
+        const s = state.petStats[pet] ||= { hunger:55, happy:55, clean:55 };
+        for (const k of ["hunger", "happy", "clean"]) s[k] = Math.max(0, s[k] - 1);
+      });
+      state.stats = state.petStats[state.inventory.pet] || state.stats;
+      saveProgress();
     }
 
     function cheerPets() {
