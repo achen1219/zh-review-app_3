@@ -41,7 +41,26 @@ icons/              App icons
 fonts/              ToneOZ zhuyin font (WOFF2)
 schedule.json       Source data used to generate game-data.js (not loaded by the app)
 tzdict.json         Source dictionary used to generate game-data.js (not loaded by the app)
+curriculum-g5a.json 康軒國語五上 lessons 1-14 生字, from the publisher's 生字表
+kid-definitions.json Kid-friendly definitions + English for those 260 characters
+card-images.js      Character -> picture map for the study cards (written by card-art/slice.py)
+images/cards/       Study-card pictures, 512px WebP, named by code point (u62d4.webp = 拔)
+card-art/           How the pictures are made (see below)
 ```
+
+## Study-card pictures
+
+Each 生字卡 can show a picture that explains the character. A card without a picture
+looks exactly as before, so pictures can be added a few at a time.
+
+1. `card-art/scenes.json` holds one scene per character (pairs like 珊瑚 share one).
+   `py card-art/build_prompts.py` groups them six per ChatGPT request and writes
+   `card-art/prompts.html` (also online at `/card-art/prompts.html`) with copy buttons.
+2. Paste a sheet's prompt into ChatGPT, download the 3 × 2 grid it draws, and save it in
+   `card-art/inbox/` as `sheet-NN.png` (or `拔.png` for a single redo).
+3. `py card-art/slice.py` finds the gutters, cuts the panels, saves them to `images/cards/`,
+   rebuilds `card-images.js`, and writes labelled contact sheets to `card-art/review/` so
+   every picture can be checked against its character before it is pushed.
 
 ## Development
 

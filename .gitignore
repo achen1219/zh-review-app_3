@@ -1,0 +1,6 @@
+# Card-picture workflow: raw ChatGPT downloads and review contact sheets stay local.
+# Only the cut, compressed pictures in images/cards/ are published.
+card-art/inbox/
+card-art/originals/
+card-art/review/
+.claude/

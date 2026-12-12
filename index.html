@@ -234,11 +234,34 @@
     }
 
     .study-card {
-      display: grid; grid-template-columns: 130px 1fr;
+      display: grid; grid-template-columns: auto 1fr;
       gap: 18px; padding: 18px;
       border: 1px solid var(--line); border-radius: var(--r);
       background: #ffffff;
       box-shadow: var(--shadow-sm);
+    }
+
+    /* Character + its picture. The picture only appears when one exists. */
+    .study-visual { display: flex; flex-direction: column; gap: 12px; width: 130px; }
+    .study-card.has-art .study-visual { width: 240px; }
+    .modal-box .study-card.has-art .study-visual { width: 180px; }
+
+    .study-art {
+      margin: 0; aspect-ratio: 1; overflow: hidden; cursor: zoom-in;
+      border-radius: var(--r-sm); border: 1px solid #ddd6fe;
+      background: linear-gradient(160deg, #faf5ff, #f0fdfa);
+      box-shadow: var(--shadow-sm);
+    }
+    .study-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .art-zoom {
+      position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center;
+      padding: 20px; background: rgba(15,23,42,.6); cursor: zoom-out;
+      animation: overlayIn .2s ease;
+    }
+    .art-zoom img {
+      width: min(560px, 92vw); aspect-ratio: 1; object-fit: cover;
+      border-radius: var(--r-lg); box-shadow: var(--shadow-lg); background: #fff;
     }
 
     .study-char {
@@ -941,6 +964,11 @@
       main { grid-template-columns: 1fr; }
       .answers, .shop { grid-template-columns: 1fr 1fr; }
       .study-card { grid-template-columns: 1fr; }
+      .study-visual, .study-card.has-art .study-visual,
+      .modal-box .study-card.has-art .study-visual { width: auto; flex-direction: row; align-items: stretch; }
+      .study-visual .study-char { flex: 1 1 0; }
+      .study-card.has-art .study-visual .study-char { min-height: 0; max-width: 300px; }
+      .study-art { flex: 1 1 0; max-width: 300px; }
       .parent-grid { grid-template-columns: 1fr 1fr; }
       .history-row { grid-template-columns: 1fr 1fr; }
     }
@@ -998,8 +1026,11 @@
             <span id="reviewProgress">生字卡 1 / 1</span>
             <span>先看完今天的生字卡，才可以開始遊戲。</span>
           </div>
-          <div class="study-card zhuyin-text">
-            <div id="studyChar" class="study-char zhuyin-text">字</div>
+          <div id="studyCard" class="study-card zhuyin-text">
+            <div class="study-visual">
+              <div id="studyChar" class="study-char zhuyin-text">字</div>
+              <figure id="studyArtBox" class="study-art" hidden><img id="studyArt" alt="" decoding="async"></figure>
+            </div>
             <div class="study-fields">
               <div class="study-line"><span>注音：</span><strong id="studyBopomofo"></strong></div>
               <div class="study-line"><span>部首：</span><strong id="studyRadical"></strong></div>
@@ -1197,8 +1228,11 @@
         <span id="missedProgress"></span>
         <div id="missedCountdown" class="countdown-ring">10</div>
       </div>
-      <div class="study-card zhuyin-text" style="margin-bottom:14px">
-        <div id="missedChar" class="study-char zhuyin-text">字</div>
+      <div id="missedCard" class="study-card zhuyin-text" style="margin-bottom:14px">
+        <div class="study-visual">
+          <div id="missedChar" class="study-char zhuyin-text">字</div>
+          <figure id="missedArtBox" class="study-art" hidden><img id="missedArt" alt="" decoding="async"></figure>
+        </div>
         <div class="study-fields">
           <div class="study-line"><span>注音：</span><strong id="missedBopomofo"></strong></div>
           <div class="study-line"><span>部首：</span><strong id="missedRadical"></strong></div>
@@ -1271,6 +1305,7 @@
 
   <script src="game-data.js"></script>
   <script src="confusable-data.js"></script>
+  <script src="card-images.js"></script>
   <script>
     const DATA = window.ZH_REVIEW_DATA;
 
@@ -1346,6 +1381,9 @@
       studyRadical:    document.querySelector("#studyRadical"),
       studyDefinition: document.querySelector("#studyDefinition"),
       studyEnglish:    document.querySelector("#studyEnglish"),
+      studyCard:       document.querySelector("#studyCard"),
+      studyArtBox:     document.querySelector("#studyArtBox"),
+      studyArt:        document.querySelector("#studyArt"),
       studyPhrases:    document.querySelector("#studyPhrases"),
       prevCard:        document.querySelector("#prevCard"),
       nextCard:        document.querySelector("#nextCard"),
@@ -1379,6 +1417,9 @@
       missedRadical:   document.querySelector("#missedRadical"),
       missedDef:       document.querySelector("#missedDef"),
       missedEnglish:   document.querySelector("#missedEnglish"),
+      missedCard:      document.querySelector("#missedCard"),
+      missedArtBox:    document.querySelector("#missedArtBox"),
+      missedArt:       document.querySelector("#missedArt"),
       missedPhrases:   document.querySelector("#missedPhrases"),
       penaltyOverlay:  document.querySelector("#penaltyOverlay"),
       penaltyIconBig:  document.querySelector("#penaltyIconBig"),
@@ -1773,6 +1814,7 @@
       el.missedDef.textContent      = entry.definition || "";
       el.missedEnglish.textContent  = entry.en || "";
       el.missedEnglish.closest(".study-en").hidden = !entry.en;
+      showCardArt(el.missedCard, el.missedArtBox, el.missedArt, char);
       const groups = {};
       (entry.phrases || []).forEach(p => {
         const len = Math.min([...p.word].length, 4);
@@ -1879,6 +1921,35 @@
       if (!locked) pickQuestion();
     }
 
+    /* ── Card pictures (card-images.js) ────────────────── */
+    const CARD_ART = window.CARD_IMAGES || {};
+
+    function showCardArt(card, box, img, ch) {
+      const src = CARD_ART[ch];
+      card.classList.toggle("has-art", !!src);
+      box.hidden = !src;
+      if (src) { img.src = src; img.alt = `${ch} 的插圖`; }
+      else { img.removeAttribute("src"); img.alt = ""; }
+    }
+
+    // Tap a picture to see it big; tap again (or Esc) to close.
+    document.addEventListener("click", e => {
+      const box = e.target.closest(".study-art");
+      if (box) {
+        const z = document.createElement("div");
+        const big = document.createElement("img");
+        z.className = "art-zoom";
+        big.src = box.querySelector("img").src;
+        big.alt = box.querySelector("img").alt;
+        z.append(big);
+        z.addEventListener("click", () => z.remove());
+        document.body.append(z);
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.querySelectorAll(".art-zoom").forEach(z => z.remove());
+    });
+
     /* ── Review card ──────────────────────────────────── */
     function renderReviewCard() {
       const item = state.words[state.reviewIndex] || state.words[0];
@@ -1890,6 +1961,9 @@
       el.studyDefinition.textContent   = item.definition || "";
       el.studyEnglish.textContent      = item.en || "";
       el.studyEnglish.closest(".study-en").hidden = !item.en;
+      showCardArt(el.studyCard, el.studyArtBox, el.studyArt, item.char);
+      const next = state.words[state.reviewIndex + 1];          // warm up the next picture
+      if (next && CARD_ART[next.char]) new Image().src = CARD_ART[next.char];
       const groups = {};
       (item.phrases || []).forEach(p => {
         const len = Math.min([...p.word].length, 4);
