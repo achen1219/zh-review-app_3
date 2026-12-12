@@ -4,3 +4,8 @@ card-art/inbox/
 card-art/originals/
 card-art/review/
 .claude/
+
+# Practice-data build: raw publisher text extracts and proof-reading crops stay local
+practice-src/src-text/
+practice-src/proof/
+practice-src/__pycache__/

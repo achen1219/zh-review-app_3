@@ -48,6 +48,28 @@ images/cards/       Study-card pictures, 512px WebP, named by code point (u62d4.
 card-art/           How the pictures are made (see below)
 ```
 
+## Practice material (practice-data.js)
+
+Review is about understanding each character, not the lesson's article. For every 生字 the
+app has words, an everyday example sentence, other readings (多音字) and look-alike characters,
+all assembled (not invented) by `practice-src/`:
+
+| Script | Does |
+|---|---|
+| `doc2txt.py` | reads the publisher's old `.doc` files without Word |
+| `parse_ziyin.py` | 康軒《字音字形》 → look-alike groups + readings (`ziyin.json`); readings proof-read against the printed zhuyin with `verify_ziyin.py` |
+| `build_practice.py` | words from the lesson-prep 生字語詞表 (課文 quotes stripped; publisher words as a placeholder for lessons without a table), sentences from 康軒《生字詞語解釋》, senses from 《生字解釋》 → `practice-data.js` |
+| `apply_cards.py` | applies `kid-definitions.json` (kid definition, English, corrected readings) to `game-data.js` |
+| `verify_cards.py` | proof sheets of every card reading against the printed 生字表 |
+| `stamp_versions.py` | adds `?v=<hash>` to the data `<script>` tags so browsers reload changed data |
+
+After a new lesson's 生字語詞表 exists: `py practice-src/build_practice.py` then
+`py practice-src/stamp_versions.py`.
+
+The zhuyin web font only knows each character's default reading; characters whose lesson
+reading differs (`FONT_READING_FIX` in index.html: 縱 ㄗㄨㄥ, 禁 ㄐㄧㄣ) are drawn in the
+plain font with the correct zhuyin beside them.
+
 ## Study-card pictures
 
 Each 生字卡 can show a picture that explains the character. A card without a picture

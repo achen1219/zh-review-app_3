@@ -1,12 +1,10 @@
 {
   "_meta": {
-    "purpose": "Kid-friendly (US 5th-grade heritage learner) simplified Chinese definitions + English glosses for the 260 characters of 康軒國語五上 lessons 1-14. Meanings anchored to 教育部國語辭典簡編本; language simplified. Applied to game-data.js entries[].definition and entries[].en.",
-    "bopomofo_fixes": "6 readings corrected against the printed 生字表 (dictionary had grabbed a cross-reference/rare reading): 陶 ㄊㄠˊ, 罷 ㄅㄚˋ, 傍 ㄅㄤ, 稱 ㄔㄥ, 降 ㄐㄧㄤˋ, 魄 ㄆㄛˋ.",
-    "created": "2026-08-15"
+      "purpose": "Kid-friendly (US 5th-grade heritage learner) simplified Chinese definitions + English glosses for the 260 characters of 康軒國語五上 lessons 1-14. Meanings anchored to 教育部國語辭典簡編本; language simplified. Applied to game-data.js entries[].definition and entries[].en.",
+      "bopomofo_fixes": "10 readings corrected against the printed 生字表: 陶 ㄊㄠˊ, 罷 ㄅㄚˋ, 傍 ㄅㄤ, 稱 ㄔㄥ, 降 ㄐㄧㄤˋ, 魄 ㄆㄛˋ (2026-08-15); 縱 ㄗㄨㄥ, 禁 ㄐㄧㄣ, 署 ㄕㄨˇ, 棲 ㄑㄧ (2026-12-12, full proof-sheet recheck of all 260 in practice-src/proof/cards-*.png).",
+      "created": "2026-08-15"
   },
-  "bopomofo_fixes": {
-    "陶": "ㄊㄠˊ", "罷": "ㄅㄚˋ", "傍": "ㄅㄤ", "稱": "ㄔㄥ", "降": "ㄐㄧㄤˋ", "魄": "ㄆㄛˋ"
-  },
+  "bopomofo_fixes": {"陶": "ㄊㄠˊ", "罷": "ㄅㄚˋ", "傍": "ㄅㄤ", "稱": "ㄔㄥ", "降": "ㄐㄧㄤˋ", "魄": "ㄆㄛˋ", "縱": "ㄗㄨㄥ", "禁": "ㄐㄧㄣ", "署": "ㄕㄨˇ", "棲": "ㄑㄧ"},
   "cards": {
     "拔": {"def": "用力把插著或長著的東西抽出來。", "en": "to pull out; to pluck"},
     "梁": {"def": "架在牆或柱子上、用來撐住屋頂的橫木；也指橋。", "en": "beam; bridge"},
@@ -36,7 +34,7 @@
     "愁": {"def": "心裡煩惱、擔心。", "en": "worried; sorrow"},
     "巒": {"def": "一座接一座、連綿不斷的山。", "en": "a range of hills"},
     "碧": {"def": "像玉一樣的青綠色。", "en": "green-blue; jade-green"},
-    "縱": {"def": "放開、不管，任由它去。（放縱）", "en": "to let loose; to indulge"},
+    "縱": {"def": "直的、南北方向的，跟「橫」相反。（縱谷：長長的山谷）", "en": "lengthwise; north–south (縱谷 = a long valley)"},
     "臍": {"def": "肚子中間的肚臍。", "en": "navel; belly button"},
     "埂": {"def": "田地之間可以走人的小土路，就是田埂。", "en": "a raised path between fields"},
     "殘": {"def": "凶惡、狠毒；也指缺了一塊、不完整。", "en": "cruel; incomplete"},
@@ -62,7 +60,7 @@
     "聚": {"def": "把分散的人或東西集合在一起。", "en": "to gather; to come together"},
     "拯": {"def": "救助、把人救出來。", "en": "to rescue; to save"},
     "振": {"def": "奮起、抖動，讓精神提起來。", "en": "to rouse; to shake"},
-    "禁": {"def": "不准、阻止。", "en": "to forbid; to prohibit"},
+    "禁": {"def": "忍住、受得住。「不禁」就是忍不住。", "en": "to hold back; 不禁 = can't help it"},
     "卯": {"def": "地支的第四位；卯時是早上五點到七點。", "en": "the 4th Earthly Branch; 5–7 a.m."},
     "亨": {"def": "順利、通達。（萬事亨通）", "en": "smooth; going well"},
     "宣": {"def": "公開說出來、傳播出去。", "en": "to announce; to proclaim"},
@@ -147,7 +145,7 @@
     "腕": {"def": "手掌和手臂相連的地方，就是手腕。", "en": "wrist"},
 
     "陸": {"def": "高出水面的大塊土地，就是陸地。", "en": "land; continent"},
-    "署": {"def": "簽名、題字（簽署）；也指辦公的機關。", "en": "to sign; a government office"},
+    "署": {"def": "政府辦公事的地方，像「太空總署」。", "en": "a government office (太空總署 = a space agency)"},
     "斤": {"def": "重量的單位（一臺斤是六百公克）。", "en": "a catty (unit of weight)"},
     "碑": {"def": "立在地上、刻著字的石頭，就是石碑。", "en": "a stone tablet; monument"},
     "距": {"def": "兩個地方隔開的長度，就是距離。", "en": "distance; to be apart"},

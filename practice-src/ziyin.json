@@ -1,0 +1,5201 @@
+{
+ "L1": [
+  {
+   "members": [
+    {
+     "char": "拔",
+     "readings": [
+      {
+       "hint": "拔",
+       "words": [
+        "拔河",
+        "提拔"
+       ],
+       "zhuyin": "ㄅㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "跋",
+     "readings": [
+      {
+       "hint": "跋",
+       "words": [
+        "跋涉",
+        "跋扈"
+       ],
+       "zhuyin": "ㄅㄚˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "梁",
+     "readings": [
+      {
+       "hint": "梁",
+       "words": [
+        "橋梁",
+        "棟梁"
+       ],
+       "zhuyin": "ㄌㄧㄤˊ"
+      }
+     ]
+    },
+    {
+     "char": "粱",
+     "readings": [
+      {
+       "hint": "梁",
+       "words": [
+        "高粱",
+        "黃粱"
+       ],
+       "zhuyin": "ㄌㄧㄤˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "瘡",
+     "readings": [
+      {
+       "hint": "瘡",
+       "words": [
+        "瘡疤",
+        "滿目瘡痍"
+       ],
+       "zhuyin": "ㄔㄨㄤ"
+      }
+     ]
+    },
+    {
+     "char": "愴",
+     "readings": [
+      {
+       "hint": "愴",
+       "words": [
+        "悲愴",
+        "悽愴"
+       ],
+       "zhuyin": "ㄔㄨㄤˋ"
+      }
+     ]
+    },
+    {
+     "char": "創",
+     "readings": [
+      {
+       "hint": "窗",
+       "words": [
+        "創痛",
+        "創口"
+       ],
+       "zhuyin": "ㄔㄨㄤ"
+      },
+      {
+       "hint": "愴",
+       "words": [
+        "創辦",
+        "開創"
+       ],
+       "zhuyin": "ㄔㄨㄤˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "痍",
+     "readings": [
+      {
+       "hint": "痍",
+       "words": [
+        "滿目瘡痍"
+       ],
+       "zhuyin": "ㄧˊ"
+      }
+     ]
+    },
+    {
+     "char": "姨",
+     "readings": [
+      {
+       "hint": "痍",
+       "words": [
+        "阿姨",
+        "姨丈"
+       ],
+       "zhuyin": "ㄧˊ"
+      }
+     ]
+    },
+    {
+     "char": "夷",
+     "readings": [
+      {
+       "hint": "痍",
+       "words": [
+        "鄙夷",
+        "夷為平地"
+       ],
+       "zhuyin": "ㄧˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "託",
+     "readings": [
+      {
+       "hint": "託",
+       "words": [
+        "寄託",
+        "託付"
+       ],
+       "zhuyin": "ㄊㄨㄛ"
+      }
+     ]
+    },
+    {
+     "char": "托",
+     "readings": [
+      {
+       "hint": "託",
+       "words": [
+        "假托",
+        "烘托"
+       ],
+       "zhuyin": "ㄊㄨㄛ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "膝",
+     "readings": [
+      {
+       "hint": "膝",
+       "words": [
+        "膝蓋",
+        "護膝"
+       ],
+       "zhuyin": "ㄒㄧ"
+      }
+     ]
+    },
+    {
+     "char": "漆",
+     "readings": [
+      {
+       "hint": "漆",
+       "words": [
+        "油漆",
+        "漆黑"
+       ],
+       "zhuyin": "ㄑㄧ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "隱",
+     "readings": [
+      {
+       "hint": "隱",
+       "words": [
+        "隱形",
+        "隱密"
+       ],
+       "zhuyin": "ㄧㄣˇ"
+      }
+     ]
+    },
+    {
+     "char": "穩",
+     "readings": [
+      {
+       "hint": "穩",
+       "words": [
+        "穩定",
+        "安穩"
+       ],
+       "zhuyin": "ㄨㄣˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "嶄",
+     "readings": [
+      {
+       "hint": "嶄",
+       "words": [
+        "嶄新",
+        "嶄露頭角"
+       ],
+       "zhuyin": "ㄓㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "斬",
+     "readings": [
+      {
+       "hint": "嶄",
+       "words": [
+        "斬獲",
+        "腰斬"
+       ],
+       "zhuyin": "ㄓㄢˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "眶",
+     "readings": [
+      {
+       "hint": "框",
+       "words": [
+        "眼眶",
+        "熱淚盈眶"
+       ],
+       "zhuyin": "ㄎㄨㄤ"
+      }
+     ]
+    },
+    {
+     "char": "框",
+     "readings": [
+      {
+       "hint": "框",
+       "words": [
+        "鏡框",
+        "相框"
+       ],
+       "zhuyin": "ㄎㄨㄤ"
+      }
+     ]
+    },
+    {
+     "char": "誆",
+     "readings": [
+      {
+       "hint": "框",
+       "words": [
+        "誆騙",
+        "誆人"
+       ],
+       "zhuyin": "ㄎㄨㄤ"
+      }
+     ]
+    },
+    {
+     "char": "筐",
+     "readings": [
+      {
+       "hint": "框",
+       "words": [
+        "竹筐",
+        "籮筐"
+       ],
+       "zhuyin": "ㄎㄨㄤ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L2": [
+  {
+   "members": [
+    {
+     "char": "催",
+     "readings": [
+      {
+       "hint": "催",
+       "words": [
+        "催促",
+        "催生"
+       ],
+       "zhuyin": "ㄘㄨㄟ"
+      }
+     ]
+    },
+    {
+     "char": "摧",
+     "readings": [
+      {
+       "hint": "催",
+       "words": [
+        "摧毀",
+        "摧殘"
+       ],
+       "zhuyin": "ㄘㄨㄟ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "哀",
+     "readings": [
+      {
+       "hint": "哀",
+       "words": [
+        "哀愁",
+        "默哀"
+       ],
+       "zhuyin": "ㄞ"
+      }
+     ]
+    },
+    {
+     "char": "衰",
+     "readings": [
+      {
+       "hint": "衰",
+       "words": [
+        "衰老",
+        "衰弱"
+       ],
+       "zhuyin": "ㄕㄨㄞ"
+      }
+     ]
+    },
+    {
+     "char": "衷",
+     "readings": [
+      {
+       "hint": "衷",
+       "words": [
+        "由衷",
+        "衷心"
+       ],
+       "zhuyin": "ㄓㄨㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "巒",
+     "readings": [
+      {
+       "hint": "巒",
+       "words": [
+        "山巒",
+        "峰巒"
+       ],
+       "zhuyin": "ㄌㄨㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "欒",
+     "readings": [
+      {
+       "hint": "巒",
+       "words": [
+        "欒樹"
+       ],
+       "zhuyin": "ㄌㄨㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "孿",
+     "readings": [
+      {
+       "hint": "巒",
+       "words": [
+        "孿生"
+       ],
+       "zhuyin": "ㄌㄨㄢˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "縱",
+     "readings": [
+      {
+       "hint": "宗",
+       "words": [
+        "縱谷",
+        "縱隊"
+       ],
+       "zhuyin": "ㄗㄨㄥ"
+      },
+      {
+       "hint": "縱",
+       "words": [
+        "放縱",
+        "縱然"
+       ],
+       "zhuyin": "ㄗㄨㄥˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "臍",
+     "readings": [
+      {
+       "hint": "臍",
+       "words": [
+        "臍帶",
+        "肚臍"
+       ],
+       "zhuyin": "ㄑㄧˊ"
+      }
+     ]
+    },
+    {
+     "char": "擠",
+     "readings": [
+      {
+       "hint": "擠",
+       "words": [
+        "推擠",
+        "擠壓"
+       ],
+       "zhuyin": "ㄐㄧˇ"
+      }
+     ]
+    },
+    {
+     "char": "濟",
+     "readings": [
+      {
+       "hint": "記",
+       "words": [
+        "濟世",
+        "救濟"
+       ],
+       "zhuyin": "ㄐㄧˋ"
+      },
+      {
+       "hint": "擠",
+       "words": [
+        "人才濟濟"
+       ],
+       "zhuyin": "ㄐㄧˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "埂",
+     "readings": [
+      {
+       "hint": "埂",
+       "words": [
+        "田埂"
+       ],
+       "zhuyin": "ㄍㄥˇ"
+      }
+     ]
+    },
+    {
+     "char": "梗",
+     "readings": [
+      {
+       "hint": "埂",
+       "words": [
+        "梗概",
+        "梗塞"
+       ],
+       "zhuyin": "ㄍㄥˇ"
+      }
+     ]
+    },
+    {
+     "char": "哽",
+     "readings": [
+      {
+       "hint": "埂",
+       "words": [
+        "哽咽"
+       ],
+       "zhuyin": "ㄍㄥˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "檳",
+     "readings": [
+      {
+       "hint": "檳",
+       "words": [
+        "香檳",
+        "檳榔樹"
+       ],
+       "zhuyin": "ㄅㄧㄣ"
+      }
+     ]
+    },
+    {
+     "char": "濱",
+     "readings": [
+      {
+       "hint": "檳",
+       "words": [
+        "濱海",
+        "河濱"
+       ],
+       "zhuyin": "ㄅㄧㄣ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "栽",
+     "readings": [
+      {
+       "hint": "栽",
+       "words": [
+        "栽種",
+        "盆栽"
+       ],
+       "zhuyin": "ㄗㄞ"
+      }
+     ]
+    },
+    {
+     "char": "裁",
+     "readings": [
+      {
+       "hint": "裁",
+       "words": [
+        "體裁",
+        "剪裁"
+       ],
+       "zhuyin": "ㄘㄞˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "循",
+     "readings": [
+      {
+       "hint": "循",
+       "words": [
+        "循環",
+        "依循"
+       ],
+       "zhuyin": "ㄒㄩㄣˊ"
+      }
+     ]
+    },
+    {
+     "char": "遁",
+     "readings": [
+      {
+       "hint": "遁",
+       "words": [
+        "遁逃",
+        "遁形"
+       ],
+       "zhuyin": "ㄉㄨㄣˋ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L3": [
+  {
+   "members": [
+    {
+     "char": "蚊",
+     "readings": [
+      {
+       "hint": "蚊",
+       "words": [
+        "蚊帳",
+        "蚊子"
+       ],
+       "zhuyin": "ㄨㄣˊ"
+      }
+     ]
+    },
+    {
+     "char": "紋",
+     "readings": [
+      {
+       "hint": "紋",
+       "words": [
+        "紋路",
+        "指紋"
+       ],
+       "zhuyin": "ㄨㄣˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "帳",
+     "readings": [
+      {
+       "hint": "帳",
+       "words": [
+        "蚊帳",
+        "算帳"
+       ],
+       "zhuyin": "ㄓㄤˋ"
+      }
+     ]
+    },
+    {
+     "char": "脹",
+     "readings": [
+      {
+       "hint": "脹",
+       "words": [
+        "膨脹",
+        "脹氣"
+       ],
+       "zhuyin": "ㄓㄤˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "均",
+     "readings": [
+      {
+       "hint": "均",
+       "words": [
+        "平均",
+        "均分"
+       ],
+       "zhuyin": "ㄐㄩㄣ"
+      }
+     ]
+    },
+    {
+     "char": "鈞",
+     "readings": [
+      {
+       "hint": "鈞",
+       "words": [
+        "千鈞一髮"
+       ],
+       "zhuyin": "ㄐㄩㄣ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "措",
+     "readings": [
+      {
+       "hint": "措",
+       "words": [
+        "舉措",
+        "驚慌失措"
+       ],
+       "zhuyin": "ㄘㄨㄛˋ"
+      }
+     ]
+    },
+    {
+     "char": "錯",
+     "readings": [
+      {
+       "hint": "錯",
+       "words": [
+        "錯誤",
+        "錯失"
+       ],
+       "zhuyin": "ㄘㄨㄛˋ"
+      }
+     ]
+    },
+    {
+     "char": "借",
+     "readings": [
+      {
+       "hint": "借",
+       "words": [
+        "借重",
+        "借助"
+       ],
+       "zhuyin": "ㄐㄧㄝˋ"
+      }
+     ]
+    },
+    {
+     "char": "惜",
+     "readings": [
+      {
+       "hint": "惜",
+       "words": [
+        "可惜",
+        "珍惜"
+       ],
+       "zhuyin": "ㄒㄧˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "募",
+     "readings": [
+      {
+       "hint": "募",
+       "words": [
+        "募集",
+        "招募"
+       ],
+       "zhuyin": "ㄇㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "幕",
+     "readings": [
+      {
+       "hint": "幕",
+       "words": [
+        "布幕",
+        "閉幕"
+       ],
+       "zhuyin": "ㄇㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "慕",
+     "readings": [
+      {
+       "hint": "慕",
+       "words": [
+        "思慕",
+        "羨慕"
+       ],
+       "zhuyin": "ㄇㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "暮",
+     "readings": [
+      {
+       "hint": "暮",
+       "words": [
+        "日暮",
+        "暮色"
+       ],
+       "zhuyin": "ㄇㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "墓",
+     "readings": [
+      {
+       "hint": "墓",
+       "words": [
+        "墳墓",
+        "公墓"
+       ],
+       "zhuyin": "ㄇㄨˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "贈",
+     "readings": [
+      {
+       "hint": "贈",
+       "words": [
+        "捐贈",
+        "贈閱"
+       ],
+       "zhuyin": "ㄗㄥˋ"
+      }
+     ]
+    },
+    {
+     "char": "增",
+     "readings": [
+      {
+       "hint": "增",
+       "words": [
+        "增加",
+        "增添"
+       ],
+       "zhuyin": "ㄗㄥ"
+      }
+     ]
+    },
+    {
+     "char": "憎",
+     "readings": [
+      {
+       "hint": "憎",
+       "words": [
+        "憎恨",
+        "憎惡"
+       ],
+       "zhuyin": "ㄗㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "禁",
+     "readings": [
+      {
+       "hint": "今",
+       "words": [
+        "不禁",
+        "喜不自禁"
+       ],
+       "zhuyin": "ㄐㄧㄣ"
+      },
+      {
+       "hint": "進",
+       "words": [
+        "禁止",
+        "門禁"
+       ],
+       "zhuyin": "ㄐㄧㄣˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "亨",
+     "readings": [
+      {
+       "hint": "亨",
+       "words": [
+        "大亨",
+        "萬事亨通"
+       ],
+       "zhuyin": "ㄏㄥ"
+      }
+     ]
+    },
+    {
+     "char": "享",
+     "readings": [
+      {
+       "hint": "享",
+       "words": [
+        "享受",
+        "分享"
+       ],
+       "zhuyin": "ㄒㄧㄤˇ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L4": [
+  {
+   "members": [
+    {
+     "char": "癒",
+     "readings": [
+      {
+       "hint": "癒",
+       "words": [
+        "痊癒",
+        "治癒"
+       ],
+       "zhuyin": "ㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "愈",
+     "readings": [
+      {
+       "hint": "愈",
+       "words": [
+        "愈加"
+       ],
+       "zhuyin": "ㄩˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "綜",
+     "readings": [
+      {
+       "hint": "粽",
+       "words": [
+        "綜合",
+        "綜觀"
+       ],
+       "zhuyin": "ㄗㄨㄥˋ"
+      }
+     ]
+    },
+    {
+     "char": "粽",
+     "readings": [
+      {
+       "hint": "粽",
+       "words": [
+        "粽子",
+        "肉粽"
+       ],
+       "zhuyin": "ㄗㄨㄥˋ"
+      }
+     ]
+    },
+    {
+     "char": "棕",
+     "readings": [
+      {
+       "hint": "棕",
+       "words": [
+        "棕色"
+       ],
+       "zhuyin": "ㄗㄨㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "飼",
+     "readings": [
+      {
+       "hint": "飼",
+       "words": [
+        "飼主",
+        "飼養"
+       ],
+       "zhuyin": "ㄙˋ"
+      }
+     ]
+    },
+    {
+     "char": "伺",
+     "readings": [
+      {
+       "hint": "飼",
+       "words": [
+        "伺探",
+        "窺伺"
+       ],
+       "zhuyin": "ㄙˋ"
+      }
+     ]
+    },
+    {
+     "char": "詞",
+     "readings": [
+      {
+       "hint": "詞",
+       "words": [
+        "詞語",
+        "歌詞"
+       ],
+       "zhuyin": "ㄘˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "責",
+     "readings": [
+      {
+       "hint": "責",
+       "words": [
+        "負責",
+        "責任"
+       ],
+       "zhuyin": "ㄗㄜˊ"
+      }
+     ]
+    },
+    {
+     "char": "貴",
+     "readings": [
+      {
+       "hint": "貴",
+       "words": [
+        "珍貴",
+        "貴重"
+       ],
+       "zhuyin": "ㄍㄨㄟˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "稱",
+     "readings": [
+      {
+       "hint": "撐",
+       "words": [
+        "名稱",
+        "稱讚"
+       ],
+       "zhuyin": "ㄔㄥ"
+      },
+      {
+       "hint": "秤",
+       "words": [
+        "稱職",
+        "稱心"
+       ],
+       "zhuyin": "ㄔㄥˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "輔",
+     "readings": [
+      {
+       "hint": "輔",
+       "words": [
+        "輔助",
+        "輔佐"
+       ],
+       "zhuyin": "ㄈㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "補",
+     "readings": [
+      {
+       "hint": "補",
+       "words": [
+        "補充",
+        "補貼"
+       ],
+       "zhuyin": "ㄅㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "捕",
+     "readings": [
+      {
+       "hint": "捕",
+       "words": [
+        "捕捉",
+        "捕手"
+       ],
+       "zhuyin": "ㄅㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "鋪",
+     "readings": [
+      {
+       "hint": "撲",
+       "words": [
+        "鋪設",
+        "鋪張"
+       ],
+       "zhuyin": "ㄆㄨ"
+      },
+      {
+       "hint": "瀑",
+       "words": [
+        "店鋪",
+        "床鋪"
+       ],
+       "zhuyin": "ㄆㄨˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "幼",
+     "readings": [
+      {
+       "hint": "幼",
+       "words": [
+        "幼兒",
+        "年幼"
+       ],
+       "zhuyin": "ㄧㄡˋ"
+      }
+     ]
+    },
+    {
+     "char": "幻",
+     "readings": [
+      {
+       "hint": "幻",
+       "words": [
+        "奇幻",
+        "虛幻"
+       ],
+       "zhuyin": "ㄏㄨㄢˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "敞",
+     "readings": [
+      {
+       "hint": "敞",
+       "words": [
+        "敞開",
+        "寬敞"
+       ],
+       "zhuyin": "ㄔㄤˇ"
+      }
+     ]
+    },
+    {
+     "char": "敝",
+     "readings": [
+      {
+       "hint": "敝",
+       "words": [
+        "凋敝",
+        "敝姓"
+       ],
+       "zhuyin": "ㄅㄧˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "降",
+     "readings": [
+      {
+       "hint": "降",
+       "words": [
+        "降低",
+        "降價"
+       ],
+       "zhuyin": "ㄐㄧㄤˋ"
+      },
+      {
+       "hint": "詳",
+       "words": [
+        "投降",
+        "降伏"
+       ],
+       "zhuyin": "ㄒㄧㄤˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "馴",
+     "readings": [
+      {
+       "hint": "馴",
+       "words": [
+        "溫馴",
+        "馴服"
+       ],
+       "zhuyin": "ㄒㄩㄣˊ"
+      }
+     ]
+    },
+    {
+     "char": "訓",
+     "readings": [
+      {
+       "hint": "訓",
+       "words": [
+        "訓練",
+        "教訓"
+       ],
+       "zhuyin": "ㄒㄩㄣˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "階",
+     "readings": [
+      {
+       "hint": "階",
+       "words": [
+        "階段",
+        "階梯"
+       ],
+       "zhuyin": "ㄐㄧㄝ"
+      }
+     ]
+    },
+    {
+     "char": "偕",
+     "readings": [
+      {
+       "hint": "諧",
+       "words": [
+        "相偕",
+        "白頭偕老"
+       ],
+       "zhuyin": "ㄒㄧㄝˊ"
+      },
+      {
+       "hint": "階",
+       "words": [
+        "馬偕博士"
+       ],
+       "zhuyin": "ㄐㄧㄝ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L5": [
+  {
+   "members": [
+    {
+     "char": "敦",
+     "readings": [
+      {
+       "hint": "敦",
+       "words": [
+        "倫敦",
+        "敦厚"
+       ],
+       "zhuyin": "ㄉㄨㄣ"
+      }
+     ]
+    },
+    {
+     "char": "淳",
+     "readings": [
+      {
+       "hint": "淳",
+       "words": [
+        "淳樸",
+        "淳厚"
+       ],
+       "zhuyin": "ㄔㄨㄣˊ"
+      }
+     ]
+    },
+    {
+     "char": "諄",
+     "readings": [
+      {
+       "hint": "諄",
+       "words": [
+        "諄諄教誨"
+       ],
+       "zhuyin": "ㄓㄨㄣ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "競",
+     "readings": [
+      {
+       "hint": "競",
+       "words": [
+        "競逐",
+        "競賽"
+       ],
+       "zhuyin": "ㄐㄧㄥˋ"
+      }
+     ]
+    },
+    {
+     "char": "兢",
+     "readings": [
+      {
+       "hint": "兢",
+       "words": [
+        "戰戰兢兢"
+       ],
+       "zhuyin": "ㄐㄧㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "乏",
+     "readings": [
+      {
+       "hint": "乏",
+       "words": [
+        "不乏",
+        "疲乏"
+       ],
+       "zhuyin": "ㄈㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "之",
+     "readings": [
+      {
+       "hint": "之",
+       "words": [
+        "之前",
+        "總之"
+       ],
+       "zhuyin": "ㄓ"
+      }
+     ]
+    },
+    {
+     "char": "泛",
+     "readings": [
+      {
+       "hint": "泛",
+       "words": [
+        "泛舟",
+        "廣泛"
+       ],
+       "zhuyin": "ㄈㄢˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "選",
+     "readings": [
+      {
+       "hint": "選",
+       "words": [
+        "決選",
+        "挑選"
+       ],
+       "zhuyin": "ㄒㄩㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "撰",
+     "readings": [
+      {
+       "hint": "撰",
+       "words": [
+        "杜撰",
+        "撰寫"
+       ],
+       "zhuyin": "ㄓㄨㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "饌",
+     "readings": [
+      {
+       "hint": "饌",
+       "words": [
+        "美饌佳肴"
+       ],
+       "zhuyin": "ㄓㄨㄢˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "評",
+     "readings": [
+      {
+       "hint": "評",
+       "words": [
+        "評審",
+        "評論"
+       ],
+       "zhuyin": "ㄆㄧㄥˊ"
+      }
+     ]
+    },
+    {
+     "char": "坪",
+     "readings": [
+      {
+       "hint": "坪",
+       "words": [
+        "草坪",
+        "停機坪"
+       ],
+       "zhuyin": "ㄆㄧㄥˊ"
+      }
+     ]
+    },
+    {
+     "char": "秤",
+     "readings": [
+      {
+       "hint": "秤",
+       "words": [
+        "磅秤",
+        "秤錘"
+       ],
+       "zhuyin": "ㄔㄥˋ"
+      }
+     ]
+    },
+    {
+     "char": "抨",
+     "readings": [
+      {
+       "hint": "抨",
+       "words": [
+        "抨擊"
+       ],
+       "zhuyin": "ㄆㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "瑞",
+     "readings": [
+      {
+       "hint": "瑞",
+       "words": [
+        "瑞典",
+        "瑞兆"
+       ],
+       "zhuyin": "ㄖㄨㄟˋ"
+      }
+     ]
+    },
+    {
+     "char": "端",
+     "readings": [
+      {
+       "hint": "端",
+       "words": [
+        "開端",
+        "端午節"
+       ],
+       "zhuyin": "ㄉㄨㄢ"
+      }
+     ]
+    },
+    {
+     "char": "揣",
+     "readings": [
+      {
+       "hint": "揣",
+       "words": [
+        "揣測",
+        "揣摩"
+       ],
+       "zhuyin": "ㄔㄨㄞˇ"
+      }
+     ]
+    },
+    {
+     "char": "喘",
+     "readings": [
+      {
+       "hint": "喘",
+       "words": [
+        "喘氣",
+        "氣喘吁吁"
+       ],
+       "zhuyin": "ㄔㄨㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "湍",
+     "readings": [
+      {
+       "hint": "湍",
+       "words": [
+        "湍急",
+        "湍流"
+       ],
+       "zhuyin": "ㄊㄨㄢ"
+      }
+     ]
+    },
+    {
+     "char": "踹",
+     "readings": [
+      {
+       "hint": "踹",
+       "words": [
+        "踹門",
+        "踹開"
+       ],
+       "zhuyin": "ㄔㄨㄞˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "卓",
+     "readings": [
+      {
+       "hint": "卓",
+       "words": [
+        "卓越",
+        "卓著"
+       ],
+       "zhuyin": "ㄓㄨㄛˊ"
+      }
+     ]
+    },
+    {
+     "char": "桌",
+     "readings": [
+      {
+       "hint": "桌",
+       "words": [
+        "書桌",
+        "餐桌"
+       ],
+       "zhuyin": "ㄓㄨㄛ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "鉅",
+     "readings": [
+      {
+       "hint": "鉅",
+       "words": [
+        "鉅富",
+        "鉅款"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "距",
+     "readings": [
+      {
+       "hint": "距",
+       "words": [
+        "距離",
+        "差距"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "拒",
+     "readings": [
+      {
+       "hint": "拒",
+       "words": [
+        "拒絕",
+        "抗拒"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "炬",
+     "readings": [
+      {
+       "hint": "炬",
+       "words": [
+        "火炬",
+        "付之一炬"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "囑",
+     "readings": [
+      {
+       "hint": "囑",
+       "words": [
+        "遺囑",
+        "叮囑"
+       ],
+       "zhuyin": "ㄓㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "矚",
+     "readings": [
+      {
+       "hint": "矚",
+       "words": [
+        "矚目",
+        "矚望"
+       ],
+       "zhuyin": "ㄓㄨˇ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L6": [
+  {
+   "members": [
+    {
+     "char": "褐",
+     "readings": [
+      {
+       "hint": "褐",
+       "words": [
+        "褐色",
+        "短褐"
+       ],
+       "zhuyin": "ㄏㄜˊ"
+      }
+     ]
+    },
+    {
+     "char": "喝",
+     "readings": [
+      {
+       "hint": "賀",
+       "words": [
+        "喝采",
+        "喝令"
+       ],
+       "zhuyin": "ㄏㄜˋ"
+      },
+      {
+       "hint": "喝",
+       "words": [
+        "喝水"
+       ],
+       "zhuyin": "ㄏㄜ"
+      }
+     ]
+    },
+    {
+     "char": "渴",
+     "readings": [
+      {
+       "hint": "渴",
+       "words": [
+        "口渴",
+        "渴望"
+       ],
+       "zhuyin": "ㄎㄜˇ"
+      }
+     ]
+    },
+    {
+     "char": "竭",
+     "readings": [
+      {
+       "hint": "竭",
+       "words": [
+        "竭誠",
+        "竭盡"
+       ],
+       "zhuyin": "ㄐㄧㄝˊ"
+      }
+     ]
+    },
+    {
+     "char": "揭",
+     "readings": [
+      {
+       "hint": "揭",
+       "words": [
+        "揭幕",
+        "揭發"
+       ],
+       "zhuyin": "ㄐㄧㄝ"
+      }
+     ]
+    },
+    {
+     "char": "謁",
+     "readings": [
+      {
+       "hint": "謁",
+       "words": [
+        "謁見",
+        "拜謁"
+       ],
+       "zhuyin": "ㄧㄝˋ"
+      }
+     ]
+    },
+    {
+     "char": "遏",
+     "readings": [
+      {
+       "hint": "遏",
+       "words": [
+        "遏止",
+        "遏阻"
+       ],
+       "zhuyin": "ㄜˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "圃",
+     "readings": [
+      {
+       "hint": "圃",
+       "words": [
+        "苗圃",
+        "花圃"
+       ],
+       "zhuyin": "ㄆㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "團",
+     "readings": [
+      {
+       "hint": "團",
+       "words": [
+        "團結",
+        "團聚"
+       ],
+       "zhuyin": "ㄊㄨㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "園",
+     "readings": [
+      {
+       "hint": "園",
+       "words": [
+        "花園",
+        "公園"
+       ],
+       "zhuyin": "ㄩㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "圓",
+     "readings": [
+      {
+       "hint": "圓",
+       "words": [
+        "圓圈",
+        "圓滿"
+       ],
+       "zhuyin": "ㄩㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "圈",
+     "readings": [
+      {
+       "hint": "圈",
+       "words": [
+        "圈選",
+        "圈套"
+       ],
+       "zhuyin": "ㄑㄩㄢ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "蔬",
+     "readings": [
+      {
+       "hint": "蔬",
+       "words": [
+        "蔬果",
+        "蔬菜"
+       ],
+       "zhuyin": "ㄕㄨ"
+      }
+     ]
+    },
+    {
+     "char": "疏",
+     "readings": [
+      {
+       "hint": "疏",
+       "words": [
+        "疏忽",
+        "疏散"
+       ],
+       "zhuyin": "ㄕㄨ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "壤",
+     "readings": [
+      {
+       "hint": "壤",
+       "words": [
+        "土壤",
+        "接壤"
+       ],
+       "zhuyin": "ㄖㄤˇ"
+      }
+     ]
+    },
+    {
+     "char": "嚷",
+     "readings": [
+      {
+       "hint": "嚷",
+       "words": [
+        "喧嚷",
+        "嚷嚷"
+       ],
+       "zhuyin": "ㄖㄤˇ"
+      }
+     ]
+    },
+    {
+     "char": "攘",
+     "readings": [
+      {
+       "hint": "攘",
+       "words": [
+        "熙熙攘攘"
+       ],
+       "zhuyin": "ㄖㄤˊ"
+      }
+     ]
+    },
+    {
+     "char": "讓",
+     "readings": [
+      {
+       "hint": "讓",
+       "words": [
+        "禮讓",
+        "讓步"
+       ],
+       "zhuyin": "ㄖㄤˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "籽",
+     "readings": [
+      {
+       "hint": "籽",
+       "words": [
+        "菜籽",
+        "棉籽"
+       ],
+       "zhuyin": "ㄗˇ"
+      }
+     ]
+    },
+    {
+     "char": "仔",
+     "readings": [
+      {
+       "hint": "仔",
+       "words": [
+        "仔細"
+       ],
+       "zhuyin": "ㄗˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "號",
+     "readings": [
+      {
+       "hint": "號",
+       "words": [
+        "座號",
+        "名號"
+       ],
+       "zhuyin": "ㄏㄠˋ"
+      },
+      {
+       "hint": "豪",
+       "words": [
+        "哀號",
+        "號哭"
+       ],
+       "zhuyin": "ㄏㄠˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "倦",
+     "readings": [
+      {
+       "hint": "倦",
+       "words": [
+        "疲倦",
+        "倦怠"
+       ],
+       "zhuyin": "ㄐㄩㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "捲",
+     "readings": [
+      {
+       "hint": "捲",
+       "words": [
+        "捲曲",
+        "席捲"
+       ],
+       "zhuyin": "ㄐㄩㄢˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "荒",
+     "readings": [
+      {
+       "hint": "荒",
+       "words": [
+        "荒廢",
+        "荒涼"
+       ],
+       "zhuyin": "ㄏㄨㄤ"
+      }
+     ]
+    },
+    {
+     "char": "慌",
+     "readings": [
+      {
+       "hint": "慌",
+       "words": [
+        "慌張",
+        "驚慌"
+       ],
+       "zhuyin": "ㄏㄨㄤ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "粒",
+     "readings": [
+      {
+       "hint": "粒",
+       "words": [
+        "一粒",
+        "顆粒"
+       ],
+       "zhuyin": "ㄌㄧˋ"
+      }
+     ]
+    },
+    {
+     "char": "位",
+     "readings": [
+      {
+       "hint": "位",
+       "words": [
+        "座位",
+        "地位"
+       ],
+       "zhuyin": "ㄨㄟˋ"
+      }
+     ]
+    },
+    {
+     "char": "拉",
+     "readings": [
+      {
+       "hint": "拉",
+       "words": [
+        "拉風",
+        "拉扯"
+       ],
+       "zhuyin": "ㄌㄚ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "僅",
+     "readings": [
+      {
+       "hint": "僅",
+       "words": [
+        "不僅",
+        "僅有"
+       ],
+       "zhuyin": "ㄐㄧㄣˇ"
+      }
+     ]
+    },
+    {
+     "char": "謹",
+     "readings": [
+      {
+       "hint": "謹",
+       "words": [
+        "謹慎",
+        "謹防"
+       ],
+       "zhuyin": "ㄐㄧㄣˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "銷",
+     "readings": [
+      {
+       "hint": "銷",
+       "words": [
+        "外銷",
+        "推銷"
+       ],
+       "zhuyin": "ㄒㄧㄠ"
+      }
+     ]
+    },
+    {
+     "char": "消",
+     "readings": [
+      {
+       "hint": "消",
+       "words": [
+        "消息",
+        "消費"
+       ],
+       "zhuyin": "ㄒㄧㄠ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L7": [
+  {
+   "members": [
+    {
+     "char": "沮",
+     "readings": [
+      {
+       "hint": "沮",
+       "words": [
+        "沮喪"
+       ],
+       "zhuyin": "ㄐㄩˇ"
+      }
+     ]
+    },
+    {
+     "char": "咀",
+     "readings": [
+      {
+       "hint": "咀",
+       "words": [
+        "咀嚼"
+       ],
+       "zhuyin": "ㄐㄩˇ"
+      }
+     ]
+    },
+    {
+     "char": "祖",
+     "readings": [
+      {
+       "hint": "祖",
+       "words": [
+        "祖先",
+        "祖傳"
+       ],
+       "zhuyin": "ㄗㄨˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "喪",
+     "readings": [
+      {
+       "hint": "喪",
+       "words": [
+        "沮喪",
+        "喪失"
+       ],
+       "zhuyin": "ㄙㄤˋ"
+      },
+      {
+       "hint": "桑",
+       "words": [
+        "喪禮",
+        "服喪"
+       ],
+       "zhuyin": "ㄙㄤ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "屢",
+     "readings": [
+      {
+       "hint": "屢",
+       "words": [
+        "屢次",
+        "屢敗屢戰"
+       ],
+       "zhuyin": "ㄌㄩˇ"
+      }
+     ]
+    },
+    {
+     "char": "履",
+     "readings": [
+      {
+       "hint": "履",
+       "words": [
+        "步履",
+        "履行"
+       ],
+       "zhuyin": "ㄌㄩˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "扳",
+     "readings": [
+      {
+       "hint": "扳",
+       "words": [
+        "扳回",
+        "扳手"
+       ],
+       "zhuyin": "ㄅㄢ"
+      }
+     ]
+    },
+    {
+     "char": "板",
+     "readings": [
+      {
+       "hint": "板",
+       "words": [
+        "白板",
+        "板凳"
+       ],
+       "zhuyin": "ㄅㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "版",
+     "readings": [
+      {
+       "hint": "版",
+       "words": [
+        "版畫",
+        "版本"
+       ],
+       "zhuyin": "ㄅㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "返",
+     "readings": [
+      {
+       "hint": "返",
+       "words": [
+        "返鄉",
+        "流連忘返"
+       ],
+       "zhuyin": "ㄈㄢˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "幻",
+     "readings": [
+      {
+       "hint": "幻",
+       "words": [
+        "奇幻",
+        "虛幻"
+       ],
+       "zhuyin": "ㄏㄨㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "幼",
+     "readings": [
+      {
+       "hint": "幼",
+       "words": [
+        "幼兒",
+        "年幼"
+       ],
+       "zhuyin": "ㄧㄡˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "塞",
+     "readings": [
+      {
+       "hint": "賽",
+       "words": [
+        "邊塞",
+        "要塞"
+       ],
+       "zhuyin": "ㄙㄞˋ"
+      },
+      {
+       "hint": "色",
+       "words": [
+        "堵塞",
+        "充塞"
+       ],
+       "zhuyin": "ㄙㄜˋ"
+      },
+      {
+       "hint": "腮",
+       "words": [
+        "塞住",
+        "塞車"
+       ],
+       "zhuyin": "ㄙㄞ"
+      }
+     ]
+    },
+    {
+     "char": "賽",
+     "readings": [
+      {
+       "hint": "賽",
+       "words": [
+        "比賽",
+        "賽車"
+       ],
+       "zhuyin": "ㄙㄞˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "焉",
+     "readings": [
+      {
+       "hint": "焉",
+       "words": [
+        "焉知",
+        "焉能"
+       ],
+       "zhuyin": "ㄧㄢ"
+      }
+     ]
+    },
+    {
+     "char": "馬",
+     "readings": [
+      {
+       "hint": "馬",
+       "words": [
+        "斑馬",
+        "馬匹"
+       ],
+       "zhuyin": "ㄇㄚˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "兀",
+     "readings": [
+      {
+       "hint": "兀",
+       "words": [
+        "兀鷹",
+        "突兀"
+       ],
+       "zhuyin": "ㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "元",
+     "readings": [
+      {
+       "hint": "元",
+       "words": [
+        "單元",
+        "元寶"
+       ],
+       "zhuyin": "ㄩㄢˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "測",
+     "readings": [
+      {
+       "hint": "測",
+       "words": [
+        "測試",
+        "測驗"
+       ],
+       "zhuyin": "ㄘㄜˋ"
+      }
+     ]
+    },
+    {
+     "char": "側",
+     "readings": [
+      {
+       "hint": "側",
+       "words": [
+        "側面",
+        "側重"
+       ],
+       "zhuyin": "ㄘㄜˋ"
+      }
+     ]
+    },
+    {
+     "char": "惻",
+     "readings": [
+      {
+       "hint": "惻",
+       "words": [
+        "惻隱之心"
+       ],
+       "zhuyin": "ㄘㄜˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "邁",
+     "readings": [
+      {
+       "hint": "邁",
+       "words": [
+        "邁向",
+        "邁步"
+       ],
+       "zhuyin": "ㄇㄞˋ"
+      }
+     ]
+    },
+    {
+     "char": "遇",
+     "readings": [
+      {
+       "hint": "遇",
+       "words": [
+        "遭遇",
+        "偶遇"
+       ],
+       "zhuyin": "ㄩˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "腕",
+     "readings": [
+      {
+       "hint": "腕",
+       "words": [
+        "腕力",
+        "手腕"
+       ],
+       "zhuyin": "ㄨㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "碗",
+     "readings": [
+      {
+       "hint": "碗",
+       "words": [
+        "飯碗",
+        "碗筷"
+       ],
+       "zhuyin": "ㄨㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "婉",
+     "readings": [
+      {
+       "hint": "婉",
+       "words": [
+        "婉約",
+        "委婉"
+       ],
+       "zhuyin": "ㄨㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "惋",
+     "readings": [
+      {
+       "hint": "惋",
+       "words": [
+        "惋惜",
+        "驚惋"
+       ],
+       "zhuyin": "ㄨㄢˋ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L8": [
+  {
+   "members": [
+    {
+     "char": "陸",
+     "readings": [
+      {
+       "hint": "陸",
+       "words": [
+        "登陸",
+        "陸地"
+       ],
+       "zhuyin": "ㄌㄨˋ"
+      },
+      {
+       "hint": "六",
+       "words": [
+        "陸仟元"
+       ],
+       "zhuyin": "ㄌㄧㄡˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "署",
+     "readings": [
+      {
+       "hint": "薯",
+       "words": [
+        "官署",
+        "太空總署"
+       ],
+       "zhuyin": "ㄕㄨˇ"
+      },
+      {
+       "hint": "樹",
+       "words": [
+        "署名",
+        "連署"
+       ],
+       "zhuyin": "ㄕㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "薯",
+     "readings": [
+      {
+       "hint": "薯",
+       "words": [
+        "薯條",
+        "馬鈴薯"
+       ],
+       "zhuyin": "ㄕㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "暑",
+     "readings": [
+      {
+       "hint": "暑",
+       "words": [
+        "暑假",
+        "中暑"
+       ],
+       "zhuyin": "ㄕㄨˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "碑",
+     "readings": [
+      {
+       "hint": "碑",
+       "words": [
+        "立碑",
+        "里程碑"
+       ],
+       "zhuyin": "ㄅㄟ"
+      }
+     ]
+    },
+    {
+     "char": "卑",
+     "readings": [
+      {
+       "hint": "卑",
+       "words": [
+        "謙卑",
+        "自卑"
+       ],
+       "zhuyin": "ㄅㄟ"
+      }
+     ]
+    },
+    {
+     "char": "啤",
+     "readings": [
+      {
+       "hint": "啤",
+       "words": [
+        "啤酒"
+       ],
+       "zhuyin": "ㄆㄧˊ"
+      }
+     ]
+    },
+    {
+     "char": "婢",
+     "readings": [
+      {
+       "hint": "婢",
+       "words": [
+        "婢女",
+        "奴婢"
+       ],
+       "zhuyin": "ㄅㄧˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "距",
+     "readings": [
+      {
+       "hint": "鉅",
+       "words": [
+        "距離",
+        "差距"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "拒",
+     "readings": [
+      {
+       "hint": "鉅",
+       "words": [
+        "拒絕",
+        "抗拒"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "鉅",
+     "readings": [
+      {
+       "hint": "鉅",
+       "words": [
+        "鉅富",
+        "艱鉅"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "矩",
+     "readings": [
+      {
+       "hint": "矩",
+       "words": [
+        "矩形",
+        "規矩"
+       ],
+       "zhuyin": "ㄐㄩˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "析",
+     "readings": [
+      {
+       "hint": "析",
+       "words": [
+        "分析",
+        "辨析"
+       ],
+       "zhuyin": "ㄒㄧ"
+      }
+     ]
+    },
+    {
+     "char": "晰",
+     "readings": [
+      {
+       "hint": "晰",
+       "words": [
+        "清晰",
+        "明晰"
+       ],
+       "zhuyin": "ㄒㄧ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "仍",
+     "readings": [
+      {
+       "hint": "仍",
+       "words": [
+        "仍然",
+        "仍須"
+       ],
+       "zhuyin": "ㄖㄥˊ"
+      }
+     ]
+    },
+    {
+     "char": "扔",
+     "readings": [
+      {
+       "hint": "扔",
+       "words": [
+        "扔掉",
+        "扔下"
+       ],
+       "zhuyin": "ㄖㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "脫",
+     "readings": [
+      {
+       "hint": "脫",
+       "words": [
+        "逃脫",
+        "脫穎而出"
+       ],
+       "zhuyin": "ㄊㄨㄛ"
+      }
+     ]
+    },
+    {
+     "char": "說",
+     "readings": [
+      {
+       "hint": "說",
+       "words": [
+        "說明",
+        "說理"
+       ],
+       "zhuyin": "ㄕㄨㄛ"
+      },
+      {
+       "hint": "睡",
+       "words": [
+        "說服",
+        "遊說"
+       ],
+       "zhuyin": "ㄕㄨㄟˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "據",
+     "readings": [
+      {
+       "hint": "據",
+       "words": [
+        "證據",
+        "占據"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "劇",
+     "readings": [
+      {
+       "hint": "劇",
+       "words": [
+        "劇場",
+        "劇烈"
+       ],
+       "zhuyin": "ㄐㄩˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "拭",
+     "readings": [
+      {
+       "hint": "拭",
+       "words": [
+        "擦拭",
+        "拭目以待"
+       ],
+       "zhuyin": "ㄕˋ"
+      }
+     ]
+    },
+    {
+     "char": "試",
+     "readings": [
+      {
+       "hint": "試",
+       "words": [
+        "考試",
+        "試驗"
+       ],
+       "zhuyin": "ㄕˋ"
+      }
+     ]
+    },
+    {
+     "char": "式",
+     "readings": [
+      {
+       "hint": "式",
+       "words": [
+        "方式",
+        "公式"
+       ],
+       "zhuyin": "ㄕˋ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L9": [
+  {
+   "members": [
+    {
+     "char": "擇",
+     "readings": [
+      {
+       "hint": "澤",
+       "words": [
+        "選擇",
+        "擇友"
+       ],
+       "zhuyin": "ㄗㄜˊ"
+      }
+     ]
+    },
+    {
+     "char": "澤",
+     "readings": [
+      {
+       "hint": "澤",
+       "words": [
+        "沼澤",
+        "潤澤"
+       ],
+       "zhuyin": "ㄗㄜˊ"
+      }
+     ]
+    },
+    {
+     "char": "釋",
+     "readings": [
+      {
+       "hint": "釋",
+       "words": [
+        "解釋",
+        "釋懷"
+       ],
+       "zhuyin": "ㄕˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "湍",
+     "readings": [
+      {
+       "hint": "湍",
+       "words": [
+        "急湍",
+        "湍流"
+       ],
+       "zhuyin": "ㄊㄨㄢ"
+      }
+     ]
+    },
+    {
+     "char": "瑞",
+     "readings": [
+      {
+       "hint": "瑞",
+       "words": [
+        "瑞典",
+        "祥瑞"
+       ],
+       "zhuyin": "ㄖㄨㄟˋ"
+      }
+     ]
+    },
+    {
+     "char": "端",
+     "readings": [
+      {
+       "hint": "端",
+       "words": [
+        "開端",
+        "端午節"
+       ],
+       "zhuyin": "ㄉㄨㄢ"
+      }
+     ]
+    },
+    {
+     "char": "揣",
+     "readings": [
+      {
+       "hint": "揣",
+       "words": [
+        "揣測",
+        "揣摩"
+       ],
+       "zhuyin": "ㄔㄨㄞˇ"
+      }
+     ]
+    },
+    {
+     "char": "踹",
+     "readings": [
+      {
+       "hint": "踹",
+       "words": [
+        "踹開",
+        "踹落"
+       ],
+       "zhuyin": "ㄔㄨㄞˋ"
+      }
+     ]
+    },
+    {
+     "char": "喘",
+     "readings": [
+      {
+       "hint": "喘",
+       "words": [
+        "喘氣",
+        "氣喘吁吁"
+       ],
+       "zhuyin": "ㄔㄨㄢˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "潭",
+     "readings": [
+      {
+       "hint": "潭",
+       "words": [
+        "水潭",
+        "龍潭虎穴"
+       ],
+       "zhuyin": "ㄊㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "譚",
+     "readings": [
+      {
+       "hint": "譚",
+       "words": [
+        "奇譚",
+        "天方夜譚"
+       ],
+       "zhuyin": "ㄊㄢˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "獵",
+     "readings": [
+      {
+       "hint": "獵",
+       "words": [
+        "獵物",
+        "獵人"
+       ],
+       "zhuyin": "ㄌㄧㄝˋ"
+      }
+     ]
+    },
+    {
+     "char": "臘",
+     "readings": [
+      {
+       "hint": "蠟",
+       "words": [
+        "臘肉",
+        "臘味"
+       ],
+       "zhuyin": "ㄌㄚˋ"
+      }
+     ]
+    },
+    {
+     "char": "蠟",
+     "readings": [
+      {
+       "hint": "蠟",
+       "words": [
+        "蠟燭",
+        "蠟像"
+       ],
+       "zhuyin": "ㄌㄚˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "銜",
+     "readings": [
+      {
+       "hint": "銜",
+       "words": [
+        "銜著",
+        "頭銜"
+       ],
+       "zhuyin": "ㄒㄧㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "衍",
+     "readings": [
+      {
+       "hint": "衍",
+       "words": [
+        "衍生",
+        "敷衍"
+       ],
+       "zhuyin": "ㄧㄢˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "域",
+     "readings": [
+      {
+       "hint": "域",
+       "words": [
+        "領域",
+        "區域"
+       ],
+       "zhuyin": "ㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "城",
+     "readings": [
+      {
+       "hint": "城",
+       "words": [
+        "城市",
+        "城堡"
+       ],
+       "zhuyin": "ㄔㄥˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "狹",
+     "readings": [
+      {
+       "hint": "峽",
+       "words": [
+        "狹小",
+        "狹窄"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "挾",
+     "readings": [
+      {
+       "hint": "峽",
+       "words": [
+        "挾帶",
+        "挾持"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "俠",
+     "readings": [
+      {
+       "hint": "峽",
+       "words": [
+        "俠氣",
+        "武俠"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "峽",
+     "readings": [
+      {
+       "hint": "峽",
+       "words": [
+        "海峽",
+        "峽谷"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "浹",
+     "readings": [
+      {
+       "hint": "夾",
+       "words": [
+        "汗流浹背"
+       ],
+       "zhuyin": "ㄐㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "夾",
+     "readings": [
+      {
+       "hint": "夾",
+       "words": [
+        "夾心",
+        "髮夾"
+       ],
+       "zhuyin": "ㄐㄧㄚˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "沼",
+     "readings": [
+      {
+       "hint": "沼",
+       "words": [
+        "沼澤",
+        "泥沼"
+       ],
+       "zhuyin": "ㄓㄠˇ"
+      }
+     ]
+    },
+    {
+     "char": "招",
+     "readings": [
+      {
+       "hint": "昭",
+       "words": [
+        "招呼",
+        "招手"
+       ],
+       "zhuyin": "ㄓㄠ"
+      }
+     ]
+    },
+    {
+     "char": "昭",
+     "readings": [
+      {
+       "hint": "昭",
+       "words": [
+        "昭彰",
+        "昭和草"
+       ],
+       "zhuyin": "ㄓㄠ"
+      }
+     ]
+    },
+    {
+     "char": "召",
+     "readings": [
+      {
+       "hint": "照",
+       "words": [
+        "召喚",
+        "奉召"
+       ],
+       "zhuyin": "ㄓㄠˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "孤",
+     "readings": [
+      {
+       "hint": "孤",
+       "words": [
+        "孤獨",
+        "孤苦"
+       ],
+       "zhuyin": "ㄍㄨ"
+      }
+     ]
+    },
+    {
+     "char": "狐",
+     "readings": [
+      {
+       "hint": "弧",
+       "words": [
+        "狐狸",
+        "狐疑"
+       ],
+       "zhuyin": "ㄏㄨˊ"
+      }
+     ]
+    },
+    {
+     "char": "弧",
+     "readings": [
+      {
+       "hint": "弧",
+       "words": [
+        "弧線",
+        "弧度"
+       ],
+       "zhuyin": "ㄏㄨˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "瀑",
+     "readings": [
+      {
+       "hint": "瀑",
+       "words": [
+        "瀑布"
+       ],
+       "zhuyin": "ㄆㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "曝",
+     "readings": [
+      {
+       "hint": "曝",
+       "words": [
+        "曝光",
+        "曝晒"
+       ],
+       "zhuyin": "ㄆㄨˋ"
+      }
+     ]
+    },
+    {
+     "char": "爆",
+     "readings": [
+      {
+       "hint": "爆",
+       "words": [
+        "爆炸",
+        "爆破"
+       ],
+       "zhuyin": "ㄅㄠˋ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L10": [
+  {
+   "members": [
+    {
+     "char": "哺",
+     "readings": [
+      {
+       "hint": "哺",
+       "words": [
+        "哺育",
+        "哺乳"
+       ],
+       "zhuyin": "ㄅㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "捕",
+     "readings": [
+      {
+       "hint": "捕",
+       "words": [
+        "捕捉",
+        "捕手"
+       ],
+       "zhuyin": "ㄅㄨˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "矯",
+     "readings": [
+      {
+       "hint": "矯",
+       "words": [
+        "矯捷",
+        "矯正"
+       ],
+       "zhuyin": "ㄐㄧㄠˇ"
+      }
+     ]
+    },
+    {
+     "char": "嬌",
+     "readings": [
+      {
+       "hint": "嬌",
+       "words": [
+        "嬌豔",
+        "嬌羞"
+       ],
+       "zhuyin": "ㄐㄧㄠ"
+      }
+     ]
+    },
+    {
+     "char": "驕",
+     "readings": [
+      {
+       "hint": "驕",
+       "words": [
+        "驕陽",
+        "驕傲"
+       ],
+       "zhuyin": "ㄐㄧㄠ"
+      }
+     ]
+    },
+    {
+     "char": "轎",
+     "readings": [
+      {
+       "hint": "轎",
+       "words": [
+        "花轎",
+        "轎車"
+       ],
+       "zhuyin": "ㄐㄧㄠˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "軀",
+     "readings": [
+      {
+       "hint": "驅",
+       "words": [
+        "身軀",
+        "軀幹"
+       ],
+       "zhuyin": "ㄑㄩ"
+      }
+     ]
+    },
+    {
+     "char": "驅",
+     "readings": [
+      {
+       "hint": "驅",
+       "words": [
+        "驅趕",
+        "驅動"
+       ],
+       "zhuyin": "ㄑㄩ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "肪",
+     "readings": [
+      {
+       "hint": "肪",
+       "words": [
+        "脂肪"
+       ],
+       "zhuyin": "ㄈㄤˊ"
+      }
+     ]
+    },
+    {
+     "char": "仿",
+     "readings": [
+      {
+       "hint": "仿",
+       "words": [
+        "模仿",
+        "仿冒"
+       ],
+       "zhuyin": "ㄈㄤˇ"
+      }
+     ]
+    },
+    {
+     "char": "彷",
+     "readings": [
+      {
+       "hint": "彷",
+       "words": [
+        "彷彿"
+       ],
+       "zhuyin": "ㄈㄤˇ"
+      }
+     ]
+    },
+    {
+     "char": "防",
+     "readings": [
+      {
+       "hint": "防",
+       "words": [
+        "防止",
+        "預防"
+       ],
+       "zhuyin": "ㄈㄤˊ"
+      }
+     ]
+    },
+    {
+     "char": "妨",
+     "readings": [
+      {
+       "hint": "妨",
+       "words": [
+        "不妨",
+        "妨害"
+       ],
+       "zhuyin": "ㄈㄤˊ"
+      }
+     ]
+    },
+    {
+     "char": "坊",
+     "readings": [
+      {
+       "hint": "坊",
+       "words": [
+        "街坊",
+        "坊間"
+       ],
+       "zhuyin": "ㄈㄤ"
+      }
+     ]
+    },
+    {
+     "char": "訪",
+     "readings": [
+      {
+       "hint": "紡",
+       "words": [
+        "訪問",
+        "採訪"
+       ],
+       "zhuyin": "ㄈㄤˇ"
+      }
+     ]
+    },
+    {
+     "char": "紡",
+     "readings": [
+      {
+       "hint": "紡",
+       "words": [
+        "紡織",
+        "紡紗"
+       ],
+       "zhuyin": "ㄈㄤˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "構",
+     "readings": [
+      {
+       "hint": "購",
+       "words": [
+        "構造",
+        "結構"
+       ],
+       "zhuyin": "ㄍㄡˋ"
+      }
+     ]
+    },
+    {
+     "char": "購",
+     "readings": [
+      {
+       "hint": "購",
+       "words": [
+        "購買",
+        "採購"
+       ],
+       "zhuyin": "ㄍㄡˋ"
+      }
+     ]
+    },
+    {
+     "char": "溝",
+     "readings": [
+      {
+       "hint": "溝",
+       "words": [
+        "溝通",
+        "水溝"
+       ],
+       "zhuyin": "ㄍㄡ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "警",
+     "readings": [
+      {
+       "hint": "警",
+       "words": [
+        "警告",
+        "警惕"
+       ],
+       "zhuyin": "ㄐㄧㄥˇ"
+      }
+     ]
+    },
+    {
+     "char": "驚",
+     "readings": [
+      {
+       "hint": "驚",
+       "words": [
+        "驚訝",
+        "驚喜"
+       ],
+       "zhuyin": "ㄐㄧㄥ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "威",
+     "readings": [
+      {
+       "hint": "威",
+       "words": [
+        "威脅",
+        "威嚴"
+       ],
+       "zhuyin": "ㄨㄟ"
+      }
+     ]
+    },
+    {
+     "char": "咸",
+     "readings": [
+      {
+       "hint": "咸",
+       "words": [
+        "老少咸宜"
+       ],
+       "zhuyin": "ㄒㄧㄢˊ"
+      }
+     ]
+    },
+    {
+     "char": "成",
+     "readings": [
+      {
+       "hint": "成",
+       "words": [
+        "成功",
+        "完成"
+       ],
+       "zhuyin": "ㄔㄥˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "棲",
+     "readings": [
+      {
+       "hint": "棲",
+       "words": [
+        "棲身",
+        "棲息地"
+       ],
+       "zhuyin": "ㄑㄧ"
+      }
+     ]
+    },
+    {
+     "char": "淒",
+     "readings": [
+      {
+       "hint": "淒",
+       "words": [
+        "淒涼",
+        "淒風苦雨"
+       ],
+       "zhuyin": "ㄑㄧ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L11": [
+  {
+   "members": [
+    {
+     "char": "譯",
+     "readings": [
+      {
+       "hint": "譯",
+       "words": [
+        "翻譯",
+        "音譯"
+       ],
+       "zhuyin": "ㄧˋ"
+      }
+     ]
+    },
+    {
+     "char": "擇",
+     "readings": [
+      {
+       "hint": "擇",
+       "words": [
+        "選擇",
+        "擇友"
+       ],
+       "zhuyin": "ㄗㄜˊ"
+      }
+     ]
+    },
+    {
+     "char": "澤",
+     "readings": [
+      {
+       "hint": "澤",
+       "words": [
+        "沼澤",
+        "潤澤"
+       ],
+       "zhuyin": "ㄗㄜˊ"
+      }
+     ]
+    },
+    {
+     "char": "釋",
+     "readings": [
+      {
+       "hint": "釋",
+       "words": [
+        "解釋",
+        "釋懷"
+       ],
+       "zhuyin": "ㄕˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "博",
+     "readings": [
+      {
+       "hint": "博",
+       "words": [
+        "廣博",
+        "博物館"
+       ],
+       "zhuyin": "ㄅㄛˊ"
+      }
+     ]
+    },
+    {
+     "char": "搏",
+     "readings": [
+      {
+       "hint": "搏",
+       "words": [
+        "搏命",
+        "搏鬥"
+       ],
+       "zhuyin": "ㄅㄛˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "邀",
+     "readings": [
+      {
+       "hint": "邀",
+       "words": [
+        "邀請",
+        "應邀"
+       ],
+       "zhuyin": "ㄧㄠ"
+      }
+     ]
+    },
+    {
+     "char": "繳",
+     "readings": [
+      {
+       "hint": "繳",
+       "words": [
+        "繳交",
+        "繳費"
+       ],
+       "zhuyin": "ㄐㄧㄠˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "珊",
+     "readings": [
+      {
+       "hint": "珊",
+       "words": [
+        "珊瑚",
+        "珊瑚礁"
+       ],
+       "zhuyin": "ㄕㄢ"
+      }
+     ]
+    },
+    {
+     "char": "柵",
+     "readings": [
+      {
+       "hint": "柵",
+       "words": [
+        "柵欄",
+        "木柵"
+       ],
+       "zhuyin": "ㄓㄚˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "瑚",
+     "readings": [
+      {
+       "hint": "瑚",
+       "words": [
+        "珊瑚",
+        "珊瑚礁"
+       ],
+       "zhuyin": "ㄏㄨˊ"
+      }
+     ]
+    },
+    {
+     "char": "糊",
+     "readings": [
+      {
+       "hint": "糊",
+       "words": [
+        "糊塗",
+        "模糊"
+       ],
+       "zhuyin": "ㄏㄨˊ"
+      }
+     ]
+    },
+    {
+     "char": "湖",
+     "readings": [
+      {
+       "hint": "湖",
+       "words": [
+        "湖水",
+        "湖泊"
+       ],
+       "zhuyin": "ㄏㄨˊ"
+      }
+     ]
+    },
+    {
+     "char": "蝴",
+     "readings": [
+      {
+       "hint": "蝴",
+       "words": [
+        "蝴蝶"
+       ],
+       "zhuyin": "ㄏㄨˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "吞",
+     "readings": [
+      {
+       "hint": "吞",
+       "words": [
+        "吞吐",
+        "狼吞虎嚥"
+       ],
+       "zhuyin": "ㄊㄨㄣ"
+      }
+     ]
+    },
+    {
+     "char": "否",
+     "readings": [
+      {
+       "hint": "否",
+       "words": [
+        "否認",
+        "否定"
+       ],
+       "zhuyin": "ㄈㄡˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "鏽",
+     "readings": [
+      {
+       "hint": "繡",
+       "words": [
+        "生鏽",
+        "銅鏽"
+       ],
+       "zhuyin": "ㄒㄧㄡˋ"
+      }
+     ]
+    },
+    {
+     "char": "繡",
+     "readings": [
+      {
+       "hint": "繡",
+       "words": [
+        "刺繡",
+        "錦繡"
+       ],
+       "zhuyin": "ㄒㄧㄡˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "錨",
+     "readings": [
+      {
+       "hint": "錨",
+       "words": [
+        "船錨",
+        "拋錨"
+       ],
+       "zhuyin": "ㄇㄠˊ"
+      }
+     ]
+    },
+    {
+     "char": "瞄",
+     "readings": [
+      {
+       "hint": "瞄",
+       "words": [
+        "瞄準"
+       ],
+       "zhuyin": "ㄇㄧㄠˊ"
+      }
+     ]
+    },
+    {
+     "char": "描",
+     "readings": [
+      {
+       "hint": "描",
+       "words": [
+        "描述",
+        "描繪"
+       ],
+       "zhuyin": "ㄇㄧㄠˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "琉",
+     "readings": [
+      {
+       "hint": "琉",
+       "words": [
+        "琉璃"
+       ],
+       "zhuyin": "ㄌㄧㄡˊ"
+      }
+     ]
+    },
+    {
+     "char": "流",
+     "readings": [
+      {
+       "hint": "流",
+       "words": [
+        "流動",
+        "水流"
+       ],
+       "zhuyin": "ㄌㄧㄡˊ"
+      }
+     ]
+    },
+    {
+     "char": "硫",
+     "readings": [
+      {
+       "hint": "硫",
+       "words": [
+        "硫磺"
+       ],
+       "zhuyin": "ㄌㄧㄡˊ"
+      }
+     ]
+    },
+    {
+     "char": "梳",
+     "readings": [
+      {
+       "hint": "梳",
+       "words": [
+        "梳子",
+        "梳頭"
+       ],
+       "zhuyin": "ㄕㄨ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "璃",
+     "readings": [
+      {
+       "hint": "璃",
+       "words": [
+        "琉璃",
+        "玻璃"
+       ],
+       "zhuyin": "ㄌㄧˊ"
+      }
+     ]
+    },
+    {
+     "char": "離",
+     "readings": [
+      {
+       "hint": "離",
+       "words": [
+        "離開",
+        "離別"
+       ],
+       "zhuyin": "ㄌㄧˊ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L12": [
+  {
+   "members": [
+    {
+     "char": "峭",
+     "readings": [
+      {
+       "hint": "俏",
+       "words": [
+        "峭壁",
+        "陡峭"
+       ],
+       "zhuyin": "ㄑㄧㄠˋ"
+      }
+     ]
+    },
+    {
+     "char": "俏",
+     "readings": [
+      {
+       "hint": "俏",
+       "words": [
+        "俏皮",
+        "俏麗"
+       ],
+       "zhuyin": "ㄑㄧㄠˋ"
+      }
+     ]
+    },
+    {
+     "char": "悄",
+     "readings": [
+      {
+       "hint": "悄",
+       "words": [
+        "悄然",
+        "悄悄"
+       ],
+       "zhuyin": "ㄑㄧㄠˇ"
+      }
+     ]
+    },
+    {
+     "char": "消",
+     "readings": [
+      {
+       "hint": "消",
+       "words": [
+        "消除",
+        "消費"
+       ],
+       "zhuyin": "ㄒㄧㄠ"
+      }
+     ]
+    },
+    {
+     "char": "銷",
+     "readings": [
+      {
+       "hint": "銷",
+       "words": [
+        "推銷",
+        "銷售"
+       ],
+       "zhuyin": "ㄒㄧㄠ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "厲",
+     "readings": [
+      {
+       "hint": "勵",
+       "words": [
+        "厲害",
+        "嚴厲"
+       ],
+       "zhuyin": "ㄌㄧˋ"
+      }
+     ]
+    },
+    {
+     "char": "勵",
+     "readings": [
+      {
+       "hint": "勵",
+       "words": [
+        "勉勵",
+        "激勵"
+       ],
+       "zhuyin": "ㄌㄧˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "勁",
+     "readings": [
+      {
+       "hint": "敬",
+       "words": [
+        "強勁",
+        "勁敵"
+       ],
+       "zhuyin": "ㄐㄧㄥˋ"
+      }
+     ]
+    },
+    {
+     "char": "徑",
+     "readings": [
+      {
+       "hint": "徑",
+       "words": [
+        "行徑",
+        "小徑"
+       ],
+       "zhuyin": "ㄐㄧㄥˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "鍛",
+     "readings": [
+      {
+       "hint": "鍛",
+       "words": [
+        "鍛鍊",
+        "鍛造"
+       ],
+       "zhuyin": "ㄉㄨㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "緞",
+     "readings": [
+      {
+       "hint": "緞",
+       "words": [
+        "緞帶",
+        "綢緞"
+       ],
+       "zhuyin": "ㄉㄨㄢˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "魄",
+     "readings": [
+      {
+       "hint": "破",
+       "words": [
+        "體魄",
+        "魂魄"
+       ],
+       "zhuyin": "ㄆㄛˋ"
+      },
+      {
+       "hint": "拓",
+       "words": [
+        "落魄"
+       ],
+       "zhuyin": "ㄊㄨㄛˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "崇",
+     "readings": [
+      {
+       "hint": "崇",
+       "words": [
+        "崇高",
+        "崇山峻嶺"
+       ],
+       "zhuyin": "ㄔㄨㄥˊ"
+      }
+     ]
+    },
+    {
+     "char": "祟",
+     "readings": [
+      {
+       "hint": "祟",
+       "words": [
+        "鬼祟",
+        "作祟"
+       ],
+       "zhuyin": "ㄙㄨㄟˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "遂",
+     "readings": [
+      {
+       "hint": "遂",
+       "words": [
+        "順遂",
+        "未遂"
+       ],
+       "zhuyin": "ㄙㄨㄟˋ"
+      }
+     ]
+    },
+    {
+     "char": "逐",
+     "readings": [
+      {
+       "hint": "逐",
+       "words": [
+        "追逐",
+        "角逐"
+       ],
+       "zhuyin": "ㄓㄨˊ"
+      }
+     ]
+    },
+    {
+     "char": "邃",
+     "readings": [
+      {
+       "hint": "邃",
+       "words": [
+        "深邃",
+        "幽邃"
+       ],
+       "zhuyin": "ㄙㄨㄟˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "墮",
+     "readings": [
+      {
+       "hint": "墮",
+       "words": [
+        "墮落",
+        "墮崖"
+       ],
+       "zhuyin": "ㄉㄨㄛˋ"
+      }
+     ]
+    },
+    {
+     "char": "墜",
+     "readings": [
+      {
+       "hint": "墜",
+       "words": [
+        "墜落",
+        "墜子"
+       ],
+       "zhuyin": "ㄓㄨㄟˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "凝",
+     "readings": [
+      {
+       "hint": "凝",
+       "words": [
+        "凝脂",
+        "凝固"
+       ],
+       "zhuyin": "ㄋㄧㄥˊ"
+      }
+     ]
+    },
+    {
+     "char": "擬",
+     "readings": [
+      {
+       "hint": "擬",
+       "words": [
+        "模擬",
+        "擬人"
+       ],
+       "zhuyin": "ㄋㄧˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "絡",
+     "readings": [
+      {
+       "hint": "絡",
+       "words": [
+        "脈絡",
+        "聯絡"
+       ],
+       "zhuyin": "ㄌㄨㄛˋ"
+      }
+     ]
+    },
+    {
+     "char": "酪",
+     "readings": [
+      {
+       "hint": "酪",
+       "words": [
+        "乳酪",
+        "酪農"
+       ],
+       "zhuyin": "ㄌㄨㄛˋ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L13": [
+  {
+   "members": [
+    {
+     "char": "陶",
+     "readings": [
+      {
+       "hint": "陶",
+       "words": [
+        "薰陶",
+        "陶冶"
+       ],
+       "zhuyin": "ㄊㄠˊ"
+      }
+     ]
+    },
+    {
+     "char": "淘",
+     "readings": [
+      {
+       "hint": "淘",
+       "words": [
+        "淘汰",
+        "淘氣"
+       ],
+       "zhuyin": "ㄊㄠˊ"
+      }
+     ]
+    },
+    {
+     "char": "啕",
+     "readings": [
+      {
+       "hint": "啕",
+       "words": [
+        "嚎啕大哭"
+       ],
+       "zhuyin": "ㄊㄠˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "掩",
+     "readings": [
+      {
+       "hint": "掩",
+       "words": [
+        "遮掩",
+        "掩飾"
+       ],
+       "zhuyin": "ㄧㄢˇ"
+      }
+     ]
+    },
+    {
+     "char": "淹",
+     "readings": [
+      {
+       "hint": "淹",
+       "words": [
+        "淹沒",
+        "淹水"
+       ],
+       "zhuyin": "ㄧㄢ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "傍",
+     "readings": [
+      {
+       "hint": "傍",
+       "words": [
+        "傍晚"
+       ],
+       "zhuyin": "ㄅㄤ"
+      },
+      {
+       "hint": "棒",
+       "words": [
+        "依山傍水"
+       ],
+       "zhuyin": "ㄅㄤˋ"
+      }
+     ]
+    },
+    {
+     "char": "滂",
+     "readings": [
+      {
+       "hint": "乓",
+       "words": [
+        "滂沱大雨"
+       ],
+       "zhuyin": "ㄆㄤ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "藉",
+     "readings": [
+      {
+       "hint": "藉",
+       "words": [
+        "藉故",
+        "憑藉"
+       ],
+       "zhuyin": "ㄐㄧㄝˋ"
+      },
+      {
+       "hint": "籍",
+       "words": [
+        "狼藉"
+       ],
+       "zhuyin": "ㄐㄧˊ"
+      }
+     ]
+    },
+    {
+     "char": "籍",
+     "readings": [
+      {
+       "hint": "籍",
+       "words": [
+        "戶籍",
+        "學籍"
+       ],
+       "zhuyin": "ㄐㄧˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "寞",
+     "readings": [
+      {
+       "hint": "莫",
+       "words": [
+        "寂寞",
+        "落寞"
+       ],
+       "zhuyin": "ㄇㄛˋ"
+      }
+     ]
+    },
+    {
+     "char": "漠",
+     "readings": [
+      {
+       "hint": "莫",
+       "words": [
+        "沙漠",
+        "冷漠"
+       ],
+       "zhuyin": "ㄇㄛˋ"
+      }
+     ]
+    },
+    {
+     "char": "莫",
+     "readings": [
+      {
+       "hint": "莫",
+       "words": [
+        "莫非",
+        "切莫"
+       ],
+       "zhuyin": "ㄇㄛˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "擅",
+     "readings": [
+      {
+       "hint": "擅",
+       "words": [
+        "擅長",
+        "擅自"
+       ],
+       "zhuyin": "ㄕㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "壇",
+     "readings": [
+      {
+       "hint": "檀",
+       "words": [
+        "文壇",
+        "網壇"
+       ],
+       "zhuyin": "ㄊㄢˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "摯",
+     "readings": [
+      {
+       "hint": "摯",
+       "words": [
+        "真摯",
+        "誠摯"
+       ],
+       "zhuyin": "ㄓˋ"
+      }
+     ]
+    },
+    {
+     "char": "擎",
+     "readings": [
+      {
+       "hint": "擎",
+       "words": [
+        "引擎",
+        "一柱擎天"
+       ],
+       "zhuyin": "ㄑㄧㄥˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "墜",
+     "readings": [
+      {
+       "hint": "墜",
+       "words": [
+        "墜落",
+        "墜子"
+       ],
+       "zhuyin": "ㄓㄨㄟˋ"
+      }
+     ]
+    },
+    {
+     "char": "墮",
+     "readings": [
+      {
+       "hint": "墮",
+       "words": [
+        "墮落",
+        "墮崖"
+       ],
+       "zhuyin": "ㄉㄨㄛˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "概",
+     "readings": [
+      {
+       "hint": "溉",
+       "words": [
+        "大概",
+        "概括"
+       ],
+       "zhuyin": "ㄍㄞˋ"
+      }
+     ]
+    },
+    {
+     "char": "溉",
+     "readings": [
+      {
+       "hint": "溉",
+       "words": [
+        "灌溉"
+       ],
+       "zhuyin": "ㄍㄞˋ"
+      }
+     ]
+    },
+    {
+     "char": "慨",
+     "readings": [
+      {
+       "hint": "慨",
+       "words": [
+        "慷慨",
+        "感慨"
+       ],
+       "zhuyin": "ㄎㄞˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "遐",
+     "readings": [
+      {
+       "hint": "暇",
+       "words": [
+        "遐思",
+        "遐想"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "瑕",
+     "readings": [
+      {
+       "hint": "暇",
+       "words": [
+        "瑕疵",
+        "無瑕"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    },
+    {
+     "char": "暇",
+     "readings": [
+      {
+       "hint": "暇",
+       "words": [
+        "閒暇",
+        "餘暇"
+       ],
+       "zhuyin": "ㄒㄧㄚˊ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "L14": [
+  {
+   "members": [
+    {
+     "char": "抵",
+     "readings": [
+      {
+       "hint": "抵",
+       "words": [
+        "抵達",
+        "抵債"
+       ],
+       "zhuyin": "ㄉㄧˇ"
+      }
+     ]
+    },
+    {
+     "char": "柢",
+     "readings": [
+      {
+       "hint": "柢",
+       "words": [
+        "追根究柢"
+       ],
+       "zhuyin": "ㄉㄧˇ"
+      }
+     ]
+    },
+    {
+     "char": "低",
+     "readings": [
+      {
+       "hint": "低",
+       "words": [
+        "低處",
+        "低調"
+       ],
+       "zhuyin": "ㄉㄧ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "顫",
+     "readings": [
+      {
+       "hint": "顫",
+       "words": [
+        "寒顫",
+        "顫抖"
+       ],
+       "zhuyin": "ㄓㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "擅",
+     "readings": [
+      {
+       "hint": "擅",
+       "words": [
+        "擅長",
+        "擅自"
+       ],
+       "zhuyin": "ㄕㄢˋ"
+      }
+     ]
+    },
+    {
+     "char": "壇",
+     "readings": [
+      {
+       "hint": "壇",
+       "words": [
+        "文壇",
+        "網壇"
+       ],
+       "zhuyin": "ㄊㄢˊ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "幢",
+     "readings": [
+      {
+       "hint": "幢",
+       "words": [
+        "幢幢"
+       ],
+       "zhuyin": "ㄔㄨㄤˊ"
+      }
+     ]
+    },
+    {
+     "char": "撞",
+     "readings": [
+      {
+       "hint": "撞",
+       "words": [
+        "碰撞",
+        "撞見"
+       ],
+       "zhuyin": "ㄓㄨㄤˋ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "緒",
+     "readings": [
+      {
+       "hint": "緒",
+       "words": [
+        "愁緒",
+        "心緒"
+       ],
+       "zhuyin": "ㄒㄩˋ"
+      }
+     ]
+    },
+    {
+     "char": "諸",
+     "readings": [
+      {
+       "hint": "諸",
+       "words": [
+        "諸侯",
+        "諸位"
+       ],
+       "zhuyin": "ㄓㄨ"
+      }
+     ]
+    },
+    {
+     "char": "賭",
+     "readings": [
+      {
+       "hint": "賭",
+       "words": [
+        "賭注",
+        "賭氣"
+       ],
+       "zhuyin": "ㄉㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "堵",
+     "readings": [
+      {
+       "hint": "堵",
+       "words": [
+        "堵住",
+        "防堵"
+       ],
+       "zhuyin": "ㄉㄨˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "撫",
+     "readings": [
+      {
+       "hint": "撫",
+       "words": [
+        "撫摸",
+        "安撫"
+       ],
+       "zhuyin": "ㄈㄨˇ"
+      }
+     ]
+    },
+    {
+     "char": "嫵",
+     "readings": [
+      {
+       "hint": "嫵",
+       "words": [
+        "嫵媚"
+       ],
+       "zhuyin": "ㄨˇ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "members": [
+    {
+     "char": "啾",
+     "readings": [
+      {
+       "hint": "啾",
+       "words": [
+        "啁啾"
+       ],
+       "zhuyin": "ㄐㄧㄡ"
+      }
+     ]
+    },
+    {
+     "char": "揪",
+     "readings": [
+      {
+       "hint": "揪",
+       "words": [
+        "揪出",
+        "揪打"
+       ],
+       "zhuyin": "ㄐㄧㄡ"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

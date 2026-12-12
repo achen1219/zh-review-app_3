@@ -285,6 +285,43 @@
     .study-fields { display: grid; gap: 8px; font-weight: 800; }
     .study-line span { color: var(--muted); margin-right: 6px; }
     .study-en strong { color: var(--blue); font-family: var(--font-ui); font-style: italic; }
+
+    /* Character-focused card sections (practice-data.js) */
+    mark.hl {
+      background: #fef3c7; color: #b45309; border-radius: 4px; padding: 0 2px;
+      font-family: var(--font-ui);             /* no zhuyin-font guess on a 多音字 */
+    }
+    .word-en { color: var(--blue); font-family: var(--font-ui); font-size: .85em; font-weight: 600; }
+    .example {
+      margin: 0; padding: 8px 12px; border-radius: var(--r-sm);
+      background: #f0fdfa; border-left: 4px solid var(--teal); line-height: 1.9;
+    }
+    .also-read { margin: 0; font-family: var(--font-ui); line-height: 1.8; }
+    .also-read b { color: var(--rose); margin-right: 4px; }
+    .lookalikes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .look-chip {
+      font-family: var(--font-ui); font-weight: 700; font-size: .92rem;
+      padding: 4px 10px; border-radius: 999px; background: #faf5ff; border: 1px solid #ddd6fe;
+    }
+    .look-chip b { font-size: 1.25rem; color: var(--purple); }
+
+    /* Characters the zhuyin font would mis-read (FONT_READING_FIX): plain glyph + our own zhuyin */
+    .plain { font-family: var(--font-ui); }
+    .study-char .plain { line-height: 1; }
+    .zy-side {
+      display: inline-flex; flex-direction: column; align-items: center; position: relative;
+      font-family: var(--font-ui); font-size: .2em; line-height: 1.05; font-weight: 800;
+      margin-left: .1em; vertical-align: middle;
+    }
+    .zy-side i { position: absolute; right: -.7em; top: 50%; font-style: normal; }
+    .study-char:has(.zy-side) { display: flex; align-items: center; justify-content: center; }
+
+    /* Sentence fill-in prompt */
+    .sentence-long { font-size: clamp(1.25rem, 3.4vw, 2rem); line-height: 2; font-weight: 800; max-width: 34em; }
+    .blank-slot {
+      display: inline-block; width: 1.3em; height: 1.1em; vertical-align: -0.15em; margin: 0 2px;
+      border-bottom: 4px solid var(--teal); background: rgba(13,148,136,.08); border-radius: 4px 4px 0 0;
+    }
     .phrase-group { margin-top: 8px; }
     .phrase-group h3 { margin: 0 0 6px; font-size: 1rem; color: var(--blue); }
     .phrase-group ul { margin: 0; padding-left: 20px; }
@@ -1303,9 +1340,10 @@
     const fbDb   = firebase.firestore();
   </script>
 
-  <script src="game-data.js"></script>
-  <script src="confusable-data.js"></script>
-  <script src="card-images.js"></script>
+  <script src="game-data.js?v=8959a0dd"></script>
+  <script src="confusable-data.js?v=b7238d01"></script>
+  <script src="card-images.js?v=2cb8be3f"></script>
+  <script src="practice-data.js?v=a75082e2"></script>
   <script>
     const DATA = window.ZH_REVIEW_DATA;
 
@@ -1808,34 +1846,14 @@
       const char  = _missedCards[_missedIdx];
       const entry = DATA.entries[char];
       el.missedProgress.textContent = `${_missedIdx + 1} / ${_missedCards.length}`;
-      el.missedChar.textContent     = char;
+      setBigChar(el.missedChar, char);
       el.missedBopomofo.textContent = entry.bopomofo   || "";
       el.missedRadical.textContent  = entry.radical    || "";
-      el.missedDef.textContent      = entry.definition || "";
+      el.missedDef.innerHTML        = zy(entry.definition || "");
       el.missedEnglish.textContent  = entry.en || "";
       el.missedEnglish.closest(".study-en").hidden = !entry.en;
       showCardArt(el.missedCard, el.missedArtBox, el.missedArt, char);
-      const groups = {};
-      (entry.phrases || []).forEach(p => {
-        const len = Math.min([...p.word].length, 4);
-        groups[len] ||= [];
-        groups[len].push(p);
-      });
-      el.missedPhrases.innerHTML = "";
-      Object.keys(groups).sort((a,b) => Number(a)-Number(b)).slice(0,2).forEach(len => {
-        const grp = document.createElement("div");
-        grp.className = "phrase-group";
-        grp.innerHTML = `<h3>常用詞（${len}字）</h3>`;
-        const list = document.createElement("ul");
-        groups[len].slice(0,2).forEach(p => {
-          const li = document.createElement("li");
-          li.className = "zhuyin-text";
-          li.innerHTML = `<span class="phrase-word">${p.word}</span>：${p.zh}`;
-          list.append(li);
-        });
-        grp.append(list);
-        el.missedPhrases.append(grp);
-      });
+      renderCardExtras(el.missedPhrases, char, entry, true);
       el.missedOverlay.hidden = false;
       el.missedTimerBar.style.transition = "none";
       el.missedTimerBar.style.width = "100%";
@@ -1871,9 +1889,9 @@
       el.finishReview.textContent = "我看完了，開始遊戲";
       const chars = [...new Set(DATA.schedule[date] || [])].filter(c => DATA.entries[c]);
       state.words = chars.map(c => ({ char:c, ...DATA.entries[c] }));
-      state.phrasePool = state.words.flatMap(item =>
-        (item.phrases || []).map(p => ({ ...p, char:item.char, bopomofo:item.bopomofo }))
-      ).filter(p => p.word.length >= 2 && p.zh.length >= 4);
+      state.phrasePool   = wordPoolFor(state.words);
+      state.sentencePool = sentencePoolFor(state.words);
+      state.readingPool  = readingPoolFor(state.words);
       el.dailyTitle.textContent = `${date} 複習`;
       el.dailyWords.innerHTML = "";
       state.words.forEach(item => {
@@ -1892,9 +1910,9 @@
         .filter(([d]) => d <= today).flatMap(([,list]) => list || []))]
         .filter(c => DATA.entries[c]);
       state.words = chars.map(c => ({ char:c, ...DATA.entries[c] }));
-      state.phrasePool = state.words.flatMap(item =>
-        (item.phrases || []).map(p => ({ ...p, char:item.char, bopomofo:item.bopomofo }))
-      ).filter(p => p.word.length >= 2 && p.zh.length >= 4);
+      state.phrasePool   = wordPoolFor(state.words);
+      state.sentencePool = sentencePoolFor(state.words);
+      state.readingPool  = readingPoolFor(state.words);
       if (state.words.length < 4) state.words = Object.entries(DATA.entries).slice(0,80).map(([c,e]) => ({char:c,...e}));
       if (state.phrasePool.length < 4) {
         state.phrasePool = Object.entries(DATA.entries).flatMap(([c,e]) =>
@@ -1950,41 +1968,177 @@
       if (e.key === "Escape") document.querySelectorAll(".art-zoom").forEach(z => z.remove());
     });
 
+    /* ── Practice material (practice-data.js) ─────────────
+       Per character: curated words (lesson-prep 生字語詞表 / 康軒), an everyday example
+       sentence (康軒《生字詞語解釋》), other readings and look-alikes (康軒《字音字形》).
+       Character-focused on purpose: nothing here is about the lesson's article. */
+    const PRACTICE = window.ZH_PRACTICE || { chars:{}, groups:{}, lessonStarts:{} };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+    }
+    // The zhuyin web font draws each character with its default reading and has no glyphs for
+    // other readings. These lesson characters use a non-default reading (checked by rendering
+    // every polyphonic lesson character against its card, 2026-12-12), so they are always drawn
+    // in the plain font with the correct zhuyin beside them.
+    const FONT_READING_FIX = { "縱":"ㄗㄨㄥ", "禁":"ㄐㄧㄣ" };
+
+    // Escape, highlight the target character (plain font: a 多音字 never picks up the font's
+    // default reading), and protect FONT_READING_FIX characters elsewhere in zhuyin-font text.
+    function zy(text, target, targetHtml) {
+      const MARK = "\u0002";
+      let h = esc(text);
+      if (target) h = h.split(esc(target)).join(MARK);
+      Object.keys(FONT_READING_FIX).forEach(c => { h = h.split(c).join(`<span class="plain">${c}</span>`); });
+      return target ? h.split(MARK).join(targetHtml ?? `<mark class="hl">${esc(target)}</mark>`) : h;
+    }
+    const markChar = (text, ch) => zy(text, ch);
+
+    function setBigChar(box, ch) {
+      const fix = FONT_READING_FIX[ch];
+      if (!fix) { box.textContent = ch; return; }
+      const tone = /[ˊˇˋ˙]$/.test(fix) ? fix.slice(-1) : "";
+      const marks = [...(tone ? fix.slice(0, -1) : fix)].join("<br>");
+      box.innerHTML = `<span class="plain">${esc(ch)}</span><span class="zy-side">${marks}${tone ? `<i>${tone}</i>` : ""}</span>`;
+    }
+
+    function renderCardExtras(box, ch, entry, compact) {
+      box.innerHTML = "";
+      const p = PRACTICE.chars[ch];
+      const add = (title, html) => {
+        const g = document.createElement("div");
+        g.className = "phrase-group";
+        g.innerHTML = `<h3>${title}</h3>${html}`;
+        box.append(g);
+      };
+      if (p && p.words && p.words.length) {
+        const words = compact ? p.words.slice(0, 3) : p.words;
+        add("常用詞", `<ul>${words.map(w => `<li class="zhuyin-text"><span class="phrase-word">${markChar(w.w, ch)}</span>` +
+          `${w.zh ? "：" + zy(w.zh) : ""}${w.en ? ` <em class="word-en">${esc(w.en)}</em>` : ""}</li>`).join("")}</ul>`);
+      } else if ((entry.phrases || []).length) {
+        add("常用詞", `<ul>${entry.phrases.slice(0, compact ? 2 : 4).map(ph =>
+          `<li class="zhuyin-text"><span class="phrase-word">${zy(ph.word)}</span>：${zy(ph.zh)}</li>`).join("")}</ul>`);
+      }
+      if (p && p.sentences && p.sentences.length) {
+        add("例句", `<p class="example zhuyin-text">${markChar(p.sentences[0], ch)}</p>`);
+      }
+      if (compact || !p) return;
+      const others = (p.readings || []).filter(r => r.zhuyin !== entry.bopomofo);
+      if (others.length) {
+        add("也念", `<p class="also-read">${others.map(r =>
+          `<b>${esc(r.zhuyin)}</b>　${r.words.map(w => markChar(w, ch)).join("、")}`).join("<br>")}</p>`);
+      }
+      if ((p.lookalikes || []).length) {
+        add("長得像，別寫錯", `<div class="lookalikes">${p.lookalikes.map(x =>
+          `<span class="look-chip"><b>${esc(x.char)}</b> ${esc(x.zhuyin)}　${esc(x.word)}</span>`).join("")}</div>`);
+      }
+    }
+
+    function wordPoolFor(words) {
+      const pool = [];
+      words.forEach(item => {
+        const p = PRACTICE.chars[item.char];
+        if (p && p.words && p.words.length) {
+          p.words.filter(w => w.q && w.w.includes(item.char))
+            .forEach(w => pool.push({ word:w.w, zh:w.q, en:w.en, char:item.char, bopomofo:item.bopomofo }));
+        } else {
+          (item.phrases || []).filter(ph => ph.word.length >= 2 && ph.zh.length >= 4 && ph.zh.length <= 30)
+            .forEach(ph => pool.push({ ...ph, char:item.char, bopomofo:item.bopomofo }));
+        }
+      });
+      return pool;
+    }
+
+    function sentencePoolFor(words) {
+      return words.flatMap(item => ((PRACTICE.chars[item.char] || {}).sentences || [])
+        .filter(s => s.includes(item.char)).map(s => ({ s, char:item.char })));
+    }
+
+    function readingPoolFor(words) {
+      return words.map(item => {
+        const p = PRACTICE.chars[item.char];
+        return p && (p.readings || []).length > 1
+          ? { char:item.char, readings:p.readings.map(r => ({ zhuyin:r.zhuyin, examples:r.words })) } : null;
+      }).filter(Boolean);
+    }
+
+    // Games only use lessons she has reached (by the first day each lesson was scheduled).
+    function lessonsReached() {
+      const today = todayKey();
+      return Object.entries(PRACTICE.lessonStarts || {}).filter(([, d]) => d <= today).map(([L]) => L);
+    }
+
+    function heteronymPool() {
+      const seen = new Set(), pool = [];
+      lessonsReached().forEach(L => (PRACTICE.groups[L] || []).forEach(g => g.members.forEach(m => {
+        if (m.readings.length > 1 && !seen.has(m.char)) {
+          seen.add(m.char);
+          pool.push({ char:m.char, readings:m.readings.map(r => ({ zhuyin:r.zhuyin, examples:r.words })) });
+        }
+      })));
+      return pool;
+    }
+
+    function confusablePool() {
+      const pool = [];
+      lessonsReached().forEach(L => (PRACTICE.groups[L] || []).forEach(g => {
+        const chars = g.members.map(m => m.char);
+        const members = g.members.map(m => ({
+          char: m.char,
+          items: m.readings.flatMap(r => r.words
+            .filter(w => w.includes(m.char) && !chars.some(o => o !== m.char && w.includes(o)))
+            .map(w => ({ w, z:r.zhuyin })))
+        })).filter(m => m.items.length);
+        if (new Set(members.map(m => m.char)).size >= 2) pool.push(members);
+      }));
+      return pool;
+    }
+
+    // Answer choices for "which character fits": its look-alikes first, then other characters of the day.
+    function charChoices(target) {
+      const look = ((PRACTICE.chars[target] || {}).lookalikes || []).map(x => x.char);
+      const others = state.words.map(w => w.char).filter(c => c !== target && !look.includes(c));
+      const picks = [...sample(look, 2), ...sample(others, 3)].filter((c, i, a) => c !== target && a.indexOf(c) === i);
+      return sample([target, ...picks.slice(0, 3)], 4);
+    }
+
+    function showSentenceFill() {
+      const item = state.sentencePool[Math.floor(Math.random() * state.sentencePool.length)];
+      state.current = { type:"sentence", answer:item.char, answerChar:item.char, hint:item.s, misses:0 };
+      el.promptLabel.textContent = "哪一個字放進句子裡最合適？";
+      el.prompt.innerHTML = zy(item.s, item.char, '<span class="blank-slot"></span>');
+      el.prompt.className = "sentence-long zhuyin-text";
+      el.promptExtra.textContent = "";
+      renderAnswers(charChoices(item.char), c => c, c => c === item.char);
+    }
+
+    function showWordFill() {
+      const pool = state.phrasePool.filter(p => p.word.length >= 2 && p.word.includes(p.char));
+      if (!pool.length) return showCharMeaning();
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      state.current = { type:"blank", answer:p.char, answerChar:p.char, hint:p.word, misses:0 };
+      el.promptLabel.textContent = "選一個字，把語詞補完整";
+      el.prompt.innerHTML = `「${esc(p.word).split(esc(p.char)).join('<span class="blank-slot"></span>')}」`;
+      el.prompt.className = "sentence";
+      el.promptExtra.textContent = p.zh + (p.en ? `（${p.en}）` : "");
+      renderAnswers(charChoices(p.char), c => c, c => c === p.char);
+    }
+
     /* ── Review card ──────────────────────────────────── */
     function renderReviewCard() {
       const item = state.words[state.reviewIndex] || state.words[0];
       if (!item) return;
       el.reviewProgress.textContent   = `生字卡 ${state.reviewIndex + 1} / ${state.words.length}`;
-      el.studyChar.textContent         = item.char;
+      setBigChar(el.studyChar, item.char);
       el.studyBopomofo.textContent     = item.bopomofo   || "";
       el.studyRadical.textContent      = item.radical    || "";
-      el.studyDefinition.textContent   = item.definition || "";
+      el.studyDefinition.innerHTML     = zy(item.definition || "");
       el.studyEnglish.textContent      = item.en || "";
       el.studyEnglish.closest(".study-en").hidden = !item.en;
       showCardArt(el.studyCard, el.studyArtBox, el.studyArt, item.char);
       const next = state.words[state.reviewIndex + 1];          // warm up the next picture
       if (next && CARD_ART[next.char]) new Image().src = CARD_ART[next.char];
-      const groups = {};
-      (item.phrases || []).forEach(p => {
-        const len = Math.min([...p.word].length, 4);
-        groups[len] ||= [];
-        groups[len].push(p);
-      });
-      el.studyPhrases.innerHTML = "";
-      Object.keys(groups).sort((a,b) => Number(a)-Number(b)).forEach(len => {
-        const group = document.createElement("div");
-        group.className = "phrase-group";
-        group.innerHTML = `<h3>常用詞（${len}字）</h3>`;
-        const list = document.createElement("ul");
-        groups[len].slice(0,3).forEach(p => {
-          const li = document.createElement("li");
-          li.className = "zhuyin-text";
-          li.innerHTML = `<span class="phrase-word">${p.word}</span>：${p.zh}`;
-          list.append(li);
-        });
-        group.append(list);
-        el.studyPhrases.append(group);
-      });
+      renderCardExtras(el.studyPhrases, item.char, item, false);
       el.prevCard.disabled  = state.reviewIndex === 0;
       el.nextCard.textContent = state.reviewIndex === state.words.length - 1 ? "最後一張" : "下一張";
       el.nextCard.disabled    = state.reviewIndex === state.words.length - 1;
@@ -2041,13 +2195,18 @@
       if (state.challengeMode && state.challengeType === "match")      return showMatchingGame();
       if (state.challengeMode && state.challengeType === "heteronym")  return showHeteronymReading();
       if (state.challengeMode && state.challengeType === "confusable") return showConfusableBlank();
-      // Daily practice + 快問快答 challenge: rotate between text-based modes only
-      // (配對遊戲 is its own dedicated challenge tab — not mixed in here)
-      const modes = ["charMeaning","phraseMeaning","sentenceBlank"];
+      // Daily practice + 快問快答: every question is about one of the day's characters.
+      // Sentences count double: seeing a character in a real sentence is the best test of understanding.
+      const modes = ["charMeaning", "wordFill"];
+      if (state.phrasePool.length >= 4)  modes.push("phraseMeaning");
+      if (state.sentencePool.length)     modes.push("sentence", "sentence");
+      if (state.readingPool.length)      modes.push("reading");
       state.mode = sample(modes, 1)[0];
       if (state.mode === "charMeaning")   return showCharMeaning();
       if (state.mode === "phraseMeaning") return showPhraseMeaning();
-      showSentenceBlank();
+      if (state.mode === "sentence")      return showSentenceFill();
+      if (state.mode === "reading")       return showHeteronymReading(state.readingPool);
+      showWordFill();
     }
 
     /* ── Game modes ───────────────────────────────────── */
@@ -2063,9 +2222,12 @@
     }
 
     function showPhraseMeaning() {
-      if (state.phrasePool.length === 0) return showCharMeaning();
+      if (state.phrasePool.length < 4) return showCharMeaning();
       const phrase = state.phrasePool[Math.floor(Math.random() * state.phrasePool.length)];
-      const choices = sample([...getDistractors(state.phrasePool, phrase, "word"), phrase], 4);
+      const others = state.phrasePool.filter(p => p.word !== phrase.word && p.zh !== phrase.zh)
+        .filter((p, i, a) => a.findIndex(q => q.zh === p.zh) === i);
+      if (others.length < 3) return showCharMeaning();
+      const choices = sample([...sample(others, 3), phrase], 4);
       state.current = { type:"phrase", answer:phrase.word, answerChar:phrase.char, hint:phrase.zh, misses:0 };
       el.promptLabel.textContent = "這個語詞是什麼意思？";
       el.prompt.textContent      = phrase.word;
@@ -2074,29 +2236,15 @@
       renderAnswers(choices, i => i.zh, i => i.word === phrase.word);
     }
 
-    function showSentenceBlank() {
-      if (state.phrasePool.length === 0) return showCharMeaning();
-      const usable  = state.phrasePool.filter(i => [...i.word].includes(i.char));
-      const phrase  = usable.length ? usable[Math.floor(Math.random() * usable.length)] : state.phrasePool[0];
-      const blanked = phrase.word.replace(phrase.char, "＿");
-      const target  = state.words.find(i => i.char === phrase.char) || { char:phrase.char, ...DATA.entries[phrase.char] };
-      const choices = sample([...getDistractors(state.words, {char:phrase.char}, "char"), target], 4);
-      state.current = { type:"blank", answer:phrase.char, answerChar:phrase.char, hint:phrase.word, misses:0 };
-      el.promptLabel.textContent = "選一個字，把語詞補完整";
-      el.prompt.innerHTML        = `請把「${blanked}」補完整`;
-      el.prompt.className        = "sentence";
-      el.promptExtra.textContent = phrase.zh;
-      renderAnswers(choices, i => i.char, i => i.char === phrase.char);
-    }
-
     /* ── 讀音對決：多音字 reading challenge ─────────────── */
-    function showHeteronymReading() {
-      const pool = (window.ZH_CONFUSABLE_DATA && window.ZH_CONFUSABLE_DATA.heteronyms) || [];
+    function showHeteronymReading(given) {
+      let pool = given && given.length ? given : heteronymPool();
+      if (!pool.length) pool = (window.ZH_CONFUSABLE_DATA && window.ZH_CONFUSABLE_DATA.heteronyms) || [];
       if (pool.length === 0) return showCharMeaning();
       const entry   = pool[Math.floor(Math.random() * pool.length)];
       const reading = entry.readings[Math.floor(Math.random() * entry.readings.length)];
       const example = reading.examples[Math.floor(Math.random() * reading.examples.length)];
-      const highlighted = example.split(entry.char).join(`<span class="hl-char">${entry.char}</span>`);
+      const highlighted = esc(example).split(esc(entry.char)).join(`<span class="hl-char">${esc(entry.char)}</span>`);
       const choices = sample(entry.readings, entry.readings.length);
       state.current = { type:"heteronym", answer:reading.zhuyin, answerChar:entry.char, hint:example, misses:0 };
       el.promptLabel.textContent = "這個字在這個詞裡怎麼念？";
@@ -2106,21 +2254,35 @@
       renderAnswers(choices, r => r.zhuyin, r => r.zhuyin === reading.zhuyin);
     }
 
-    /* ── 字形捉迷藏：易混淆字 fill-in-the-blank ─────────── */
+    /* ── 字形捉迷藏：look-alike characters from her lessons' 字音字形 ── */
     function showConfusableBlank() {
+      const pool = confusablePool();
+      if (!pool.length) return showConfusableLegacy();
+      const group  = pool[Math.floor(Math.random() * pool.length)];
+      const target = group[Math.floor(Math.random() * group.length)];
+      const item   = target.items[Math.floor(Math.random() * target.items.length)];
+      const choices = sample([...new Set(group.map(m => m.char))], 4);
+      if (!choices.includes(target.char)) choices[0] = target.char;
+      state.current = { type:"confusable", answer:target.char, answerChar:target.char, hint:item.w, misses:0 };
+      el.promptLabel.textContent = "選一個字，把詞語補完整";
+      el.prompt.innerHTML        = `請把「${esc(item.w).split(esc(target.char)).join('<span class="blank-slot"></span>')}」補完整`;
+      el.prompt.className        = "sentence";
+      el.promptExtra.textContent = item.z;
+      renderAnswers(sample(choices, choices.length), c => c, c => c === target.char);
+    }
+
+    function showConfusableLegacy() {
       const pool = (window.ZH_CONFUSABLE_DATA && window.ZH_CONFUSABLE_DATA.confusables) || [];
       if (pool.length === 0) return showCharMeaning();
       const group  = pool[Math.floor(Math.random() * pool.length)];
       const target = group.chars[Math.floor(Math.random() * group.chars.length)];
       const example = target.examples[Math.floor(Math.random() * target.examples.length)];
-      const blanked = example.replace(target.char, "＿");
-      const choices = sample(group.chars, group.chars.length);
       state.current = { type:"confusable", answer:target.char, answerChar:target.char, hint:example, misses:0 };
       el.promptLabel.textContent = "選一個字，把詞語補完整";
-      el.prompt.innerHTML        = `請把「${blanked}」補完整`;
+      el.prompt.innerHTML        = `請把「${esc(example.replace(target.char, "＿"))}」補完整`;
       el.prompt.className        = "sentence";
       el.promptExtra.textContent = target.zhuyin;
-      renderAnswers(choices, c => c.char, c => c.char === target.char);
+      renderAnswers(sample(group.chars, group.chars.length), c => c.char, c => c.char === target.char);
     }
 
     /* ── Matching game ────────────────────────────────── */
