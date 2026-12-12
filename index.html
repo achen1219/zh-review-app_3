@@ -344,6 +344,13 @@
     .phrase-group ul { margin: 0; padding-left: 20px; }
 
     .review-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .review-again {
+      justify-self: start; align-self: start; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      background: #fff; color: var(--teal-dk); border: 1.5px solid rgba(13,148,136,.35);
+      font-weight: 800; cursor: pointer; margin-bottom: 10px;
+    }
+    .review-again:hover { background: #f0fdfa; }
+    .review-again[hidden] { display: none; }
 
     /* ─── Mode / challenge tabs ───────────────────────── */
     .mode-row, .challenge-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -1078,7 +1085,7 @@
         <div id="reviewGate" class="review-gate">
           <div class="review-top">
             <span id="reviewProgress">生字卡 1 / 1</span>
-            <span>先看完今天的生字卡，才可以開始遊戲。</span>
+            <span id="reviewHint">先看完今天的生字卡，才可以開始遊戲。</span>
           </div>
           <div id="studyCard" class="study-card zhuyin-text">
             <div class="study-visual">
@@ -1113,6 +1120,8 @@
           <button class="mode" data-mode="phraseMeaning">看語詞選意思</button>
           <button class="mode" data-mode="sentenceBlank">句子填空</button>
         </div>
+
+        <button id="reviewAgain" class="review-again" type="button" hidden>📖 再看一次今天的生字卡</button>
 
         <div class="question">
           <div>
@@ -1417,6 +1426,8 @@
       words: [], phrasePool: [],
       activeDate: "",
       reviewIndex: 0, reviewComplete: false,
+      reviewed: {},          // date -> true once that day's cards were looked through (synced)
+      petTickAt: 0,          // when pet stats were last brought up to date (ms)
       challengeMode: false, challengeType: "quick",
       bubbleLives: 3, bubbleMissed: [], bubbleTargetTimer: null,
       shopCategory: "pets",
@@ -1467,6 +1478,8 @@
       prevCard:        document.querySelector("#prevCard"),
       nextCard:        document.querySelector("#nextCard"),
       finishReview:    document.querySelector("#finishReview"),
+      reviewAgain:     document.querySelector("#reviewAgain"),
+      reviewHint:      document.querySelector("#reviewHint"),
       shopBanner:      document.querySelector("#shopBanner"),
       shopTabs:        document.querySelector("#shopTabs"),
       shop:            document.querySelector("#shop"),
@@ -1638,7 +1651,7 @@
        ["happy","happyText","happyEmoji"],
        ["clean","cleanText","cleanEmoji"]
       ].forEach(([key, textId, emojiId]) => {
-        const value = state.stats[key] ?? 0;
+        const value = Math.round(state.stats[key] ?? 0);
         el[key].style.width = `${value}%`;
         el[textId].textContent = value;
         el[key].classList.remove("high","mid","low");
@@ -1690,13 +1703,16 @@
         state.inventory.ownedPets.forEach(p => { state.petStats[p] ||= { hunger:55, happy:55, clean:55 }; });
         state.stats   = state.petStats[state.inventory.pet] || state.stats;
         state.history = saved.history || {};
+        state.reviewed  = saved.reviewed || {};
+        state.petTickAt = saved.petTickAt || 0;
       } catch { state.history = {}; }
     }
 
     function progressPayload() {
       return {
         coins: state.coins, stats: state.stats,
-        petStats: state.petStats, inventory: state.inventory, history: state.history
+        petStats: state.petStats, inventory: state.inventory, history: state.history,
+        reviewed: state.reviewed, petTickAt: state.petTickAt
       };
     }
 
@@ -1772,6 +1788,11 @@
       state.inventory = cloud.inventory || state.inventory;
       state.petStats  = cloud.petStats || state.petStats;
       state.history   = cloud.history || state.history;
+      state.reviewed  = { ...state.reviewed, ...(cloud.reviewed || {}) };   // reviewed on either device counts
+      state.petTickAt = cloud.petTickAt || Date.now();                       // older saves: start the clock now
+      state.stats     = state.petStats[state.inventory.pet] || state.stats;
+      decayPets();
+      if (!state.challengeMode && !state.reviewComplete && state.reviewed[state.activeDate]) setPracticeLocked(false);
       localStorage.setItem("zhPetReviewProgress", JSON.stringify(progressPayload()));
       applyInventory();
       renderShopTabs();
@@ -1942,7 +1963,7 @@
         el.dailyWords.append(chip);
       });
       renderReviewCard();
-      setPracticeLocked(true);
+      setPracticeLocked(!state.reviewed[date]);     // cards already looked through today: straight to questions
     }
 
     function buildChallengePools() {
@@ -1962,6 +1983,7 @@
       }
       state.reviewComplete = true;
       el.reviewGate.hidden = true;
+      el.reviewAgain.hidden = true;
       document.querySelector(".question").hidden = false;
       el.answers.hidden = false;
       el.feedback.hidden = false;
@@ -1971,6 +1993,11 @@
 
     function setPracticeLocked(locked) {
       state.reviewComplete = !locked;
+      const seen = !!state.reviewed[state.activeDate];
+      el.reviewAgain.hidden = locked || !seen || state.challengeMode;
+      el.reviewHint.textContent = seen ? "今天的生字卡已經看過了 ✓ 想再看就看，看完按「回到練習」。"
+                                       : "先看完今天的生字卡，才可以開始遊戲。";
+      el.finishReview.textContent = seen ? "回到練習" : "我看完了，開始遊戲";
       document.querySelector(".mode-row").hidden = true;
       document.querySelector(".question").hidden = locked;
       el.answers.hidden    = locked;
@@ -2558,7 +2585,7 @@
       el.prevCard.disabled  = state.reviewIndex === 0;
       el.nextCard.textContent = state.reviewIndex === state.words.length - 1 ? "最後一張" : "下一張";
       el.nextCard.disabled    = state.reviewIndex === state.words.length - 1;
-      el.finishReview.disabled = state.reviewIndex !== state.words.length - 1;
+      el.finishReview.disabled = !state.reviewed[state.activeDate] && state.reviewIndex !== state.words.length - 1;
     }
 
     function sample(list, count) {
@@ -2745,7 +2772,6 @@
           _matchSelectedChip = null; _matchSelectedChar = null; _matchSelectedSide = null;
           state.streak = 0;
           recordQuestion("wrong", 0);
-          tickPet();
           updateUi();
           setTimeout(() => {
             aChip.classList.remove("wrong");
@@ -2844,7 +2870,6 @@
       state.bubbleLives -= 1;
       state.streak = 0;
       recordQuestion("wrong", 0);
-      tickPet();
       updateUi();
       setFeedback(`${reason}：「${state.current.answer}」。剩 ${state.bubbleLives} 次機會。`, "wrong");
       if (state.bubbleLives <= 0) endBubbleRound();
@@ -2949,7 +2974,6 @@
       state.locked = true;
       state.streak = 0;
       recordQuestion("wrong", 0);
-      tickPet();
       revealCorrectAnswer();
       updateUi();
       const charToReview = state.current.answerChar || state.current.answer;
@@ -2978,18 +3002,36 @@
       state.coins   = Math.round((state.coins + reward) * 10) / 10;
       recordQuestion(result, reward);
       addBadgeForProgress();
-      tickPet();
+      cheerPets();
       updateUi();
     }
 
-    function tickPet() {
+    /* ── Pet care over time ───────────────────────────────
+       Pets get hungry, bored and dirty as real time passes, not per question (it used to drop
+       every stat by 1 on every answer, so a full pet emptied in minutes of 泡泡快打). From 100:
+       hunger and happiness last about 4 days, cleanliness about 5½. Each correct answer cheers
+       all her pets up (+1 happy), so practising keeps them happy; food and baths are bought. */
+    const PET_DECAY_PER_HOUR = { hunger: 1, happy: 1, clean: 0.75 };
+
+    function decayPets(now = Date.now()) {
+      if (!state.petTickAt) { state.petTickAt = now; return; }
+      const hours = (now - state.petTickAt) / 3600000;
+      if (hours <= 0) return;
       state.inventory.ownedPets.forEach(pet => {
         const s = state.petStats[pet] ||= { hunger:55, happy:55, clean:55 };
-        s.hunger = Math.max(0, s.hunger - 1);
-        s.happy  = Math.max(0, s.happy  - 1);
-        s.clean  = Math.max(0, s.clean  - 1);
+        for (const k in PET_DECAY_PER_HOUR) s[k] = Math.max(0, s[k] - PET_DECAY_PER_HOUR[k] * hours);
       });
-      state.stats = state.petStats[state.inventory.pet];
+      state.petTickAt = now;
+      state.stats = state.petStats[state.inventory.pet] || state.stats;
+    }
+
+    function cheerPets() {
+      decayPets();
+      state.inventory.ownedPets.forEach(pet => {
+        const s = state.petStats[pet] ||= { hunger:55, happy:55, clean:55 };
+        s.happy = Math.min(100, s.happy + 1);
+      });
+      state.stats = state.petStats[state.inventory.pet] || state.stats;
       saveProgress();
     }
 
@@ -2997,6 +3039,7 @@
     function buy(key) {
       const item = shop[key];
       if (!item) return;
+      decayPets();
       const consumable   = item.consumable;
       const permanent    = !consumable;
       const alreadyOwned = state.inventory.owned.includes(key) || state.inventory.pet === item.pet;
@@ -3237,7 +3280,22 @@
     el.prevCard.addEventListener("click", () => { state.reviewIndex = Math.max(0, state.reviewIndex-1); renderReviewCard(); });
     el.nextCard.addEventListener("click", () => { state.reviewIndex = Math.min(state.words.length-1, state.reviewIndex+1); renderReviewCard(); });
 
-    el.finishReview.addEventListener("click", () => { addBadge("看完生字卡 📖"); setPracticeLocked(false); });
+    el.finishReview.addEventListener("click", () => {
+      if (!state.reviewed[state.activeDate]) {
+        state.reviewed[state.activeDate] = true;
+        const keep = Object.keys(state.reviewed).sort().slice(-60);          // last ~2 months is plenty
+        state.reviewed = Object.fromEntries(keep.map(d => [d, true]));
+        saveProgress();
+      }
+      addBadge("看完生字卡 📖");
+      setPracticeLocked(false);
+    });
+    el.reviewAgain.addEventListener("click", () => {
+      state.reviewIndex = 0;
+      renderReviewCard();
+      setPracticeLocked(true);
+      el.reviewGate.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     el.reloadDaily.addEventListener("click",  () => { buildPools(); });
     el.practiceDate.addEventListener("change", () => { buildPools(); addBadge("換日期練習"); });
 
@@ -3247,6 +3305,8 @@
       state.inventory = { pet:"dog", accessories:[], equipped:{}, owned:[], ownedPets:["dog"] };
       state.petStats  = { dog:{ hunger:55, happy:55, clean:55 } };
       state.history   = {};
+      state.reviewed  = {};
+      state.petTickAt = Date.now();
       saveProgress(); applyInventory(); renderStreak(); updateUi();
     });
 
@@ -3321,6 +3381,7 @@
     el.practiceDate.max = scheduleDates[scheduleDates.length - 1];
     document.body.dataset.view = "practice";
     loadProgress();
+    decayPets();
     checkDailyEnforcement();
     buildPools();
     applyInventory();
@@ -3329,6 +3390,7 @@
     renderBadges();
     updateUi();
     syncFromCloudOnBoot();
+    setInterval(() => { decayPets(); updateStatBars(); updatePetExpression(); }, 60000);
 
     const splashEl = document.getElementById("splash");
     if (splashEl) {
