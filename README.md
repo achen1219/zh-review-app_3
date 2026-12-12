@@ -21,13 +21,28 @@ pet happy — skipping a day has consequences!
 | 🃏 配對遊戲 | Match characters to meanings |
 | 🔊 讀音對決 | Heteronyms (破音字): pick the right pronunciation in context |
 | 🔍 字形捉迷藏 | Visually confusable characters: find the right one |
+| 🎧 聽音選詞 | Hear a word, tap it among look-alike, close-sounding and same-length words (not part of 每日練習) |
 
 ### Features
 
 - 🛍️ Pet shop with pets, food, baths, toys, clothes, and shoes
 - 📖 Missed-answer review: get a question wrong and the flashcard comes back
 - ☁️ Cross-device sync via a 6-character family code (Firebase Firestore)
-- 📊 Parent dashboard with practice days, accuracy, and per-day history
+- 📊 Parent dashboard with practice days, accuracy, per-day history, and 🧩 最需要加強的字 (her
+  hardest characters, tap one to open its card)
+- 🔊 Sound: the device's own Taiwanese Mandarin voice (iPad Mei-Jia; Windows Yating/Hanhan/Zhiwei)
+  reads the character, each word, the example sentence and the other readings; hidden where no
+  Mandarin voice exists. 縱/禁 alone or in their card-reading words (縱谷, 不禁) are spoken as
+  蹤/金, because the voices default to the other reading
+- ✍️ Stroke order: the official animation of 教育部《國字標準字體筆順學習網》 (Taiwan standard),
+  shown in the app through the site's own embed frame (`dictFrame.jsp?ID=<code point>`); tap to
+  play, needs internet. The button only appears for characters on the site's embed list
+  (`strokeChars` in practice-data.js; every lesson character except 鶇)
+- 🔁 Mistake memory per character (`state.charStats`, synced): a miss adds 2 to its "needs practice"
+  score, a second-try answer 0.7, each first-try answer shrinks it ×0.7. The daily deck gives each
+  character a share of the 30 questions: 1, +1.5 in its first 3 days on the schedule, + its score
+  (max 3); up to 3 characters from earlier days with a score ≥ 1 join the day (marked 🔁 常錯的字).
+  Only multiple-choice answers count, not the speed games (bubbles, matching)
 - 📱 Installable as a home-screen app on iPad/Android (PWA manifest)
 
 ## Project structure
@@ -80,6 +95,10 @@ lacked).
 The zhuyin web font only knows each character's default reading; characters whose lesson
 reading differs (`FONT_READING_FIX` in index.html: 縱 ㄗㄨㄥ, 禁 ㄐㄧㄣ) are drawn in the
 plain font with the correct zhuyin beside them.
+
+Stroke-order coverage comes from the site's list 全筆順動畫嵌入碼網址列表.csv (6,063 characters),
+kept as `practice-src/src-text/moe-stroke-embeds.csv` (not published). `build_practice.py` turns
+it into `strokeChars`; without the CSV it keeps the list from the last build.
 
 ## Study-card pictures
 

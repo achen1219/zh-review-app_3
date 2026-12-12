@@ -313,6 +313,32 @@
     .chip-go { color: var(--purple); font-weight: 900; margin-left: 2px; }
     .tap-hint { font-family: var(--font-ui); font-size: .72rem; font-weight: 700; color: var(--muted); margin-left: 6px; }
 
+    /* Sound and stroke-order buttons on cards */
+    .card-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tool-btn {
+      font-family: var(--font-ui); font-weight: 800; font-size: .92rem; padding: 6px 14px; border-radius: 999px;
+      border: 1.5px solid rgba(13,148,136,.35); background: #fff; color: var(--teal-dk); cursor: pointer;
+    }
+    .tool-btn:hover { background: #f0fdfa; }
+    .tool-btn[hidden] { display: none; }
+    .say-btn {
+      font-family: var(--font-ui); font-size: .8em; line-height: 1; border: 0; background: none; cursor: pointer;
+      padding: 2px 4px; margin-left: 2px; vertical-align: middle; border-radius: 6px;
+    }
+    .say-btn:hover { background: #f0fdfa; }
+    .no-speech .speak-btn, .no-speech .say-btn, .no-speech [data-challenge="listen"] { display: none !important; }
+    .listen-prompt { display: grid; place-items: center; }
+    .listen-btn {
+      font-size: 3rem; width: 112px; height: 112px; border-radius: 50%; border: 0; cursor: pointer;
+      background: linear-gradient(135deg, #a78bfa, #2dd4bf); color: #fff; box-shadow: var(--shadow-sm);
+    }
+    .listen-btn:active { transform: scale(.95); }
+    .stroke-overlay { z-index: 1050; }
+    .modal-box.stroke-box { max-width: 360px; width: auto; padding: 16px; }
+    .stroke-wrap { margin: 0 auto; overflow: hidden; border-radius: 12px; background: #f8fafc; }
+    #strokeFrame { width: 300px; height: 520px; border: 0; display: block; transform-origin: 0 0; }
+    .stroke-credit { margin: 8px 0 0; text-align: center; font-size: .78rem; color: var(--muted); }
+
     /* Character card pop-up (tap a look-alike chip) */
     .char-card-box { max-height: calc(100dvh - 32px); overflow-y: auto; }
     .char-card-head {
@@ -949,6 +975,18 @@
     .parent-stat strong { display: block; font-size: 1.35rem; margin-bottom: 2px; color: var(--teal-dk); font-weight: 900; }
 
     .history-list { display: grid; gap: 7px; }
+    .trouble-title { margin: 6px 0 0; font-size: 1.05rem; color: var(--rose); }
+    .trouble-note { margin: 0; color: var(--muted); font-size: .85rem; font-weight: 700; }
+    .trouble-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .trouble-chip {
+      display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; text-align: left;
+      padding: 6px 12px; border-radius: 12px; border: 1.5px solid #fecdd3; background: #fff1f2; color: inherit;
+      cursor: pointer; font-family: var(--font-ui);
+    }
+    .trouble-chip:hover { background: #ffe4e6; }
+    .trouble-chip b { grid-row: span 2; font-size: 1.7rem; color: var(--rose); }
+    .trouble-chip span { font-weight: 800; font-size: .85rem; }
+    .trouble-chip small { color: var(--muted); font-size: .75rem; font-weight: 700; }
 
     .history-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; font-weight: 800; }
 
@@ -1093,6 +1131,10 @@
               <figure id="studyArtBox" class="study-art" hidden><img id="studyArt" alt="" decoding="async"></figure>
             </div>
             <div class="study-fields">
+            <div class="card-tools">
+              <button type="button" class="tool-btn speak-btn" id="studySpeak">🔊 聽一聽</button>
+              <button type="button" class="tool-btn stroke-btn" id="studyStroke">✍️ 看筆順</button>
+            </div>
               <div class="study-line"><span>注音：</span><strong id="studyBopomofo"></strong></div>
               <div class="study-line"><span>部首：</span><strong id="studyRadical"></strong></div>
               <div class="study-line"><span>定義：</span><strong id="studyDefinition" class="zhuyin-text"></strong></div>
@@ -1113,6 +1155,7 @@
           <button class="challenge-tab" data-challenge="match">🃏 配對遊戲</button>
           <button class="challenge-tab" data-challenge="heteronym">🔊 讀音對決</button>
           <button class="challenge-tab" data-challenge="confusable">🔍 字形捉迷藏</button>
+          <button class="challenge-tab" data-challenge="listen">🎧 聽音選詞</button>
         </div>
 
         <div class="mode-row" aria-label="練習模式" hidden>
@@ -1274,6 +1317,9 @@
           <button id="changeFamilyCode" class="small-button">設定／更換</button>
         </div>
         <div id="parentStats" class="parent-grid"></div>
+        <h3 class="trouble-title">🧩 最需要加強的字</h3>
+        <p class="trouble-note">錯＝兩次都答錯　差一點＝第二次才答對　對＝一次就答對。這些字在每日練習裡會多出現幾次；點一下看字卡。</p>
+        <div id="troubleList" class="trouble-list"></div>
         <div id="historyList" class="history-list"></div>
       </section>
     </main>
@@ -1297,6 +1343,9 @@
           <figure id="missedArtBox" class="study-art" hidden><img id="missedArt" alt="" decoding="async"></figure>
         </div>
         <div class="study-fields">
+          <div class="card-tools">
+            <button type="button" class="tool-btn speak-btn" id="missedSpeak">🔊 聽一聽</button>
+          </div>
           <div class="study-line"><span>注音：</span><strong id="missedBopomofo"></strong></div>
           <div class="study-line"><span>部首：</span><strong id="missedRadical"></strong></div>
           <div class="study-line"><span>定義：</span><strong id="missedDef" class="zhuyin-text"></strong></div>
@@ -1322,6 +1371,10 @@
           <figure id="ccArtBox" class="study-art" hidden><img id="ccArt" alt="" decoding="async"></figure>
         </div>
         <div class="study-fields">
+          <div class="card-tools">
+            <button type="button" class="tool-btn speak-btn" id="ccSpeak">🔊 聽一聽</button>
+            <button type="button" class="tool-btn stroke-btn" id="ccStroke">✍️ 看筆順</button>
+          </div>
           <div class="study-line"><span>注音：</span><strong id="ccBopomofo"></strong></div>
           <div class="study-line"><span>部首：</span><strong id="ccRadical"></strong></div>
           <div class="study-line"><span>定義：</span><strong id="ccDef" class="zhuyin-text"></strong></div>
@@ -1329,6 +1382,18 @@
           <div id="ccPhrases"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Stroke order: the official embed of 教育部《國字標準字體筆順學習網》 (Taiwan standard) -->
+  <div id="strokeOverlay" class="modal-overlay stroke-overlay" hidden>
+    <div class="modal-box stroke-box" role="dialog" aria-modal="true" aria-labelledby="strokeTitle">
+      <div class="char-card-head">
+        <span id="strokeTitle"></span>
+        <button id="strokeClose" class="small-button" type="button">✕ 關閉</button>
+      </div>
+      <div id="strokeWrap" class="stroke-wrap"><iframe id="strokeFrame" title="筆順動畫" allow="fullscreen"></iframe></div>
+      <p class="stroke-credit">筆順動畫：教育部《國字標準字體筆順學習網》（需要網路）</p>
     </div>
   </div>
 
@@ -1393,7 +1458,7 @@
   <script src="game-data.js?v=840c7c5e"></script>
   <script src="confusable-data.js?v=b7238d01"></script>
   <script src="card-images.js?v=dbb90307"></script>
-  <script src="practice-data.js?v=10962d61"></script>
+  <script src="practice-data.js?v=37948256"></script>
   <script>
     const DATA = window.ZH_REVIEW_DATA;
 
@@ -1428,6 +1493,7 @@
       reviewIndex: 0, reviewComplete: false,
       reviewed: {},          // date -> true once that day's cards were looked through (synced)
       petTickAt: 0,          // when pet stats were last brought up to date (ms)
+      charStats: {},         // per character: d (how much it needs practice), r/h/w counts, lw/ls dates
       challengeMode: false, challengeType: "quick",
       bubbleLives: 3, bubbleMissed: [], bubbleTargetTimer: null,
       shopCategory: "pets",
@@ -1462,6 +1528,7 @@
       dailyGoalFill:   document.querySelector("#dailyGoalFill"),
       badges:          document.querySelector("#badges"),
       parentStats:     document.querySelector("#parentStats"),
+      troubleList:     document.querySelector("#troubleList"),
       historyList:     document.querySelector("#historyList"),
       clearHistory:    document.querySelector("#clearHistory"),
       reviewGate:      document.querySelector("#reviewGate"),
@@ -1705,6 +1772,7 @@
         state.history = saved.history || {};
         state.reviewed  = saved.reviewed || {};
         state.petTickAt = saved.petTickAt || 0;
+        state.charStats = saved.charStats || {};
       } catch { state.history = {}; }
     }
 
@@ -1712,7 +1780,7 @@
       return {
         coins: state.coins, stats: state.stats,
         petStats: state.petStats, inventory: state.inventory, history: state.history,
-        reviewed: state.reviewed, petTickAt: state.petTickAt
+        reviewed: state.reviewed, petTickAt: state.petTickAt, charStats: state.charStats
       };
     }
 
@@ -1790,6 +1858,7 @@
       state.history   = cloud.history || state.history;
       state.reviewed  = { ...state.reviewed, ...(cloud.reviewed || {}) };   // reviewed on either device counts
       state.petTickAt = cloud.petTickAt || Date.now();                       // older saves: start the clock now
+      state.charStats = cloud.charStats || state.charStats;
       state.stats     = state.petStats[state.inventory.pet] || state.stats;
       decayPets();
       if (!state.challengeMode && !state.reviewComplete && state.reviewed[state.activeDate]) setPracticeLocked(false);
@@ -1915,6 +1984,7 @@
       el.missedEnglish.textContent  = entry.en || "";
       el.missedEnglish.closest(".study-en").hidden = !entry.en;
       showCardArt(el.missedCard, el.missedArtBox, el.missedArt, char);
+      setCardTools($cc("missedSpeak"), null, char);
       renderCardExtras(el.missedPhrases, char, entry, true);
       el.missedOverlay.hidden = false;
       el.missedTimerBar.style.transition = "none";
@@ -2035,7 +2105,8 @@
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
       const zooms = document.querySelectorAll(".art-zoom");
-      if (zooms.length) zooms.forEach(z => z.remove());
+      if (!document.querySelector("#strokeOverlay").hidden) closeStroke();
+      else if (zooms.length) zooms.forEach(z => z.remove());
       else if (!document.querySelector("#charCardOverlay").hidden) closeCharCard();
     });
 
@@ -2057,6 +2128,7 @@
       $cc("ccEnglish").textContent  = e.en || "";
       $cc("ccEnglish").closest(".study-en").hidden = !e.en;
       showCardArt($cc("ccCard"), $cc("ccArtBox"), $cc("ccArt"), ch);
+      setCardTools($cc("ccSpeak"), $cc("ccStroke"), ch);
       renderCardExtras($cc("ccPhrases"), ch, e, false);
       const prev = _ccStack[_ccStack.length - 2];
       $cc("charCardBack").hidden = !prev;
@@ -2075,6 +2147,10 @@
       openCharCard(chip.dataset.char);
     });
     $cc("charCardClose").addEventListener("click", closeCharCard);
+    document.addEventListener("click", e => {
+      const t = e.target.closest(".trouble-chip[data-card]");
+      if (t) { _ccStack.length = 0; openCharCard(t.dataset.card); }
+    });
     $cc("charCardBack").addEventListener("click", () => { _ccStack.pop(); openCharCard(_ccStack[_ccStack.length - 1], false); });
     $cc("charCardOverlay").addEventListener("click", e => { if (e.target.id === "charCardOverlay") closeCharCard(); });
 
@@ -2123,20 +2199,20 @@
       };
       if (p && p.words && p.words.length) {
         const words = compact ? p.words.slice(0, 3) : p.words;
-        add("常用詞", `<ul>${words.map(w => `<li class="zhuyin-text"><span class="phrase-word">${markChar(w.w, ch)}</span>` +
+        add("常用詞", `<ul>${words.map(w => `<li class="zhuyin-text"><span class="phrase-word">${markChar(w.w, ch)}</span>${sayBtn(w.w)}` +
           `${w.zh ? "：" + zy(w.zh) : ""}${w.en ? ` <em class="word-en">${esc(w.en)}</em>` : ""}</li>`).join("")}</ul>`);
       } else if ((entry.phrases || []).length) {
         add("常用詞", `<ul>${entry.phrases.slice(0, compact ? 2 : 4).map(ph =>
-          `<li class="zhuyin-text"><span class="phrase-word">${zy(ph.word)}</span>：${zy(ph.zh)}</li>`).join("")}</ul>`);
+          `<li class="zhuyin-text"><span class="phrase-word">${zy(ph.word)}</span>${sayBtn(ph.word)}：${zy(ph.zh)}</li>`).join("")}</ul>`);
       }
       if (p && p.sentences && p.sentences.length) {
-        add("例句", `<p class="example zhuyin-text">${markChar(p.sentences[0], ch)}</p>`);
+        add("例句", `<p class="example zhuyin-text">${markChar(p.sentences[0], ch)}${sayBtn(p.sentences[0])}</p>`);
       }
       if (compact) return;
       const others = readingsFor(ch).filter(r => r.zhuyin !== entry.bopomofo);
       if (others.length) {
         add("也念", `<p class="also-read">${others.map(r =>
-          `<b>${esc(r.zhuyin)}</b>　${r.words.map(w => markChar(w, ch)).join("、")}`).join("<br>")}</p>`);
+          `<b>${esc(r.zhuyin)}</b>　${r.words.map(w => markChar(w, ch)).join("、")}${sayBtn(r.words.join("，"))}`).join("<br>")}</p>`);
       }
       const looks = lookalikesFor(ch);
       if (looks.length) {
@@ -2236,6 +2312,142 @@
       return pool;
     }
 
+    /* ── Sound: the device's own Taiwanese Mandarin voice (Web Speech API) ─────
+       iPad/iPhone: Mei-Jia (zh-TW); Windows: Hanhan / Yating / Zhiwei. No zh-TW voice → any
+       Mandarin voice; none at all → every 🔊 and the listening game hide themselves.
+       The voice reads 縱 and 禁 with their other reading (ㄗㄨㄥˋ, ㄐㄧㄣˋ). Where the card's reading is
+       known to be meant (the lone character, and its listed words such as 縱谷, 不禁), a same-sounding
+       character is spoken instead; anywhere else the voice's own reading is kept. */
+    const SPEAK_AS = { "縱":"蹤", "禁":"金" };
+    function speakFix(text) {
+      if (SPEAK_AS[text]) return SPEAK_AS[text];
+      return text.replace(/[縱禁]/g, (c, i) => {
+        const card = FONT_READING_FIX[c];
+        const cardWords = readingsFor(c).filter(r => r.zhuyin === card).flatMap(r => r.words);
+        const inCardWord = cardWords.some(w => {
+          for (let j = text.indexOf(w); j >= 0; j = text.indexOf(w, j + 1)) if (i >= j && i < j + w.length) return true;
+          return false;
+        });
+        return inCardWord ? SPEAK_AS[c] : c;
+      });
+    }
+    const Speech = { voice:null, ready:false };
+    function pickVoice() {
+      if (!window.speechSynthesis) { document.body.classList.add("no-speech"); return; }
+      const vs = speechSynthesis.getVoices();
+      if (!vs.length) return;                                    // not loaded yet: voiceschanged will call again
+      const tw = vs.filter(v => /^zh[-_]TW/i.test(v.lang));
+      const zh = vs.filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|Cantonese/i.test(v.lang + " " + v.name));
+      const liked = [/Mei-?Jia|美佳/i, /Yating/i, /Hanhan/i, /Zhiwei/i];
+      Speech.voice = liked.map(re => tw.find(v => re.test(v.name))).find(Boolean) || tw[0] || zh[0] || null;
+      Speech.ready = true;
+      document.body.classList.toggle("no-speech", !Speech.voice);
+    }
+    if (window.speechSynthesis) {
+      pickVoice();
+      speechSynthesis.addEventListener?.("voiceschanged", pickVoice);
+      // iOS only lets a page speak after speech started from a tap: start a silent one on the first tap.
+      document.addEventListener("pointerdown", () => {
+        try { speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } catch (e) {}
+      }, { once:true });
+    } else document.body.classList.add("no-speech");
+    const speechOk = () => !!window.speechSynthesis && (!Speech.ready || !!Speech.voice);
+
+    function speak(text, rate = 0.85) {
+      if (!speechOk() || !text) return false;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(speakFix(text));
+      u.lang = "zh-TW";
+      if (Speech.voice) u.voice = Speech.voice;
+      u.rate = rate;
+      speechSynthesis.speak(u);
+      return true;
+    }
+    const speakChar = ch => speak(ch, 0.7);
+    const sayBtn = t => `<button type="button" class="say-btn" data-say="${esc(t)}" aria-label="念出來">🔊</button>`;
+
+    /* ── Stroke order: the official animation, shown inside the app ─────────────
+       教育部《國字標準字體筆順學習網》 offers an embed frame per character (Taiwan standard order;
+       list in practice-data.js strokeChars, from the site's 全筆順動畫嵌入碼網址列表). */
+    let _strokeSet = null;
+    const hasStroke = ch => (_strokeSet ||= new Set(PRACTICE.strokeChars || "")).has(ch);
+    function setCardTools(speakBtn, strokeBtn, ch) {
+      if (speakBtn) speakBtn.dataset.char = ch;
+      if (strokeBtn) { strokeBtn.dataset.char = ch; strokeBtn.hidden = !hasStroke(ch); }
+    }
+    function fitStroke() {
+      const k = Math.min(1, (window.innerHeight - 150) / 520, (window.innerWidth - 64) / 300);
+      $cc("strokeFrame").style.transform = k < 1 ? `scale(${k})` : "";
+      $cc("strokeWrap").style.width  = `${Math.floor(300 * k)}px`;
+      $cc("strokeWrap").style.height = `${Math.floor(520 * k)}px`;
+    }
+    function openStroke(ch) {
+      if (!hasStroke(ch)) return;
+      $cc("strokeTitle").textContent = `✍️「${ch}」怎麼寫`;
+      $cc("strokeFrame").src = `https://stroke-order.learningweb.moe.edu.tw/dictFrame.jsp?ID=${ch.codePointAt(0)}`;
+      $cc("strokeOverlay").hidden = false;
+      fitStroke();
+    }
+    function closeStroke() {
+      $cc("strokeOverlay").hidden = true;
+      $cc("strokeFrame").src = "about:blank";
+    }
+    window.addEventListener("resize", () => { if (!$cc("strokeOverlay").hidden) fitStroke(); });
+    $cc("strokeClose").addEventListener("click", closeStroke);
+    $cc("strokeOverlay").addEventListener("click", e => { if (e.target.id === "strokeOverlay") closeStroke(); });
+
+    document.addEventListener("click", e => {
+      const say = e.target.closest("[data-say]");
+      if (say) { speak(say.dataset.say); return; }
+      const sp = e.target.closest(".speak-btn[data-char]");
+      if (sp) { speakChar(sp.dataset.char); return; }
+      const st = e.target.closest(".stroke-btn[data-char]");
+      if (st) openStroke(st.dataset.char);
+    });
+
+    // 🎧 聽音選詞 (a 中文挑戰 game only, not part of 每日練習): hear a word, tap it among words that look or sound close: its
+    // look-alikes' words, another word of the same character, other words of the day.
+    function wordReading(word) {
+      return [...word].map(c => (entryFor(c) || {}).bopomofo || c).join(" ");
+    }
+    function qListen(q) {
+      if (!speechOk()) return false;
+      const w = q.data.w, ch = q.char, sound = wordReading(w);
+      const ok = x => x && x !== w && x.length >= 2 && x.length <= 6 && wordReading(x) !== sound;
+      // sounds close: same length, and some syllable matches the target's apart from the tone
+      const bare = c => ((entryFor(c) || {}).bopomofo || "").replace(/[ˊˇˋ˙]/g, "");
+      const tw = [...w].map(bare);
+      const close = [...knownWords()].filter(x => x.length === w.length && ok(x) &&
+        [...x].some((c, i) => c !== w[i] && tw[i] && bare(c) === tw[i]));
+      const byLen = list => list.sort((a, b) => Math.abs(a.length - w.length) - Math.abs(b.length - w.length));
+      const look = sample(lookalikesFor(ch).map(x => x.word).filter(ok), 9);
+      const same = sample(wordsOf({ char:ch, ...entryFor(ch) }).map(x => x.w).filter(ok), 9);
+      const near = sample(close, 9);
+      const day  = byLen(sample(state.words.flatMap(it => it.char === ch ? [] : wordsOf(it).map(x => x.w)).filter(ok), 99));
+      const pools = [look.slice(0, 1), near.slice(0, 1), same.slice(0, 1), look.slice(1), near.slice(1), day];
+      const picks = [];
+      pools.flat().forEach(x => { if (picks.length < 3 && !picks.includes(x)) picks.push(x); });
+      if (picks.length < 3) return false;
+      state.current = { type:"listen", answer:w, answerChar:ch, hint:"", misses:0 };
+      el.promptLabel.textContent = "聽一聽，是哪一個語詞？";
+      el.prompt.innerHTML = `<button type="button" class="listen-btn" data-say="${esc(w)}" aria-label="再聽一次">🔊</button>`;
+      el.prompt.className = "listen-prompt";
+      el.promptExtra.textContent = "聽不清楚？再按一次 🔊";
+      renderAnswers(sample([w, ...picks], 4), x => x, x => x === w);
+      setTimeout(() => { if (state.current && state.current.answer === w) speak(w); }, 300);
+      return true;
+    }
+    function nextListenChallenge() {
+      for (let i = 0; i < 40; i++) {
+        const item = state.words[Math.floor(Math.random() * state.words.length)];
+        const ws = wordsOf(item).filter(x => x.w.length >= 2 && x.w.length <= 6);
+        if (!ws.length) continue;
+        resetRoundUi();
+        if (qListen({ char:item.char, data:ws[Math.floor(Math.random() * ws.length)] })) { state.mode = "listen"; return; }
+      }
+      showCharMeaning();
+    }
+
     /* ── Daily questions: a deck, no repeats, harder kinds first ──────────────
        Every question about the day's characters is a card with its own key. The day's 30 are
        dealt so each character takes its turn, each is asked a different way each time, and the
@@ -2331,7 +2543,7 @@
     // Deal up to `size` cards: characters take turns (shuffled each round, never the same one
     // twice in a row); within a character, prefer heavier kinds, kinds it hasn't had yet, kinds
     // the deck has few of, and words/sentences not used yet today.
-    function dealDeck(words, asked, size = 30) {
+    function dealDeck(words, asked, size = 30, weightOf = () => 1) {
       const byChar = new Map();
       questionCandidates(words).filter(q => !asked.has(q.key)).forEach(q => {
         if (!byChar.has(q.char)) byChar.set(q.char, []);
@@ -2340,12 +2552,19 @@
       const deck = [], typeCount = {}, charTypes = new Map(), usedText = new Set();
       const textOf = q => q.type === "sentence" || q.type === "wrongInSentence" ? "s:" + q.data
                         : q.data && q.data.w ? "w:" + q.data.w : q.data && q.data.word ? "w:" + q.data.word : "";
+      const totalW = [...byChar.keys()].reduce((a, c) => a + weightOf(c), 0) || 1;
+      const share = new Map([...byChar.keys()].map(c => [c, Math.max(1, size * weightOf(c) / totalW)]));
+      const dealt = new Map();
       let last = null;
       while (deck.length < size && byChar.size) {
-        let order = sample([...byChar.keys()], byChar.size);
-        if (order.length > 1 && order[0] === last) order.push(order.shift());
-        for (const ch of order) {
-          if (deck.length >= size) break;
+        // next: the character furthest behind its share (never the same one twice in a row)
+        let ch = null, behind = -Infinity;
+        for (const c of byChar.keys()) {
+          if (c === last && byChar.size > 1) continue;
+          const b = 1 - (dealt.get(c) || 0) / share.get(c) + Math.random() * 0.05;
+          if (b > behind) { ch = c; behind = b; }
+        }
+        {
           const list = byChar.get(ch), used = charTypes.get(ch) || new Set();
           let best = null, bestScore = -1;
           list.forEach(q => {
@@ -2357,12 +2576,51 @@
           list.splice(list.indexOf(best), 1);
           if (!list.length) byChar.delete(ch);
           deck.push(best); last = ch;
+          dealt.set(ch, (dealt.get(ch) || 0) + 1);
           typeCount[best.type] = (typeCount[best.type] || 0) + 1;
           used.add(best.type); charTypes.set(ch, used);
           const t = textOf(best); if (t) usedText.add(t);
         }
       }
       return deck;
+    }
+
+    /* ── Mistake memory per character ──────────────────────────────────────────
+       d = how much a character needs practice: a miss adds 2, a second-try answer 0.7, and each
+       first-try answer shrinks it (×0.7), so two or three right answers after a miss settle it.
+       Saved and synced with the rest of her progress. */
+    function noteChar(ch, result) {
+      if (!ch || !entryFor(ch)) return;
+      const s = state.charStats[ch] ||= { d:0, r:0, h:0, w:0 };
+      if (result === "first")       { s.r++; s.d *= 0.7; }
+      else if (result === "second") { s.h++; s.d = s.d * 0.85 + 0.7; }
+      else                          { s.w++; s.d = s.d * 0.85 + 2; s.lw = todayKey(); }
+      s.d = Math.round(s.d * 100) / 100;
+      s.ls = todayKey();
+    }
+
+    let _introDate = null;
+    // The first day a character was on her schedule (its "new" day).
+    function introDate(ch) {
+      if (!_introDate) {
+        _introDate = {};
+        Object.keys(DATA.schedule).sort().forEach(d => (DATA.schedule[d] || []).forEach(c => { _introDate[c] ||= d; }));
+      }
+      return _introDate[ch] || "";
+    }
+    const daysFrom = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+    // Share of the day's questions: everyone 1; new characters (first 3 days) +1.5; plus how
+    // much she has been missing it (up to +3).
+    function charWeight(ch, date) {
+      const age = introDate(ch) ? daysFrom(introDate(ch), date) : 99;
+      return 1 + (age >= 0 && age <= 2 ? 1.5 : 0) + Math.min(3, (state.charStats[ch] || {}).d || 0);
+    }
+    // Characters from earlier days she keeps missing: up to 3 join the day's questions.
+    function troubleChars(date, exclude) {
+      return Object.entries(state.charStats)
+        .filter(([c, s]) => s.d >= 1 && !exclude.has(c) && DATA.entries[c] && introDate(c) && introDate(c) <= date)
+        .sort((a, b) => b[1].d - a[1].d).slice(0, 3).map(([c]) => c);
     }
 
     function deckScope() {
@@ -2387,14 +2645,22 @@
       if (state.deckScope !== scope) { state.deckScope = scope; state.asked = loadAsked(); state.deck = []; }
       for (let attempt = 0; attempt < 3; attempt++) {
         if (!state.deck.length) {
-          const words = state.challengeMode ? sample(state.words, 12) : state.words;
-          state.deck = dealDeck(words, state.asked);
-          if (!state.deck.length) { state.asked.clear(); state.deck = dealDeck(words, state.asked); }  // all asked: start over
+          let words = sample(state.words, 12), weightOf = () => 1, extras = new Set();
+          if (!state.challengeMode) {
+            extras = new Set(troubleChars(state.activeDate, new Set(state.words.map(w => w.char))));
+            words = [...state.words, ...[...extras].map(c => ({ char:c, ...DATA.entries[c] }))];
+            weightOf = c => extras.has(c) ? 0.5 + Math.min(1, ((state.charStats[c] || {}).d || 0) / 3)
+                                          : charWeight(c, state.activeDate);
+          }
+          state.deck = dealDeck(words, state.asked, 30, weightOf);
+          if (!state.deck.length) { state.asked.clear(); state.deck = dealDeck(words, state.asked, 30, weightOf); }  // all asked: start over
+          state.deck.forEach(q => { q.trouble = extras.has(q.char); });
         }
         while (state.deck.length) {
           const q = state.deck.shift();
           resetRoundUi();
           if (showQuestion(q)) {
+            if (q.trouble) el.promptLabel.textContent = "🔁 常錯的字　" + el.promptLabel.textContent;
             state.mode = q.type;
             state.asked.add(q.key); saveAsked();
             return;
@@ -2408,7 +2674,7 @@
     // A missed character comes back three questions later, asked a different way.
     function requeueChar(ch, type) {
       if (!state.deck) return;
-      const item = state.words.find(w => w.char === ch);
+      const item = state.words.find(w => w.char === ch) || (entryFor(ch) && { char:ch, ...entryFor(ch) });
       if (!item) return;
       const waiting = new Set(state.deck.map(q => q.key));
       const again = questionCandidates([item]).filter(q => q.type !== type && !state.asked.has(q.key) && !waiting.has(q.key));
@@ -2579,6 +2845,7 @@
       el.studyEnglish.textContent      = item.en || "";
       el.studyEnglish.closest(".study-en").hidden = !item.en;
       showCardArt(el.studyCard, el.studyArtBox, el.studyArt, item.char);
+      setCardTools($cc("studySpeak"), $cc("studyStroke"), item.char);
       const next = state.words[state.reviewIndex + 1];          // warm up the next picture
       if (next && CARD_ART[next.char]) new Image().src = CARD_ART[next.char];
       renderCardExtras(el.studyPhrases, item.char, item, false);
@@ -2638,6 +2905,7 @@
       if (state.challengeMode && state.challengeType === "match")      return showMatchingGame();
       if (state.challengeMode && state.challengeType === "heteronym")  return showHeteronymReading();
       if (state.challengeMode && state.challengeType === "confusable") return showConfusableBlank();
+      if (state.challengeMode && state.challengeType === "listen")     return nextListenChallenge();
       // Daily practice + 快問快答: dealt from the question deck (no repeats, harder kinds first).
       nextDeckQuestion();
     }
@@ -2960,6 +3228,7 @@
         state.locked = true;
         const secondTry = state.current.misses > 0;
         const reward    = secondTry ? .5 : 1;
+        noteChar(state.current.answerChar, secondTry ? "second" : "first");
         rewardCorrect(reward, secondTry ? "second" : "first");
         button.classList.add("correct");
         const rect = button.getBoundingClientRect();
@@ -2975,6 +3244,7 @@
       if (state.current.misses === 1) { setFeedback("再試一次，答對還可以賺 0.5 元。", ""); return; }
       state.locked = true;
       state.streak = 0;
+      noteChar(state.current.answerChar, "wrong");
       recordQuestion("wrong", 0);
       hurtPets();
       revealCorrectAnswer();
@@ -3220,6 +3490,13 @@
         <div class="parent-stat"><strong>${accuracy}%</strong><span>答對率</span></div>
         <div class="parent-stat"><strong>${formatMoney(totals.coins)}</strong><span>累計賺元</span></div>
       `;
+      const trouble = Object.entries(state.charStats || {}).filter(([, s]) => s.d >= 0.5)
+        .sort((a, b) => b[1].d - a[1].d || b[1].w - a[1].w).slice(0, 12);
+      el.troubleList.innerHTML = trouble.length ? trouble.map(([c, s]) =>
+        `<button type="button" class="trouble-chip" data-card="${esc(c)}"><b>${esc(c)}</b>` +
+        `<span>錯 ${s.w}・差一點 ${s.h}・對 ${s.r}</span>` +
+        `<small>${s.lw ? `最近答錯 ${s.lw.slice(5).replace("-", "/")}` : "　"}</small></button>`).join("")
+        : `<p class="trouble-note">目前沒有常錯的字 👍</p>`;
       el.historyList.innerHTML = "";
       records.slice(0, 10).forEach(([date, r]) => {
         const row = document.createElement("div");
@@ -3320,6 +3597,7 @@
       state.petStats  = { dog:{ hunger:55, happy:55, clean:55 } };
       state.history   = {};
       state.reviewed  = {};
+      state.charStats = {};
       state.petTickAt = Date.now();
       saveProgress(); applyInventory(); renderStreak(); updateUi();
     });

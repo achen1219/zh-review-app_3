@@ -255,16 +255,29 @@ def main():
                 phrases = [{'word': ph['word'], 'zh': ph['zh']} for k in sorted(t.get('phrases') or {})
                            for ph in t['phrases'][k]][:5]
                 extra[c] = {'radical': t['radical'], 'bopomofo': t['bopomofo'], 'definition': sense1, 'phrases': phrases}
+    # Characters with an official stroke-order animation (教育部《國字標準字體筆順學習網》 embed list,
+    # 全筆順動畫嵌入碼網址列表.csv, kept in src-text/ and not published). Without the CSV, keep the
+    # list from the last build.
+    stroke_csv = HERE / 'src-text' / 'moe-stroke-embeds.csv'
+    if stroke_csv.exists():
+        import csv
+        rows = list(csv.reader(stroke_csv.open(encoding='utf-8-sig')))[1:]
+        stroke = ''.join(sorted({r[2] for r in rows if len(r) >= 4 and r[1].strip().isdigit()
+                                 and chr(int(r[1])) == r[2] and 'dictFrame.jsp?ID=' in r[3]}))
+    else:
+        old_js = (REPO / 'practice-data.js').read_text(encoding='utf-8')
+        stroke = json.loads(old_js[old_js.index('{'):old_js.rindex('}') + 1]).get('strokeChars', '')
     payload = {'source': 'practice-src/build_practice.py', 'chars': chars,
                'groups': {f'L{k}': v for k, v in groups.items()}, 'lessonStarts': starts,
-               'extraEntries': extra}
+               'extraEntries': extra, 'strokeChars': stroke}
     (REPO / 'practice-data.js').write_text(
         '// Per-character practice material (words, example sentences, look-alikes, readings).\n'
         '// Built by practice-src/build_practice.py from the publisher pack + lesson-prep tables; do not edit by hand.\n'
         'window.ZH_PRACTICE = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n',
         encoding='utf-8')
 
-    print("characters:", len(chars), "| extra look-alike cards:", ''.join(extra) or '-')
+    print("characters:", len(chars), "| extra look-alike cards:", ''.join(extra) or '-',
+          "| stroke animations:", len(stroke), "| lesson chars without:", ''.join(c for c in chars if c not in stroke) or '-')
     for k, v in report.items():
         print(f"  {k:18s} {v}")
     print("  no words at all   ", ''.join(missing_words) or '-')
