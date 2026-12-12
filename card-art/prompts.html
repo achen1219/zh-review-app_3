@@ -33,6 +33,8 @@
   button.copied { background:#16a34a !important; color:#fff !important; }
   details { margin-top:8px; } summary { cursor:pointer; color:var(--muted); font-size:.85rem; }
   pre { white-space:pre-wrap; font-size:.78rem; background:#f8fafc; padding:10px; border-radius:10px; }
+  .note { margin:8px 0 10px; color:var(--muted); font-size:.9rem; }
+  .tag { font-size:.7rem; background:#fef3c7; color:#92400e; border-radius:99px; padding:2px 8px; vertical-align:middle; }
   .singles { columns:3 220px; padding-left:18px; }
   .singles li { break-inside:avoid; margin:4px 0; } .singles span { color:var(--muted); font-size:.85rem; }
 </style>
@@ -49,6 +51,796 @@
     4. Do the sheets in order if you can. If one panel comes out wrong, use <b>Redo one picture</b> at the bottom.
   </div>
   <div class="progress"><span id="progText"></span><div class="bar"><i id="progBar"></i></div></div>
+  <h2 style="margin-top:22px">⚡ 10 sheets in one request <small class="tag">test</small></h2>
+  <div class="steps">
+    One prompt asks ChatGPT for up to 10 separate sheet images, in order. If it stops early, type <b>continue</b>.<br>
+    Download every image <b>in the order ChatGPT shows them</b> and drop them all into <code>card-art/inbox</code>.
+    No renaming needed: just tell Claude which sheets they are (e.g. "sheets 1–10"). Claude checks every panel
+    before anything goes live, so if ChatGPT shuffled or skipped one, it gets caught.
+  </div>
+  <div class="grid">
+    <article class="sheet batch" data-chars="[&quot;拔&quot;, &quot;梁&quot;, &quot;毀&quot;, &quot;瘡&quot;, &quot;痍&quot;, &quot;淵&quot;, &quot;災&quot;, &quot;瀰&quot;, &quot;託&quot;, &quot;膝&quot;, &quot;繭&quot;, &quot;隱&quot;, &quot;嶄&quot;, &quot;撐&quot;, &quot;鼎&quot;, &quot;擺&quot;, &quot;鞭&quot;, &quot;盈&quot;, &quot;眶&quot;, &quot;德&quot;, &quot;催&quot;, &quot;辭&quot;, &quot;昂&quot;, &quot;哀&quot;, &quot;愁&quot;, &quot;巒&quot;, &quot;碧&quot;, &quot;縱&quot;, &quot;臍&quot;, &quot;埂&quot;, &quot;殘&quot;, &quot;檳榔&quot;, &quot;栽&quot;, &quot;鏟&quot;, &quot;汙&quot;, &quot;廠&quot;, &quot;循&quot;, &quot;蚊&quot;, &quot;帳&quot;, &quot;封&quot;, &quot;均&quot;, &quot;瘧&quot;, &quot;疾&quot;, &quot;措&quot;, &quot;劑&quot;, &quot;募&quot;, &quot;贈&quot;, &quot;舊&quot;, &quot;聚&quot;, &quot;拯&quot;, &quot;振&quot;, &quot;禁&quot;, &quot;卯&quot;, &quot;亨&quot;, &quot;宣&quot;, &quot;潛&quot;, &quot;癒&quot;, &quot;綜&quot;, &quot;飼&quot;, &quot;負&quot;]">
+      <header><h2>Sheets 01–10</h2><span class="status"></span></header>
+      <p class="note">10 images, 60 pictures</p>
+      <div class="row">
+        <button class="copy" data-text="Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 1 first, Sheet 10 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 1 (image 1 of 10):
+1. Two kids and a puppy pulling together on the leafy top of a giant carrot, heaving it up out of the ground.
+2. A little wooden bridge over a stream, with its thick wooden beams clearly holding it up, a duck swimming underneath.
+3. A big wave crashing into a sandcastle and knocking it down, a surprised crab watching.
+4. A kind bunny nurse gently putting a bandage over a small red sore on a child&#x27;s knee.
+5. A little garden after a storm: a broken fence, fallen branches and tipped-over flower pots everywhere, a child looking at the damage.
+6. Looking down from a rocky edge into a very deep, dark-blue pool, with one tiny fish far down at the bottom.
+
+Sheet 2 (image 2 of 10):
+1. A gentle flood scene: a small village with water up to the windows and a family safe on a rooftop under rain clouds, a rescue boat coming.
+2. Thick white morning mist spreading everywhere over a lake and a forest, so the trees fade away into the fog.
+3. A girl handing a wrapped package to a friendly mail-carrier bear, trusting him to deliver it for her.
+4. A child kneeling on a soft mat, with little sparkles around both knees.
+5. A white oval silkworm cocoon hanging on a mulberry leaf, with a little silkworm peeking out of a second cocoon.
+6. A shy kitten hiding behind a long curtain, only its tail and the tips of its ears showing.
+
+Sheet 3 (image 3 of 10):
+1. A shiny brand-new bicycle with a big bow on it, sparkling, and a delighted child next to it.
+2. A child holding up a big open umbrella with both arms raised against the rain.
+3. An ancient bronze cauldron with three legs and two ear-shaped handles, steam rising, on a pedestal under a soft spotlight.
+4. A child carefully setting out plates, teacups and a vase of flowers neatly on a table.
+5. A rider on a trotting horse holding a long leather whip raised in the air, not touching anything.
+6. A glass bowl filled right to the brim with water and floating flower petals, just about to overflow.
+
+Sheet 4 (image 4 of 10):
+1. Close-up of a cute child&#x27;s eye with happy shining tears gathering along the rim of the eye.
+2. A child helping a grandma carry her shopping bags across the street, little glowing hearts around them.
+3. A mother pointing at a big clock while a sleepy child hurries to put on her shoes.
+4. A polite child bowing goodbye at a doorway, waving farewell to the family she was visiting.
+5. A proud rooster standing tall on a fence post with its head raised high toward the sky.
+6. A sad child sitting alone in the rain with tears on her cheeks, holding a broken toy.
+
+Sheet 5 (image 5 of 10):
+1. A worried child with a wrinkled brow chewing her pencil over homework, a small gray cloud above her head.
+2. Rows of green mountain ridges one behind another, stretching far into the misty distance.
+3. A clear jade-green lake surrounded by green hills, sparkling under a blue-green sky.
+4. A long green valley running straight north to south between two parallel mountain ranges, seen from high above, with a river flowing down its whole length.
+5. A giggling baby lying on a blanket, showing a cute round tummy with a little belly button.
+6. A narrow raised dirt path running between flooded green rice paddies, a child balancing as she walks along it.
+
+Sheet 6 (image 6 of 10):
+1. A chipped teacup with a broken piece missing from its rim, the little broken piece lying beside it.
+2. Tall slender betel-nut palm trees on a green hillside, with clusters of green nuts hanging just below the leaves.
+3. A child planting a small seedling in the soil with a little trowel, a watering can beside her.
+4. A child digging garden soil with a small metal shovel, a pile of dirt beside the hole.
+5. A dirty, polluted river with floating trash and murky water, a sad fish, and a drain pipe pouring in gray water.
+6. A big factory building with chimneys and a conveyor belt carrying boxes along inside.
+
+Sheet 7 (image 7 of 10):
+1. A child carefully following a trail of footprints step by step along a winding path.
+2. A cartoon mosquito buzzing near a child&#x27;s arm, and a little red itchy bump where it bit.
+3. A child sleeping peacefully in bed under a white mosquito net draped all around it.
+4. A child sealing an envelope by pressing a red wax seal onto the flap.
+5. A child cutting a round cake into equal slices, with each friend getting the same size piece on identical plates.
+6. A child with a fever shivering under thick blankets in bed, while a mosquito flies away out the window.
+
+Sheet 8 (image 8 of 10):
+1. A sick child at the doctor&#x27;s office while a kind doctor listens with a stethoscope, a teddy bear on her lap.
+2. A child calmly laying out tools in order on a table, deciding how to fix a broken toy robot.
+3. A pharmacist bear carefully measuring a dose of pink medicine into a small cup.
+4. A child holding a donation jar at a school fair while classmates happily drop coins into it.
+5. A child giving a wrapped gift to a friend with both hands, both smiling.
+6. An old, worn teddy bear with patches sitting next to a faded old book with bent corners.
+
+Sheet 9 (image 9 of 10):
+1. A group of friends gathering together around a cozy campfire at night.
+2. A lifeguard throwing a life ring to rescue a child in the water.
+3. A team of kids raising their fists and cheering together to lift their spirits.
+4. A child who can&#x27;t help bursting out laughing at a puppy&#x27;s funny face, hands over her mouth, trying but failing to hold the laugh in.
+5. A cute rabbit sitting in a meadow at dawn as the sun rises.
+6. A little sailboat gliding smoothly over calm water with a gentle wind filling its sail.
+
+Sheet 10 (image 10 of 10):
+1. A child speaking into a megaphone, announcing something to a group of listening classmates.
+2. A child with a snorkel mask diving underwater among colorful fish.
+3. A happy child peeling off a bandage to show a knee that is completely healed, little sparkles around it.
+4. Many colored threads being braided together into one strong rope.
+5. A child pouring food into a bowl for an excited, tail-wagging puppy.
+6. A child carrying a big heavy backpack on her back up a hill.">📋 Copy prompt for 10 sheets</button>
+      </div>
+      <details><summary>Show prompt</summary><pre>Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 1 first, Sheet 10 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 1 (image 1 of 10):
+1. Two kids and a puppy pulling together on the leafy top of a giant carrot, heaving it up out of the ground.
+2. A little wooden bridge over a stream, with its thick wooden beams clearly holding it up, a duck swimming underneath.
+3. A big wave crashing into a sandcastle and knocking it down, a surprised crab watching.
+4. A kind bunny nurse gently putting a bandage over a small red sore on a child&#x27;s knee.
+5. A little garden after a storm: a broken fence, fallen branches and tipped-over flower pots everywhere, a child looking at the damage.
+6. Looking down from a rocky edge into a very deep, dark-blue pool, with one tiny fish far down at the bottom.
+
+Sheet 2 (image 2 of 10):
+1. A gentle flood scene: a small village with water up to the windows and a family safe on a rooftop under rain clouds, a rescue boat coming.
+2. Thick white morning mist spreading everywhere over a lake and a forest, so the trees fade away into the fog.
+3. A girl handing a wrapped package to a friendly mail-carrier bear, trusting him to deliver it for her.
+4. A child kneeling on a soft mat, with little sparkles around both knees.
+5. A white oval silkworm cocoon hanging on a mulberry leaf, with a little silkworm peeking out of a second cocoon.
+6. A shy kitten hiding behind a long curtain, only its tail and the tips of its ears showing.
+
+Sheet 3 (image 3 of 10):
+1. A shiny brand-new bicycle with a big bow on it, sparkling, and a delighted child next to it.
+2. A child holding up a big open umbrella with both arms raised against the rain.
+3. An ancient bronze cauldron with three legs and two ear-shaped handles, steam rising, on a pedestal under a soft spotlight.
+4. A child carefully setting out plates, teacups and a vase of flowers neatly on a table.
+5. A rider on a trotting horse holding a long leather whip raised in the air, not touching anything.
+6. A glass bowl filled right to the brim with water and floating flower petals, just about to overflow.
+
+Sheet 4 (image 4 of 10):
+1. Close-up of a cute child&#x27;s eye with happy shining tears gathering along the rim of the eye.
+2. A child helping a grandma carry her shopping bags across the street, little glowing hearts around them.
+3. A mother pointing at a big clock while a sleepy child hurries to put on her shoes.
+4. A polite child bowing goodbye at a doorway, waving farewell to the family she was visiting.
+5. A proud rooster standing tall on a fence post with its head raised high toward the sky.
+6. A sad child sitting alone in the rain with tears on her cheeks, holding a broken toy.
+
+Sheet 5 (image 5 of 10):
+1. A worried child with a wrinkled brow chewing her pencil over homework, a small gray cloud above her head.
+2. Rows of green mountain ridges one behind another, stretching far into the misty distance.
+3. A clear jade-green lake surrounded by green hills, sparkling under a blue-green sky.
+4. A long green valley running straight north to south between two parallel mountain ranges, seen from high above, with a river flowing down its whole length.
+5. A giggling baby lying on a blanket, showing a cute round tummy with a little belly button.
+6. A narrow raised dirt path running between flooded green rice paddies, a child balancing as she walks along it.
+
+Sheet 6 (image 6 of 10):
+1. A chipped teacup with a broken piece missing from its rim, the little broken piece lying beside it.
+2. Tall slender betel-nut palm trees on a green hillside, with clusters of green nuts hanging just below the leaves.
+3. A child planting a small seedling in the soil with a little trowel, a watering can beside her.
+4. A child digging garden soil with a small metal shovel, a pile of dirt beside the hole.
+5. A dirty, polluted river with floating trash and murky water, a sad fish, and a drain pipe pouring in gray water.
+6. A big factory building with chimneys and a conveyor belt carrying boxes along inside.
+
+Sheet 7 (image 7 of 10):
+1. A child carefully following a trail of footprints step by step along a winding path.
+2. A cartoon mosquito buzzing near a child&#x27;s arm, and a little red itchy bump where it bit.
+3. A child sleeping peacefully in bed under a white mosquito net draped all around it.
+4. A child sealing an envelope by pressing a red wax seal onto the flap.
+5. A child cutting a round cake into equal slices, with each friend getting the same size piece on identical plates.
+6. A child with a fever shivering under thick blankets in bed, while a mosquito flies away out the window.
+
+Sheet 8 (image 8 of 10):
+1. A sick child at the doctor&#x27;s office while a kind doctor listens with a stethoscope, a teddy bear on her lap.
+2. A child calmly laying out tools in order on a table, deciding how to fix a broken toy robot.
+3. A pharmacist bear carefully measuring a dose of pink medicine into a small cup.
+4. A child holding a donation jar at a school fair while classmates happily drop coins into it.
+5. A child giving a wrapped gift to a friend with both hands, both smiling.
+6. An old, worn teddy bear with patches sitting next to a faded old book with bent corners.
+
+Sheet 9 (image 9 of 10):
+1. A group of friends gathering together around a cozy campfire at night.
+2. A lifeguard throwing a life ring to rescue a child in the water.
+3. A team of kids raising their fists and cheering together to lift their spirits.
+4. A child who can&#x27;t help bursting out laughing at a puppy&#x27;s funny face, hands over her mouth, trying but failing to hold the laugh in.
+5. A cute rabbit sitting in a meadow at dawn as the sun rises.
+6. A little sailboat gliding smoothly over calm water with a gentle wind filling its sail.
+
+Sheet 10 (image 10 of 10):
+1. A child speaking into a megaphone, announcing something to a group of listening classmates.
+2. A child with a snorkel mask diving underwater among colorful fish.
+3. A happy child peeling off a bandage to show a knee that is completely healed, little sparkles around it.
+4. Many colored threads being braided together into one strong rope.
+5. A child pouring food into a bowl for an excited, tail-wagging puppy.
+6. A child carrying a big heavy backpack on her back up a hill.</pre></details>
+    </article>
+    <article class="sheet batch" data-chars="[&quot;責&quot;, &quot;稱&quot;, &quot;輔&quot;, &quot;顯&quot;, &quot;幼&quot;, &quot;羞&quot;, &quot;敞&quot;, &quot;聊&quot;, &quot;降&quot;, &quot;馴&quot;, &quot;階&quot;, &quot;仿&quot;, &quot;默&quot;, &quot;譜&quot;, &quot;馨&quot;, &quot;敦&quot;, &quot;吋&quot;, &quot;競&quot;, &quot;乏&quot;, &quot;選&quot;, &quot;評&quot;, &quot;審&quot;, &quot;瑞&quot;, &quot;諾&quot;, &quot;維&quot;, &quot;卓&quot;, &quot;鉅&quot;, &quot;儘&quot;, &quot;預&quot;, &quot;囑&quot;, &quot;貢&quot;, &quot;偉&quot;, &quot;止&quot;, &quot;魔&quot;, &quot;褐&quot;, &quot;圃&quot;, &quot;蔬&quot;, &quot;壤&quot;, &quot;籽&quot;, &quot;號&quot;, &quot;龐&quot;, &quot;聖&quot;, &quot;嘗&quot;, &quot;疲&quot;, &quot;倦&quot;, &quot;荒&quot;, &quot;廢&quot;, &quot;秉&quot;, &quot;粒&quot;, &quot;限&quot;, &quot;僅&quot;, &quot;銷&quot;, &quot;沮&quot;, &quot;喪&quot;, &quot;屢&quot;, &quot;聯&quot;, &quot;挫&quot;, &quot;扳&quot;, &quot;頹&quot;, &quot;寂&quot;]">
+      <header><h2>Sheets 11–20</h2><span class="status"></span></header>
+      <p class="note">10 images, 60 pictures</p>
+      <div class="row">
+        <button class="copy" data-text="Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 11 first, Sheet 20 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 11 (image 1 of 10):
+1. A child carefully watering the classroom plants, which is her job, with a proud smile.
+2. A teacher giving a beaming child a big thumbs-up and a gold star sticker, praising her.
+3. An older sister holding the back of the seat to help her little brother learn to ride a bicycle.
+4. The sun coming out from behind clouds, and a bright rainbow clearly appearing across the sky.
+5. A little toddler sitting beside a fluffy baby chick, both very small and new.
+6. A shy child blushing pink and covering her face with both hands.
+
+Sheet 12 (image 2 of 10):
+1. A big, bright, spacious room with wide-open windows and doors letting in the breeze.
+2. Two friends sitting on a park bench, chatting and laughing together.
+3. A colorful parachute floating gently down from the sky toward a grassy field.
+4. A trainer gently teaching a horse, and the horse calmly lowering its head to be petted.
+5. Stone steps leading up a hill to a temple gate, with a child climbing them.
+6. A child copying a flamingo&#x27;s pose, standing on one leg with arms out just like the bird.
+
+Sheet 13 (image 3 of 10):
+1. A child reading quietly in a library with a finger on her lips, everything calm and silent.
+2. A piano with an open music score of musical notes on its stand, notes floating up into the air.
+3. A child happily smelling a bunch of flowers whose sweet fragrance floats away as soft pink swirls.
+4. An honest child returning a lost wallet to a grateful grown-up.
+5. A tape measure laid next to a little toy car, showing only small tick marks.
+6. Kids racing on a running track toward the finish ribbon.
+
+Sheet 14 (image 4 of 10):
+1. An almost empty fridge with only one lonely egg inside, and a hungry cat staring into it.
+2. A child picking out one shiny red apple from a big basket of mixed fruit.
+3. Three friendly animal judges at a table holding up scorecards that show only stars.
+4. A careful owl wearing glasses closely examining a gemstone with tweezers and a magnifying loupe.
+5. A golden carp leaping over a rainbow among colorful lucky clouds, a happy lucky sign.
+6. Two kids linking their little fingers in a pinky promise.
+
+Sheet 15 (image 5 of 10):
+1. A child carefully holding a tall tower of blocks steady so it keeps standing.
+2. A child standing on the highest step of a winner&#x27;s podium, holding up a shining trophy.
+3. A huge mountain of gold coins towering over a tiny amazed mouse.
+4. A child on tiptoes stretching as far as she possibly can to reach a cookie jar on a high shelf.
+5. A child packing a raincoat and umbrella before leaving home, with rain clouds coming in the window.
+6. A grandma at the front door kindly reminding a child with one finger raised, the child listening carefully.
+
+Sheet 16 (image 6 of 10):
+1. People bringing baskets of fruit and treasures as gifts to an ancient king on his throne.
+2. A huge, magnificent castle on a hill, with a small child looking up at it in awe.
+3. A child stopping at the edge of the curb with a hand raised while a red traffic light glows.
+4. A cute little magician waving a wand with sparkles as rabbits pop out of a top hat.
+5. A brown bear sitting in a pile of brown autumn leaves, holding a mug of cocoa.
+6. A neat vegetable garden plot with tidy rows of cabbages, carrots and lettuce.
+
+Sheet 17 (image 7 of 10):
+1. A basket overflowing with fresh vegetables: carrots, broccoli, cabbage and peppers.
+2. Rich dark soil cut open like a slice, with a little earthworm and a seedling sprouting up.
+3. A child&#x27;s open palm holding a pile of seeds: sunflower seeds and watermelon seeds.
+4. A child holding up cards that show simple symbols: a star, a heart, a check mark and a triangle.
+5. A giant friendly whale swimming right next to a tiny boat, showing how huge it is.
+6. A wise old sage with a long white beard sitting peacefully under a tree in soft light, kindly teaching little animals.
+
+Sheet 18 (image 8 of 10):
+1. A child tasting soup from a spoon, eyes wide with delight.
+2. An exhausted child dragging her feet at the end of a long hike, sweaty, the sun setting.
+3. A child yawning and nodding off over an open book at her desk.
+4. An abandoned garden overgrown with tall wild weeds around an old, broken gate.
+5. A broken old robot and other junk thrown away in a messy pile.
+6. A child holding a glowing candle carefully in both hands in a dark room.
+
+Sheet 19 (image 9 of 10):
+1. A spoon holding a few single grains of rice, each tiny grain shining.
+2. A sandbox with a little fence around it, and a toy ball stopped exactly at the edge line.
+3. Only one last cookie left on a big empty plate, with a child gazing at it.
+4. A busy little shop where a shopkeeper hands shopping bags to happy customers.
+5. A boy slumped on a bench after losing a soccer game, head hanging down.
+6. A child looking up sadly as her red balloon floats away into the sky.
+
+Sheet 20 (image 10 of 10):
+1. A child trying again and again to jump rope, shown three times in a row: tripping, tripping, then finally succeeding.
+2. Children holding hands in a long linked chain, and a colorful paper chain above them.
+3. A child who fell during a race, sitting on the track holding a scraped knee, looking frustrated.
+4. A child pulling down a big lever switch with both hands.
+5. An old stone tower crumbling and collapsing piece by piece.
+6. A lonely child sitting by herself on a swing in an empty, quiet park at dusk.">📋 Copy prompt for 10 sheets</button>
+      </div>
+      <details><summary>Show prompt</summary><pre>Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 11 first, Sheet 20 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 11 (image 1 of 10):
+1. A child carefully watering the classroom plants, which is her job, with a proud smile.
+2. A teacher giving a beaming child a big thumbs-up and a gold star sticker, praising her.
+3. An older sister holding the back of the seat to help her little brother learn to ride a bicycle.
+4. The sun coming out from behind clouds, and a bright rainbow clearly appearing across the sky.
+5. A little toddler sitting beside a fluffy baby chick, both very small and new.
+6. A shy child blushing pink and covering her face with both hands.
+
+Sheet 12 (image 2 of 10):
+1. A big, bright, spacious room with wide-open windows and doors letting in the breeze.
+2. Two friends sitting on a park bench, chatting and laughing together.
+3. A colorful parachute floating gently down from the sky toward a grassy field.
+4. A trainer gently teaching a horse, and the horse calmly lowering its head to be petted.
+5. Stone steps leading up a hill to a temple gate, with a child climbing them.
+6. A child copying a flamingo&#x27;s pose, standing on one leg with arms out just like the bird.
+
+Sheet 13 (image 3 of 10):
+1. A child reading quietly in a library with a finger on her lips, everything calm and silent.
+2. A piano with an open music score of musical notes on its stand, notes floating up into the air.
+3. A child happily smelling a bunch of flowers whose sweet fragrance floats away as soft pink swirls.
+4. An honest child returning a lost wallet to a grateful grown-up.
+5. A tape measure laid next to a little toy car, showing only small tick marks.
+6. Kids racing on a running track toward the finish ribbon.
+
+Sheet 14 (image 4 of 10):
+1. An almost empty fridge with only one lonely egg inside, and a hungry cat staring into it.
+2. A child picking out one shiny red apple from a big basket of mixed fruit.
+3. Three friendly animal judges at a table holding up scorecards that show only stars.
+4. A careful owl wearing glasses closely examining a gemstone with tweezers and a magnifying loupe.
+5. A golden carp leaping over a rainbow among colorful lucky clouds, a happy lucky sign.
+6. Two kids linking their little fingers in a pinky promise.
+
+Sheet 15 (image 5 of 10):
+1. A child carefully holding a tall tower of blocks steady so it keeps standing.
+2. A child standing on the highest step of a winner&#x27;s podium, holding up a shining trophy.
+3. A huge mountain of gold coins towering over a tiny amazed mouse.
+4. A child on tiptoes stretching as far as she possibly can to reach a cookie jar on a high shelf.
+5. A child packing a raincoat and umbrella before leaving home, with rain clouds coming in the window.
+6. A grandma at the front door kindly reminding a child with one finger raised, the child listening carefully.
+
+Sheet 16 (image 6 of 10):
+1. People bringing baskets of fruit and treasures as gifts to an ancient king on his throne.
+2. A huge, magnificent castle on a hill, with a small child looking up at it in awe.
+3. A child stopping at the edge of the curb with a hand raised while a red traffic light glows.
+4. A cute little magician waving a wand with sparkles as rabbits pop out of a top hat.
+5. A brown bear sitting in a pile of brown autumn leaves, holding a mug of cocoa.
+6. A neat vegetable garden plot with tidy rows of cabbages, carrots and lettuce.
+
+Sheet 17 (image 7 of 10):
+1. A basket overflowing with fresh vegetables: carrots, broccoli, cabbage and peppers.
+2. Rich dark soil cut open like a slice, with a little earthworm and a seedling sprouting up.
+3. A child&#x27;s open palm holding a pile of seeds: sunflower seeds and watermelon seeds.
+4. A child holding up cards that show simple symbols: a star, a heart, a check mark and a triangle.
+5. A giant friendly whale swimming right next to a tiny boat, showing how huge it is.
+6. A wise old sage with a long white beard sitting peacefully under a tree in soft light, kindly teaching little animals.
+
+Sheet 18 (image 8 of 10):
+1. A child tasting soup from a spoon, eyes wide with delight.
+2. An exhausted child dragging her feet at the end of a long hike, sweaty, the sun setting.
+3. A child yawning and nodding off over an open book at her desk.
+4. An abandoned garden overgrown with tall wild weeds around an old, broken gate.
+5. A broken old robot and other junk thrown away in a messy pile.
+6. A child holding a glowing candle carefully in both hands in a dark room.
+
+Sheet 19 (image 9 of 10):
+1. A spoon holding a few single grains of rice, each tiny grain shining.
+2. A sandbox with a little fence around it, and a toy ball stopped exactly at the edge line.
+3. Only one last cookie left on a big empty plate, with a child gazing at it.
+4. A busy little shop where a shopkeeper hands shopping bags to happy customers.
+5. A boy slumped on a bench after losing a soccer game, head hanging down.
+6. A child looking up sadly as her red balloon floats away into the sky.
+
+Sheet 20 (image 10 of 10):
+1. A child trying again and again to jump rope, shown three times in a row: tripping, tripping, then finally succeeding.
+2. Children holding hands in a long linked chain, and a colorful paper chain above them.
+3. A child who fell during a race, sitting on the track holding a scraped knee, looking frustrated.
+4. A child pulling down a big lever switch with both hands.
+5. An old stone tower crumbling and collapsing piece by piece.
+6. A lonely child sitting by herself on a swing in an empty, quiet park at dusk.</pre></details>
+    </article>
+    <article class="sheet batch" data-chars="[&quot;幻&quot;, &quot;塞&quot;, &quot;翁&quot;, &quot;焉&quot;, &quot;兀&quot;, &quot;測&quot;, &quot;暫&quot;, &quot;謂&quot;, &quot;邁&quot;, &quot;腕&quot;, &quot;陸&quot;, &quot;署&quot;, &quot;斤&quot;, &quot;碑&quot;, &quot;距&quot;, &quot;凰&quot;, &quot;析&quot;, &quot;資&quot;, &quot;源&quot;, &quot;裔&quot;, &quot;仍&quot;, &quot;脫&quot;, &quot;穎&quot;, &quot;簽&quot;, &quot;查&quot;, &quot;據&quot;, &quot;拭&quot;, &quot;淙&quot;, &quot;擇&quot;, &quot;湍&quot;, &quot;潭&quot;, &quot;獵&quot;, &quot;銜&quot;, &quot;鶇&quot;, &quot;域&quot;, &quot;猛&quot;, &quot;執&quot;, &quot;狹&quot;, &quot;鷺&quot;, &quot;沼&quot;, &quot;澤&quot;, &quot;孤&quot;, &quot;悠&quot;, &quot;遷&quot;, &quot;喧&quot;, &quot;瀑&quot;, &quot;豚&quot;, &quot;鯨&quot;, &quot;哺&quot;, &quot;矯&quot;, &quot;捷&quot;, &quot;軀&quot;, &quot;恆&quot;, &quot;肪&quot;, &quot;構&quot;, &quot;蹤&quot;, &quot;偵&quot;, &quot;警&quot;, &quot;額&quot;, &quot;顎&quot;]">
+      <header><h2>Sheets 21–30</h2><span class="status"></span></header>
+      <p class="note">10 images, 60 pictures</p>
+      <div class="row">
+        <button class="copy" data-text="Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 21 first, Sheet 30 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 21 (image 1 of 10):
+1. A dreamy floating castle in the clouds, shimmering like a mirage that is not really there.
+2. An ancient fortress wall with a watchtower on a remote frontier, and an old man with his horse outside it.
+3. A kindly old grandpa with a white beard leaning on a walking stick.
+4. A curious little owl tilting its head and searching everywhere, wondering where something went.
+5. A single tall rock pillar standing up all alone from flat ground.
+6. A child measuring how tall a sunflower is with a tape measure.
+
+Sheet 22 (image 2 of 10):
+1. A shimmering soap bubble that lasts only a moment, just starting to pop.
+2. A child pointing at a cat and telling her little brother what it is called.
+3. A child taking a big, brave stride forward over a puddle.
+4. A child proudly showing a wristwatch on her wrist.
+5. A sea turtle crawling out of the ocean up onto the sandy land.
+6. A grown-up signing an important scroll with a feather pen and pressing a red seal stamp onto it, the signature just a squiggle.
+
+Sheet 23 (image 3 of 10):
+1. A traditional hanging balance scale weighing a sack of rice at a market.
+2. A tall stone monument standing in a park with flowers planted around its base, carved only with patterns.
+3. Two children standing far apart on a big field, with a dotted line stretching between them.
+4. A beautiful phoenix with long flowing rainbow tail feathers soaring through the sky.
+5. A child scientist splitting a rock in half to look at the sparkly crystals inside.
+6. A piggy bank beside stacks of coins and a pile of building blocks and supplies.
+
+Sheet 24 (image 4 of 10):
+1. A spring bubbling out of the rocks at the very start of a little mountain stream.
+2. A big family tree with grandparents at the roots and many little grandchildren&#x27;s faces on the branches.
+3. Snow falling all around, but one brave flower is still blooming.
+4. A child taking off a heavy winter coat and boots at the front door.
+5. A clever child solving a puzzle, with a glowing light bulb above her head.
+6. A friendly made-up cartoon soccer player (not resembling any real person) signing an autograph on a child&#x27;s soccer ball, the signature just a squiggle.
+
+Sheet 25 (image 5 of 10):
+1. A child flipping through a thick dictionary with a finger on a page, the pages showing only tiny wavy lines.
+2. A big cat sprawled across a whole sofa, taking up every bit of it.
+3. A child wiping a foggy window clean with a cloth.
+4. Close-up of clear water gurgling and splashing over smooth pebbles, little sparkles showing the bubbling sound.
+5. A small bird choosing the best twig from a pile to build its nest.
+6. Fast rushing rapids with white foam swirling around rocks.
+
+Sheet 26 (image 6 of 10):
+1. A deep green pool at the bottom of a small waterfall in a mountain valley.
+2. A hawk swooping down over a river to catch a fish.
+3. A little bird flying with a twig held in its beak.
+4. A thrush songbird with a speckled breast singing on a branch.
+5. A nature reserve seen from above: a lake and a forest area outlined by a dotted boundary line, with birds inside it.
+6. A fierce tiger roaring with its mouth wide open.
+
+Sheet 27 (image 7 of 10):
+1. A child firmly gripping a flag pole with both hands, holding the flag up.
+2. A very narrow alley between two tall walls, with a cat squeezing through.
+3. A white egret standing on long thin legs in shallow water.
+4. A small pond covered with lily pads, a frog sitting on one.
+5. A wide marsh full of tall reeds and water birds.
+6. One lone bird sitting all by itself on a bare branch.
+
+Sheet 28 (image 8 of 10):
+1. A child lying lazily in a hammock under shady trees on a long, slow summer afternoon.
+2. A flock of birds migrating across the sky in a V shape over the mountains.
+3. A noisy, crowded market with people calling out, and swirls showing all the noise.
+4. A tall waterfall pouring down a cliff into a misty pool.
+5. A cute dolphin leaping out of the sea, and a tiny piglet on a floatie waving at it.
+6. A huge whale spouting a tall spray of water from its blowhole.
+
+Sheet 29 (image 9 of 10):
+1. A mother bird feeding a worm to her open-beaked chicks in a nest.
+2. A gardener straightening a crooked young tree by tying it to a wooden stake.
+3. A nimble squirrel leaping quickly from one branch to another.
+4. A tall giraffe shown from head to hooves next to a small child, showing its whole long body.
+5. A steady lighthouse shining through the night and the day, with the sun and moon both in the sky.
+6. A cute chubby seal with a thick, cozy layer of blubber lounging on the ice.
+
+Sheet 30 (image 10 of 10):
+1. Kids building a little house frame out of wooden beams and blocks.
+2. Animal footprints in fresh snow leading into a forest.
+3. A child detective in a checked cap following footprints with a magnifying glass.
+4. A friendly police-officer dog blowing a whistle and holding up a paw to warn.
+5. A mother gently placing her hand on her child&#x27;s forehead.
+6. A smiling crocodile with its big jaws wide open.">📋 Copy prompt for 10 sheets</button>
+      </div>
+      <details><summary>Show prompt</summary><pre>Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 21 first, Sheet 30 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 21 (image 1 of 10):
+1. A dreamy floating castle in the clouds, shimmering like a mirage that is not really there.
+2. An ancient fortress wall with a watchtower on a remote frontier, and an old man with his horse outside it.
+3. A kindly old grandpa with a white beard leaning on a walking stick.
+4. A curious little owl tilting its head and searching everywhere, wondering where something went.
+5. A single tall rock pillar standing up all alone from flat ground.
+6. A child measuring how tall a sunflower is with a tape measure.
+
+Sheet 22 (image 2 of 10):
+1. A shimmering soap bubble that lasts only a moment, just starting to pop.
+2. A child pointing at a cat and telling her little brother what it is called.
+3. A child taking a big, brave stride forward over a puddle.
+4. A child proudly showing a wristwatch on her wrist.
+5. A sea turtle crawling out of the ocean up onto the sandy land.
+6. A grown-up signing an important scroll with a feather pen and pressing a red seal stamp onto it, the signature just a squiggle.
+
+Sheet 23 (image 3 of 10):
+1. A traditional hanging balance scale weighing a sack of rice at a market.
+2. A tall stone monument standing in a park with flowers planted around its base, carved only with patterns.
+3. Two children standing far apart on a big field, with a dotted line stretching between them.
+4. A beautiful phoenix with long flowing rainbow tail feathers soaring through the sky.
+5. A child scientist splitting a rock in half to look at the sparkly crystals inside.
+6. A piggy bank beside stacks of coins and a pile of building blocks and supplies.
+
+Sheet 24 (image 4 of 10):
+1. A spring bubbling out of the rocks at the very start of a little mountain stream.
+2. A big family tree with grandparents at the roots and many little grandchildren&#x27;s faces on the branches.
+3. Snow falling all around, but one brave flower is still blooming.
+4. A child taking off a heavy winter coat and boots at the front door.
+5. A clever child solving a puzzle, with a glowing light bulb above her head.
+6. A friendly made-up cartoon soccer player (not resembling any real person) signing an autograph on a child&#x27;s soccer ball, the signature just a squiggle.
+
+Sheet 25 (image 5 of 10):
+1. A child flipping through a thick dictionary with a finger on a page, the pages showing only tiny wavy lines.
+2. A big cat sprawled across a whole sofa, taking up every bit of it.
+3. A child wiping a foggy window clean with a cloth.
+4. Close-up of clear water gurgling and splashing over smooth pebbles, little sparkles showing the bubbling sound.
+5. A small bird choosing the best twig from a pile to build its nest.
+6. Fast rushing rapids with white foam swirling around rocks.
+
+Sheet 26 (image 6 of 10):
+1. A deep green pool at the bottom of a small waterfall in a mountain valley.
+2. A hawk swooping down over a river to catch a fish.
+3. A little bird flying with a twig held in its beak.
+4. A thrush songbird with a speckled breast singing on a branch.
+5. A nature reserve seen from above: a lake and a forest area outlined by a dotted boundary line, with birds inside it.
+6. A fierce tiger roaring with its mouth wide open.
+
+Sheet 27 (image 7 of 10):
+1. A child firmly gripping a flag pole with both hands, holding the flag up.
+2. A very narrow alley between two tall walls, with a cat squeezing through.
+3. A white egret standing on long thin legs in shallow water.
+4. A small pond covered with lily pads, a frog sitting on one.
+5. A wide marsh full of tall reeds and water birds.
+6. One lone bird sitting all by itself on a bare branch.
+
+Sheet 28 (image 8 of 10):
+1. A child lying lazily in a hammock under shady trees on a long, slow summer afternoon.
+2. A flock of birds migrating across the sky in a V shape over the mountains.
+3. A noisy, crowded market with people calling out, and swirls showing all the noise.
+4. A tall waterfall pouring down a cliff into a misty pool.
+5. A cute dolphin leaping out of the sea, and a tiny piglet on a floatie waving at it.
+6. A huge whale spouting a tall spray of water from its blowhole.
+
+Sheet 29 (image 9 of 10):
+1. A mother bird feeding a worm to her open-beaked chicks in a nest.
+2. A gardener straightening a crooked young tree by tying it to a wooden stake.
+3. A nimble squirrel leaping quickly from one branch to another.
+4. A tall giraffe shown from head to hooves next to a small child, showing its whole long body.
+5. A steady lighthouse shining through the night and the day, with the sun and moon both in the sky.
+6. A cute chubby seal with a thick, cozy layer of blubber lounging on the ice.
+
+Sheet 30 (image 10 of 10):
+1. Kids building a little house frame out of wooden beams and blocks.
+2. Animal footprints in fresh snow leading into a forest.
+3. A child detective in a checked cap following footprints with a magnifying glass.
+4. A friendly police-officer dog blowing a whistle and holding up a paw to warn.
+5. A mother gently placing her hand on her child&#x27;s forehead.
+6. A smiling crocodile with its big jaws wide open.</pre></details>
+    </article>
+    <article class="sheet batch" data-chars="[&quot;威&quot;, &quot;脅&quot;, &quot;填&quot;, &quot;棲&quot;, &quot;泛&quot;, &quot;譯&quot;, &quot;壇&quot;, &quot;博&quot;, &quot;邀&quot;, &quot;涵&quot;, &quot;珊瑚&quot;, &quot;葵&quot;, &quot;恐&quot;, &quot;吞&quot;, &quot;譟&quot;, &quot;鏽&quot;, &quot;錨&quot;, &quot;牧&quot;, &quot;窺&quot;, &quot;筒&quot;, &quot;琉璃&quot;, &quot;逆&quot;, &quot;愕&quot;, &quot;峭&quot;, &quot;厲&quot;, &quot;勁&quot;, &quot;韌&quot;, &quot;鍛&quot;, &quot;魄&quot;, &quot;崇&quot;, &quot;遂&quot;, &quot;逸&quot;, &quot;墮&quot;, &quot;屈&quot;, &quot;邃&quot;, &quot;琥珀&quot;, &quot;凝&quot;, &quot;絡&quot;, &quot;嚏&quot;, &quot;薰&quot;, &quot;陶&quot;, &quot;恬&quot;, &quot;罷&quot;, &quot;暮&quot;, &quot;掩&quot;, &quot;扉&quot;, &quot;傍&quot;, &quot;藉&quot;, &quot;寞&quot;, &quot;擅&quot;, &quot;摯&quot;, &quot;誼&quot;, &quot;詠&quot;, &quot;吟&quot;, &quot;墜&quot;, &quot;概&quot;, &quot;惦&quot;, &quot;遐&quot;, &quot;抵&quot;, &quot;懸&quot;]">
+      <header><h2>Sheets 31–40</h2><span class="status"></span></header>
+      <p class="note">10 images, 60 pictures</p>
+      <div class="row">
+        <button class="copy" data-text="Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 31 first, Sheet 40 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 31 (image 1 of 10):
+1. A majestic lion standing proudly on a high rock.
+2. A big shark circling near a worried little fish.
+3. A child filling a hole in the sand with a little shovel.
+4. Birds perched resting on a branch at sunset.
+5. Friends paddling a small boat floating down a gentle river.
+6. A friendly robot standing between a panda and a penguin, helping them understand each other, little picture symbols floating between them.
+
+Sheet 32 (image 2 of 10):
+1. An ancient round stone altar platform with steps, on a hill under the sky.
+2. A child surrounded by towering stacks of books, a globe and a telescope.
+3. A child handing a party invitation card decorated with a balloon picture to a friend.
+4. A large clear glass globe holding a whole tiny forest inside it.
+5. A colorful coral reef with branching pink and orange coral and tropical fish.
+6. A tall sunflower turning its big face toward the sun.
+
+Sheet 33 (image 3 of 10):
+1. A scared child hiding under a blanket during a thunderstorm.
+2. A big fish swallowing a small fish whole in one gulp.
+3. A crowd of seagulls squawking loudly all at once, with swirls showing the noise.
+4. An old bicycle covered in orange-brown rust, leaning on a fence.
+5. A ship&#x27;s anchor on a chain dropping down into the sea.
+6. A child shepherd herding fluffy sheep on a green hill.
+
+Sheet 34 (image 4 of 10):
+1. A curious child peeking through a keyhole.
+2. A bamboo tube holder filled with paintbrushes.
+3. Shiny, colorful glazed glass pieces and glazed roof tiles glowing in the sunlight.
+4. A salmon swimming upstream against the rushing current.
+5. A child with a stunned, wide-eyed face as a jack-in-the-box suddenly pops up.
+6. A very steep cliff with a mountain goat standing on a narrow ledge.
+
+Sheet 35 (image 5 of 10):
+1. A stern coach with crossed arms and a serious frown watching practice.
+2. A strong kid pulling a heavy wagon with all her might.
+3. A bamboo stalk bending deeply in a strong wind but not breaking.
+4. A blacksmith hammering a glowing red-hot piece of metal on an anvil, sparks flying.
+5. A brave little knight standing tall and full of courage in front of a big dragon.
+6. A tall majestic mountain peak above the clouds, with people gazing up at it in admiration.
+
+Sheet 36 (image 6 of 10):
+1. A child&#x27;s wish coming true: she blows out her birthday candles and the puppy she dreamed of appears.
+2. A relaxed child lounging on a beach chair under an umbrella, sipping a drink.
+3. A red apple falling down from a tree branch.
+4. A cat stretching and bending its back up into a big arch.
+5. A deep, mysterious cave tunnel stretching far into the mountain, softly glowing deep inside.
+6. A piece of golden amber with a tiny ancient insect trapped inside, glowing in the light.
+
+Sheet 37 (image 7 of 10):
+1. Water freezing into ice: icicles forming and ice cubes in a tray.
+2. A glittering spider web with dewdrops, every thread connected like a network.
+3. A child sneezing a big sneeze into a tissue, with flower pollen floating around.
+4. Fragrant lavender-colored smoke curling up from a little incense burner, filling a cozy room with scent.
+5. A child shaping a clay pot on a spinning pottery wheel.
+6. A calm, peaceful lake at sunrise with a child sitting quietly on the shore.
+
+Sheet 38 (image 8 of 10):
+1. A conductor lowering his baton as the music stops and the orchestra rests.
+2. The sun setting behind the hills at dusk, with birds flying home.
+3. A child covering her ears with both hands.
+4. A beautiful wooden door swinging open with warm light streaming through.
+5. A small cottage beside a river at the foot of a mountain in the early evening glow.
+6. A climbing vine leaning on a wooden fence and using it to grow upward.
+
+Sheet 39 (image 9 of 10):
+1. A lonely child looking out of a rainy window all by herself.
+2. A child who is great at painting proudly showing her beautiful painting, paint smudges on her hands.
+3. Two best friends hugging each other warmly.
+4. Two friends sharing one umbrella and a snack, wearing matching friendship bracelets.
+5. A child singing with eyes closed under the moonlight, musical notes floating around her.
+6. An ancient poet in robes reciting a poem beside a moonlit river, holding a rolled-up scroll.
+
+Sheet 40 (image 10 of 10):
+1. A kite falling down from the sky after its string snaps.
+2. A child&#x27;s rough pencil outline of a house next to the finished, colorful house.
+3. A child holding a photo of her grandma, with a thought bubble showing a heart.
+4. A child looking through binoculars at faraway mountains and the distant sea.
+5. A small knight holding up a shield to block a flying ball.
+6. A glowing paper lantern hanging from a tree branch.">📋 Copy prompt for 10 sheets</button>
+      </div>
+      <details><summary>Show prompt</summary><pre>Please create 10 separate images, one after another: one image for each sheet below, in this exact order (Sheet 31 first, Sheet 40 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 31 (image 1 of 10):
+1. A majestic lion standing proudly on a high rock.
+2. A big shark circling near a worried little fish.
+3. A child filling a hole in the sand with a little shovel.
+4. Birds perched resting on a branch at sunset.
+5. Friends paddling a small boat floating down a gentle river.
+6. A friendly robot standing between a panda and a penguin, helping them understand each other, little picture symbols floating between them.
+
+Sheet 32 (image 2 of 10):
+1. An ancient round stone altar platform with steps, on a hill under the sky.
+2. A child surrounded by towering stacks of books, a globe and a telescope.
+3. A child handing a party invitation card decorated with a balloon picture to a friend.
+4. A large clear glass globe holding a whole tiny forest inside it.
+5. A colorful coral reef with branching pink and orange coral and tropical fish.
+6. A tall sunflower turning its big face toward the sun.
+
+Sheet 33 (image 3 of 10):
+1. A scared child hiding under a blanket during a thunderstorm.
+2. A big fish swallowing a small fish whole in one gulp.
+3. A crowd of seagulls squawking loudly all at once, with swirls showing the noise.
+4. An old bicycle covered in orange-brown rust, leaning on a fence.
+5. A ship&#x27;s anchor on a chain dropping down into the sea.
+6. A child shepherd herding fluffy sheep on a green hill.
+
+Sheet 34 (image 4 of 10):
+1. A curious child peeking through a keyhole.
+2. A bamboo tube holder filled with paintbrushes.
+3. Shiny, colorful glazed glass pieces and glazed roof tiles glowing in the sunlight.
+4. A salmon swimming upstream against the rushing current.
+5. A child with a stunned, wide-eyed face as a jack-in-the-box suddenly pops up.
+6. A very steep cliff with a mountain goat standing on a narrow ledge.
+
+Sheet 35 (image 5 of 10):
+1. A stern coach with crossed arms and a serious frown watching practice.
+2. A strong kid pulling a heavy wagon with all her might.
+3. A bamboo stalk bending deeply in a strong wind but not breaking.
+4. A blacksmith hammering a glowing red-hot piece of metal on an anvil, sparks flying.
+5. A brave little knight standing tall and full of courage in front of a big dragon.
+6. A tall majestic mountain peak above the clouds, with people gazing up at it in admiration.
+
+Sheet 36 (image 6 of 10):
+1. A child&#x27;s wish coming true: she blows out her birthday candles and the puppy she dreamed of appears.
+2. A relaxed child lounging on a beach chair under an umbrella, sipping a drink.
+3. A red apple falling down from a tree branch.
+4. A cat stretching and bending its back up into a big arch.
+5. A deep, mysterious cave tunnel stretching far into the mountain, softly glowing deep inside.
+6. A piece of golden amber with a tiny ancient insect trapped inside, glowing in the light.
+
+Sheet 37 (image 7 of 10):
+1. Water freezing into ice: icicles forming and ice cubes in a tray.
+2. A glittering spider web with dewdrops, every thread connected like a network.
+3. A child sneezing a big sneeze into a tissue, with flower pollen floating around.
+4. Fragrant lavender-colored smoke curling up from a little incense burner, filling a cozy room with scent.
+5. A child shaping a clay pot on a spinning pottery wheel.
+6. A calm, peaceful lake at sunrise with a child sitting quietly on the shore.
+
+Sheet 38 (image 8 of 10):
+1. A conductor lowering his baton as the music stops and the orchestra rests.
+2. The sun setting behind the hills at dusk, with birds flying home.
+3. A child covering her ears with both hands.
+4. A beautiful wooden door swinging open with warm light streaming through.
+5. A small cottage beside a river at the foot of a mountain in the early evening glow.
+6. A climbing vine leaning on a wooden fence and using it to grow upward.
+
+Sheet 39 (image 9 of 10):
+1. A lonely child looking out of a rainy window all by herself.
+2. A child who is great at painting proudly showing her beautiful painting, paint smudges on her hands.
+3. Two best friends hugging each other warmly.
+4. Two friends sharing one umbrella and a snack, wearing matching friendship bracelets.
+5. A child singing with eyes closed under the moonlight, musical notes floating around her.
+6. An ancient poet in robes reciting a poem beside a moonlit river, holding a rolled-up scroll.
+
+Sheet 40 (image 10 of 10):
+1. A kite falling down from the sky after its string snaps.
+2. A child&#x27;s rough pencil outline of a house next to the finished, colorful house.
+3. A child holding a photo of her grandma, with a thought bubble showing a heart.
+4. A child looking through binoculars at faraway mountains and the distant sea.
+5. A small knight holding up a shield to block a flying ball.
+6. A glowing paper lantern hanging from a tree branch.</pre></details>
+    </article>
+    <article class="sheet batch" data-chars="[&quot;脊&quot;, &quot;顫&quot;, &quot;窄&quot;, &quot;甦&quot;, &quot;澗&quot;, &quot;毯&quot;, &quot;幢&quot;, &quot;緒&quot;, &quot;撫&quot;, &quot;奔&quot;, &quot;懼&quot;, &quot;夥&quot;, &quot;鵪鶉&quot;, &quot;啁啾&quot;]">
+      <header><h2>Sheets 41–43</h2><span class="status"></span></header>
+      <p class="note">3 images, 14 pictures</p>
+      <div class="row">
+        <button class="copy" data-text="Please create 3 separate images, one after another: one image for each sheet below, in this exact order (Sheet 41 first, Sheet 43 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 41 (image 1 of 3):
+1. A dinosaur skeleton in a museum with its long backbone clearly shown.
+2. A child shivering and trembling in the snow, teeth chattering.
+3. A very narrow wooden plank bridge, with a cat carefully crossing it.
+4. A sleepy bear waking up from its winter sleep as spring flowers bloom around its den.
+5. A narrow stream flowing through a deep, mossy forest ravine, seen from above.
+6. A child wrapped in a cozy fluffy blanket on the couch with a cat.
+
+Sheet 42 (image 2 of 3):
+1. Several tall apartment buildings standing side by side in a cute little town.
+2. A kitten finding the loose end of a tangled ball of yarn and pulling it.
+3. A child gently stroking a purring cat.
+4. A horse galloping fast across a field.
+5. A frightened child hiding behind her mom from a big spider.
+6. A group of friends working together to carry a big log.
+
+Sheet 43 (image 3 of 3): this one is different, ONE landscape image 1536 × 1024 with only 2 equal panels side by side in a single row, separated by thin plain white gutters. Panels left → right:
+1. A small round quail with speckled brown feathers pecking at grain.
+2. Little birds chirping on a branch at sunrise, tiny sparkles near their beaks.">📋 Copy prompt for 3 sheets</button>
+      </div>
+      <details><summary>Show prompt</summary><pre>Please create 3 separate images, one after another: one image for each sheet below, in this exact order (Sheet 41 first, Sheet 43 last). Do not merge sheets, do not skip any, and do not change the order. If you can&#x27;t make all of them in one go, make as many as you can in order and I&#x27;ll say &quot;continue&quot;.
+
+Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture: keep every scene fully inside its panel, in the exact order listed (top row left → right, then bottom row left → right).
+
+Style (identical in every panel of every image): soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
+
+VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
+
+Sheet 41 (image 1 of 3):
+1. A dinosaur skeleton in a museum with its long backbone clearly shown.
+2. A child shivering and trembling in the snow, teeth chattering.
+3. A very narrow wooden plank bridge, with a cat carefully crossing it.
+4. A sleepy bear waking up from its winter sleep as spring flowers bloom around its den.
+5. A narrow stream flowing through a deep, mossy forest ravine, seen from above.
+6. A child wrapped in a cozy fluffy blanket on the couch with a cat.
+
+Sheet 42 (image 2 of 3):
+1. Several tall apartment buildings standing side by side in a cute little town.
+2. A kitten finding the loose end of a tangled ball of yarn and pulling it.
+3. A child gently stroking a purring cat.
+4. A horse galloping fast across a field.
+5. A frightened child hiding behind her mom from a big spider.
+6. A group of friends working together to carry a big log.
+
+Sheet 43 (image 3 of 3): this one is different, ONE landscape image 1536 × 1024 with only 2 equal panels side by side in a single row, separated by thin plain white gutters. Panels left → right:
+1. A small round quail with speckled brown feathers pecking at grain.
+2. Little birds chirping on a branch at sunrise, tiny sparkles near their beaks.</pre></details>
+    </article>
+  </div>
+  <h2 style="margin-top:28px">One sheet at a time</h2>
   <div class="grid">
     <article class="sheet" data-chars="[&quot;拔&quot;, &quot;梁&quot;, &quot;毀&quot;, &quot;瘡&quot;, &quot;痍&quot;, &quot;淵&quot;]">
       <header><h2>Sheet 01</h2><span class="status"></span></header>
@@ -745,7 +1537,7 @@ Panels in reading order (top row left → right, then bottom row left → right)
     </article>
     <article class="sheet" data-chars="[&quot;暫&quot;, &quot;謂&quot;, &quot;邁&quot;, &quot;腕&quot;, &quot;陸&quot;, &quot;署&quot;]">
       <header><h2>Sheet 22</h2><span class="status"></span></header>
-      <div class="chips"><span class="chip" title="temporary; briefly"><b>暫</b><small>L7</small></span><span class="chip" title="to say; to be called"><b>謂</b><small>L7</small></span><span class="chip" title="to stride forward"><b>邁</b><small>L7</small></span><span class="chip" title="wrist"><b>腕</b><small>L7</small></span><span class="chip" title="land; continent"><b>陸</b><small>L8</small></span><span class="chip" title="a government office (太空總署 = a space agency)"><b>署</b><small>L8</small></span></div>
+      <div class="chips"><span class="chip" title="temporary; briefly"><b>暫</b><small>L7</small></span><span class="chip" title="to say; to be called"><b>謂</b><small>L7</small></span><span class="chip" title="to stride forward"><b>邁</b><small>L7</small></span><span class="chip" title="wrist"><b>腕</b><small>L7</small></span><span class="chip" title="land; continent"><b>陸</b><small>L8</small></span><span class="chip" title="a government office (太空總署 = a space agency); also: to sign your name (署名, read ㄕㄨˋ)"><b>署</b><small>L8</small></span></div>
       <div class="row">
         <button class="copy" data-text="Please create ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square panels, three across and two down, separated by thin plain white gutters. Each panel is its own little picture — keep every scene fully inside its panel and in the exact order listed.
 
@@ -2250,7 +3042,7 @@ Style: soft pastel storybook illustration like a cozy children&#x27;s picture bo
 
 VERY IMPORTANT: no text anywhere — no letters, words, numbers, Chinese characters, labels, captions, signs with writing, or speech bubbles.
 
-Scene: A sea turtle crawling out of the ocean up onto the sandy land.">Copy</button></li><li><b>署</b> <span>a government office (太空總署 = a space agency)</span> <button class="copy mini" data-text="Please create ONE square image, 1024 × 1024.
+Scene: A sea turtle crawling out of the ocean up onto the sandy land.">Copy</button></li><li><b>署</b> <span>a government office (太空總署 = a space agency); also: to sign your name (署名, read ㄕㄨˋ)</span> <button class="copy mini" data-text="Please create ONE square image, 1024 × 1024.
 
 Style: soft pastel storybook illustration like a cozy children&#x27;s picture book — gentle watercolor and colored-pencil texture; lavender, mint, peach and sky-blue palette; a few tiny sparkles; rounded, friendly shapes; cute chibi characters with big eyes. One simple, clear scene on a soft light background, so a 10-year-old understands it at a glance.
 
@@ -2996,6 +3788,11 @@ Scene: Little birds chirping on a branch at sunrise, tiny sparkles near their be
   document.querySelectorAll('.sheet').forEach(card => {
     const panels = JSON.parse(card.dataset.chars);
     const got = panels.filter(p => have[p[0]]).length;
+    if (card.classList.contains('batch')) {
+      if (got === panels.length) { card.classList.add('done'); card.querySelector('.status').textContent = '✓ done'; }
+      else if (got) card.querySelector('.status').textContent = got + ' / ' + panels.length + ' pictures';
+      return;
+    }
     card.querySelectorAll('.chip').forEach((chip, i) => chip.classList.toggle('has', !!have[panels[i][0]]));
     total += panels.length; done += got;
     if (got === panels.length) { card.classList.add('done'); card.querySelector('.status').textContent = '✓ done'; }

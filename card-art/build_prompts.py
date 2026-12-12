@@ -43,6 +43,30 @@ def sheet_prompt(scenes, cols, rows):
     return "\n".join(lines)
 
 
+def batch_prompt(sheets):
+    """One ChatGPT request for several sheets: one separate image per sheet, in order."""
+    n = len(sheets)
+    grid = [s for s in sheets if (s['cols'], s['rows']) == (3, 2)]
+    lines = [f"Please create {n} separate images, one after another: one image for each sheet below, "
+             f"in this exact order (Sheet {sheets[0]['sheet']} first, Sheet {sheets[-1]['sheet']} last). "
+             "Do not merge sheets, do not skip any, and do not change the order. If you can't make all of "
+             "them in one go, make as many as you can in order and I'll say \"continue\".",
+             ""]
+    if grid:
+        lines += ["Every image: ONE landscape image, 1536 × 1024, laid out as a 3 × 2 grid: six equal square "
+                  "panels, three across and two down, separated by thin plain white gutters. Each panel is its "
+                  "own little picture: keep every scene fully inside its panel, in the exact order listed "
+                  "(top row left → right, then bottom row left → right).", ""]
+    lines += [f"Style (identical in every panel of every image): {STYLE}", "", NO_TEXT]
+    for k, s in enumerate(sheets, 1):
+        lines += ["", f"Sheet {s['sheet']} (image {k} of {n})" + (
+            ":" if (s['cols'], s['rows']) == (3, 2) else
+            f": this one is different, ONE landscape image 1536 × 1024 with only {len(s['scenes'])} equal "
+            "panels side by side in a single row, separated by thin plain white gutters. Panels left → right:")]
+        lines += [f"{i}. {sc}" for i, sc in enumerate(s['scenes'], 1)]
+    return "\n".join(lines)
+
+
 def single_prompt(scene):
     return "\n".join([
         "Please create ONE square image, 1024 × 1024.",
@@ -77,6 +101,7 @@ def main():
         cols, rows = (3, 2) if len(chunk) == 6 else (len(chunk), 1)
         sheets.append({"sheet": len(sheets) + 1, "cols": cols, "rows": rows,
                        "panels": [item['chars'] for item in chunk],
+                       "scenes": [item['scene'] for item in chunk],
                        "prompt": sheet_prompt([item['scene'] for item in chunk], cols, rows)})
     (HERE / 'sheets.json').write_text(json.dumps(
         [{k: s[k] for k in ('sheet', 'cols', 'rows', 'panels')} for s in sheets],
@@ -104,6 +129,22 @@ def main():
         <button class="copy ghost" data-text="sheet-{n:02d}.png">Save as sheet-{n:02d}.png</button>
       </div>
       <details><summary>Show prompt</summary><pre>{html.escape(s['prompt'])}</pre></details>
+    </article>''')
+
+    BATCH = 10
+    batch_cards = []
+    for i in range(0, len(sheets), BATCH):
+        group = sheets[i:i + BATCH]
+        a, b = group[0]['sheet'], group[-1]['sheet']
+        panels = [p for s in group for p in s['panels']]
+        batch_cards.append(f'''
+    <article class="sheet batch" data-chars="{html.escape(json.dumps(panels, ensure_ascii=False))}">
+      <header><h2>Sheets {a:02d}–{b:02d}</h2><span class="status"></span></header>
+      <p class="note">{len(group)} images, {len(panels)} pictures</p>
+      <div class="row">
+        <button class="copy" data-text="{html.escape(batch_prompt(group))}">📋 Copy prompt for {len(group)} sheets</button>
+      </div>
+      <details><summary>Show prompt</summary><pre>{html.escape(batch_prompt(group))}</pre></details>
     </article>''')
 
     singles = []
@@ -147,6 +188,8 @@ def main():
   button.copied {{ background:#16a34a !important; color:#fff !important; }}
   details {{ margin-top:8px; }} summary {{ cursor:pointer; color:var(--muted); font-size:.85rem; }}
   pre {{ white-space:pre-wrap; font-size:.78rem; background:#f8fafc; padding:10px; border-radius:10px; }}
+  .note {{ margin:8px 0 10px; color:var(--muted); font-size:.9rem; }}
+  .tag {{ font-size:.7rem; background:#fef3c7; color:#92400e; border-radius:99px; padding:2px 8px; vertical-align:middle; }}
   .singles {{ columns:3 220px; padding-left:18px; }}
   .singles li {{ break-inside:avoid; margin:4px 0; }} .singles span {{ color:var(--muted); font-size:.85rem; }}
 </style>
@@ -163,6 +206,16 @@ def main():
     4. Do the sheets in order if you can. If one panel comes out wrong, use <b>Redo one picture</b> at the bottom.
   </div>
   <div class="progress"><span id="progText"></span><div class="bar"><i id="progBar"></i></div></div>
+  <h2 style="margin-top:22px">⚡ 10 sheets in one request <small class="tag">test</small></h2>
+  <div class="steps">
+    One prompt asks ChatGPT for up to 10 separate sheet images, in order. If it stops early, type <b>continue</b>.<br>
+    Download every image <b>in the order ChatGPT shows them</b> and drop them all into <code>card-art/inbox</code>.
+    No renaming needed: just tell Claude which sheets they are (e.g. "sheets 1–10"). Claude checks every panel
+    before anything goes live, so if ChatGPT shuffled or skipped one, it gets caught.
+  </div>
+  <div class="grid">{"".join(batch_cards)}
+  </div>
+  <h2 style="margin-top:28px">One sheet at a time</h2>
   <div class="grid">{"".join(sheet_cards)}
   </div>
   <h2 style="margin-top:28px">Redo one picture</h2>
@@ -175,6 +228,11 @@ def main():
   document.querySelectorAll('.sheet').forEach(card => {{
     const panels = JSON.parse(card.dataset.chars);
     const got = panels.filter(p => have[p[0]]).length;
+    if (card.classList.contains('batch')) {{
+      if (got === panels.length) {{ card.classList.add('done'); card.querySelector('.status').textContent = '✓ done'; }}
+      else if (got) card.querySelector('.status').textContent = got + ' / ' + panels.length + ' pictures';
+      return;
+    }}
     card.querySelectorAll('.chip').forEach((chip, i) => chip.classList.toggle('has', !!have[panels[i][0]]));
     total += panels.length; done += got;
     if (got === panels.length) {{ card.classList.add('done'); card.querySelector('.status').textContent = '✓ done'; }}

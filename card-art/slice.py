@@ -9,6 +9,9 @@ then run
     py card-art/slice.py --from "C:\\Users\\me\\Downloads" --start 7
                                          take unnamed 'ChatGPT Image*' files from a folder, oldest first,
                                          as sheets 7, 8, 9 ... (check the contact sheets before trusting it)
+    py card-art/slice.py --batch 1       unrenamed images in card-art/inbox (e.g. the downloads of one
+                                         "10 sheets in one request" prompt), oldest first, as sheets
+                                         1, 2, 3 ... (check the contact sheets: ChatGPT may reorder)
     py card-art/slice.py --manifest      only rebuild card-images.js from images/cards/
 
 Every run writes card-art/review/<name>.png: the cut panels with their characters, so each
@@ -146,6 +149,7 @@ def main():
     ap.add_argument('--manifest', action='store_true')
     ap.add_argument('--from', dest='src')
     ap.add_argument('--start', type=int, default=1)
+    ap.add_argument('--batch', type=int, metavar='START')
     args = ap.parse_args()
     if args.manifest:
         write_manifest(); return
@@ -160,8 +164,16 @@ def main():
             if n in SHEETS:
                 jobs.append((p, 'sheet', n))
     INBOX.mkdir(exist_ok=True)
+    named = lambda p: re.fullmatch(r'sheet[-_ ]?(\d+)', p.stem, re.I) or p.stem in GROUP_OF
+    if args.batch:
+        loose = sorted((p for p in INBOX.iterdir() if p.suffix.lower() in IMG_EXT and not named(p)),
+                       key=lambda p: (p.stat().st_mtime, p.name))
+        for i, p in enumerate(loose):
+            if args.batch + i in SHEETS:
+                jobs.append((p, 'sheet', args.batch + i))
+    queued = {p for p, _, _ in jobs}
     for p in sorted(INBOX.iterdir()):
-        if p.suffix.lower() not in IMG_EXT:
+        if p.suffix.lower() not in IMG_EXT or p in queued:
             continue
         m = re.fullmatch(r'sheet[-_ ]?(\d+)', p.stem, re.I)
         if m and int(m.group(1)) in SHEETS:
