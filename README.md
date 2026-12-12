@@ -66,6 +66,17 @@ all assembled (not invented) by `practice-src/`:
 After a new lesson's 生字語詞表 exists: `py practice-src/build_practice.py` then
 `py practice-src/stamp_versions.py`.
 
+**Daily questions** are dealt from a deck (`dealDeck` in index.html): every possible question about
+the day's characters has a key, keys already asked are kept per day in localStorage so nothing
+repeats, characters take turns, and the harder kinds come first: 哪一個語詞有錯字, 句子裡的錯字,
+sentence/word fill-ins whose choices all look or sound alike, meaning → character, and tones. A
+wrong choice that would form a real word (checked against every word the app knows) is never
+offered. A missed character comes back three questions later, asked another way.
+
+Look-alike chips on a card open that character's card (`openCharCard`), including characters
+outside her lessons (dictionary entries; `extraEntries` in practice-data.js covers the few the app
+lacked).
+
 The zhuyin web font only knows each character's default reading; characters whose lesson
 reading differs (`FONT_READING_FIX` in index.html: 縱 ㄗㄨㄥ, 禁 ㄐㄧㄣ) are drawn in the
 plain font with the correct zhuyin beside them.

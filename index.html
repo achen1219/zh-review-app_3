@@ -304,6 +304,23 @@
       padding: 4px 10px; border-radius: 999px; background: #faf5ff; border: 1px solid #ddd6fe;
     }
     .look-chip b { font-size: 1.25rem; color: var(--purple); }
+    button.look-chip {
+      color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: background .15s, border-color .15s, transform .1s;
+    }
+    button.look-chip:hover { background: #f3e8ff; border-color: #c4b5fd; }
+    button.look-chip:active { transform: scale(.96); }
+    .chip-go { color: var(--purple); font-weight: 900; margin-left: 2px; }
+    .tap-hint { font-family: var(--font-ui); font-size: .72rem; font-weight: 700; color: var(--muted); margin-left: 6px; }
+
+    /* Character card pop-up (tap a look-alike chip) */
+    .char-card-box { max-height: calc(100dvh - 32px); overflow-y: auto; }
+    .char-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; font-weight: 800; color: var(--purple);
+    }
+    .char-card-head .small-button { flex-shrink: 0; }
+    #charCardTitle { flex: 1; text-align: center; }
 
     /* Characters the zhuyin font would mis-read (FONT_READING_FIX): plain glyph + our own zhuyin */
     .plain { font-family: var(--font-ui); }
@@ -1282,6 +1299,30 @@
     </div>
   </div>
 
+  <!-- Character card pop-up: opened by tapping a look-alike chip -->
+  <div id="charCardOverlay" class="modal-overlay" hidden>
+    <div class="modal-box char-card-box" role="dialog" aria-modal="true" aria-labelledby="charCardTitle">
+      <div class="char-card-head">
+        <button id="charCardBack" class="small-button" type="button" hidden>←</button>
+        <span id="charCardTitle"></span>
+        <button id="charCardClose" class="small-button" type="button">✕ 關閉</button>
+      </div>
+      <div id="ccCard" class="study-card zhuyin-text">
+        <div class="study-visual">
+          <div id="ccChar" class="study-char zhuyin-text">字</div>
+          <figure id="ccArtBox" class="study-art" hidden><img id="ccArt" alt="" decoding="async"></figure>
+        </div>
+        <div class="study-fields">
+          <div class="study-line"><span>注音：</span><strong id="ccBopomofo"></strong></div>
+          <div class="study-line"><span>部首：</span><strong id="ccRadical"></strong></div>
+          <div class="study-line"><span>定義：</span><strong id="ccDef" class="zhuyin-text"></strong></div>
+          <div class="study-line study-en"><span>English：</span><strong id="ccEnglish"></strong></div>
+          <div id="ccPhrases"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Daily penalty overlay -->
   <div id="penaltyOverlay" class="modal-overlay" hidden>
     <div class="modal-box penalty-box">
@@ -1343,7 +1384,7 @@
   <script src="game-data.js?v=840c7c5e"></script>
   <script src="confusable-data.js?v=b7238d01"></script>
   <script src="card-images.js?v=dbb90307"></script>
-  <script src="practice-data.js?v=a75082e2"></script>
+  <script src="practice-data.js?v=10962d61"></script>
   <script>
     const DATA = window.ZH_REVIEW_DATA;
 
@@ -1965,8 +2006,50 @@
       }
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") document.querySelectorAll(".art-zoom").forEach(z => z.remove());
+      if (e.key !== "Escape") return;
+      const zooms = document.querySelectorAll(".art-zoom");
+      if (zooms.length) zooms.forEach(z => z.remove());
+      else if (!document.querySelector("#charCardOverlay").hidden) closeCharCard();
     });
+
+    /* ── Character card pop-up ────────────────────────────
+       Tap a look-alike chip (長得像，別寫錯) to see that character's card; chips inside the
+       pop-up open the next card, and ← goes back. */
+    const _ccStack = [];
+    const $cc = id => document.getElementById(id);
+    function openCharCard(ch, push = true) {
+      const e = entryFor(ch);
+      if (!e) return;
+      if (push && _ccStack[_ccStack.length - 1] !== ch) _ccStack.push(ch);
+      const lesson = (PRACTICE.chars[ch] || {}).lesson;
+      $cc("charCardTitle").textContent = lesson ? `📗 第 ${lesson} 課的生字` : "👀 長得像的字";
+      setBigChar($cc("ccChar"), ch);
+      $cc("ccBopomofo").textContent = e.bopomofo || "";
+      $cc("ccRadical").textContent  = e.radical || "";
+      $cc("ccDef").innerHTML        = zy(e.definition || "");
+      $cc("ccEnglish").textContent  = e.en || "";
+      $cc("ccEnglish").closest(".study-en").hidden = !e.en;
+      showCardArt($cc("ccCard"), $cc("ccArtBox"), $cc("ccArt"), ch);
+      renderCardExtras($cc("ccPhrases"), ch, e, false);
+      const prev = _ccStack[_ccStack.length - 2];
+      $cc("charCardBack").hidden = !prev;
+      if (prev) $cc("charCardBack").textContent = `← ${prev}`;
+      $cc("charCardOverlay").hidden = false;
+      $cc("charCardOverlay").querySelector(".modal-box").scrollTop = 0;
+    }
+    function closeCharCard() {
+      _ccStack.length = 0;
+      $cc("charCardOverlay").hidden = true;
+    }
+    document.addEventListener("click", e => {
+      const chip = e.target.closest("button.look-chip[data-char]");
+      if (!chip) return;
+      if (!chip.closest("#charCardOverlay")) _ccStack.length = 0;   // a new trail from the study card
+      openCharCard(chip.dataset.char);
+    });
+    $cc("charCardClose").addEventListener("click", closeCharCard);
+    $cc("charCardBack").addEventListener("click", () => { _ccStack.pop(); openCharCard(_ccStack[_ccStack.length - 1], false); });
+    $cc("charCardOverlay").addEventListener("click", e => { if (e.target.id === "charCardOverlay") closeCharCard(); });
 
     /* ── Practice material (practice-data.js) ─────────────
        Per character: curated words (lesson-prep 生字語詞表 / 康軒), an everyday example
@@ -2022,16 +2105,48 @@
       if (p && p.sentences && p.sentences.length) {
         add("例句", `<p class="example zhuyin-text">${markChar(p.sentences[0], ch)}</p>`);
       }
-      if (compact || !p) return;
-      const others = (p.readings || []).filter(r => r.zhuyin !== entry.bopomofo);
+      if (compact) return;
+      const others = readingsFor(ch).filter(r => r.zhuyin !== entry.bopomofo);
       if (others.length) {
         add("也念", `<p class="also-read">${others.map(r =>
           `<b>${esc(r.zhuyin)}</b>　${r.words.map(w => markChar(w, ch)).join("、")}`).join("<br>")}</p>`);
       }
-      if ((p.lookalikes || []).length) {
-        add("長得像，別寫錯", `<div class="lookalikes">${p.lookalikes.map(x =>
-          `<span class="look-chip"><b>${esc(x.char)}</b> ${esc(x.zhuyin)}　${esc(x.word)}</span>`).join("")}</div>`);
+      const looks = lookalikesFor(ch);
+      if (looks.length) {
+        add("長得像，別寫錯 <small class=\"tap-hint\">點一下，看它的字卡</small>", `<div class="lookalikes">${looks.map(x => {
+          const inner = `<b>${esc(x.char)}</b> ${esc(x.zhuyin)}　${esc(x.word)}`;
+          return entryFor(x.char)
+            ? `<button type="button" class="look-chip" data-char="${esc(x.char)}">${inner}<span class="chip-go" aria-hidden="true">›</span></button>`
+            : `<span class="look-chip">${inner}</span>`;
+        }).join("")}</div>`);
       }
+    }
+
+    // Card data for any character: the app's entries, plus dictionary entries for the few
+    // look-alikes it lacks (practice-data.js extraEntries).
+    const entryFor = ch => DATA.entries[ch] || (PRACTICE.extraEntries || {})[ch];
+
+    // The 字音字形 groups a character appears in (any lesson): look-alikes and readings for
+    // characters outside her lessons too, so every look-alike card can lead to the next.
+    function groupsWith(ch) {
+      return Object.values(PRACTICE.groups).flat().filter(g => g.members.some(m => m.char === ch));
+    }
+    function lookalikesFor(ch) {
+      const own = (PRACTICE.chars[ch] || {}).lookalikes;
+      if (own && own.length) return own;
+      const out = [];
+      groupsWith(ch).forEach(g => g.members.forEach(m => {
+        if (m.char === ch || out.some(x => x.char === m.char)) return;
+        const r = m.readings[0] || {};
+        out.push({ char:m.char, zhuyin:r.zhuyin || "", word:(r.words || [])[0] || "" });
+      }));
+      return out;
+    }
+    function readingsFor(ch) {
+      const own = (PRACTICE.chars[ch] || {}).readings;
+      if (own) return own;
+      const m = groupsWith(ch).flatMap(g => g.members).find(m => m.char === ch);
+      return m ? m.readings.map(r => ({ zhuyin:r.zhuyin, words:r.words })) : [];
     }
 
     function wordPoolFor(words) {
@@ -2094,34 +2209,335 @@
       return pool;
     }
 
-    // Answer choices for "which character fits": its look-alikes first, then other characters of the day.
-    function charChoices(target) {
-      const look = ((PRACTICE.chars[target] || {}).lookalikes || []).map(x => x.char);
-      const others = state.words.map(w => w.char).filter(c => c !== target && !look.includes(c));
-      const picks = [...sample(look, 2), ...sample(others, 3)].filter((c, i, a) => c !== target && a.indexOf(c) === i);
-      return sample([target, ...picks.slice(0, 3)], 4);
+    /* ── Daily questions: a deck, no repeats, harder kinds first ──────────────
+       Every question about the day's characters is a card with its own key. The day's 30 are
+       dealt so each character takes its turn, each is asked a different way each time, and the
+       harder kinds come up most: spot the miswritten word or character, fill a sentence or word
+       when every choice looks or sounds alike, pick the character for a meaning, pick the tone.
+       Keys already asked are kept for the day (localStorage), so a reload doesn't repeat them;
+       a missed character comes back a few questions later, asked another way. */
+    const Q_WEIGHT = { wrongWord:3, wrongInSentence:3, sentence:3, defToChar:3,
+                       wordFill:2, tone:2, heteronym:2, phraseMeaning:1, charMeaning:1 };
+    const COMMON = new Set("的了是在我你他她它們這那一不也和就都很有個上下中大小人來去說要會到著把被給跟還又再才只自己們嗎呢吧啊");
+    const toneless = z => (z || "").replace(/[ˊˇˋ˙]/g, "");
+    const isHan = c => /\p{Script=Han}/u.test(c);
+
+    let _learned = null, _knownWords = null;
+    // Characters she has met: everything scheduled up to today, earlier years included.
+    function learnedChars() {
+      if (_learned) return _learned;
+      const today = todayKey();
+      _learned = new Set(Object.entries(DATA.schedule).filter(([d]) => d <= today)
+        .flatMap(([, list]) => list || []).filter(c => DATA.entries[c]));
+      return _learned;
+    }
+    // Every word the app knows. A wrong choice that would form one of these might really fit,
+    // so it is never offered.
+    function knownWords() {
+      if (_knownWords) return _knownWords;
+      _knownWords = new Set();
+      Object.values(DATA.entries).forEach(e => (e.phrases || []).forEach(ph => _knownWords.add(ph.word)));
+      Object.values(PRACTICE.chars).forEach(p => (p.words || []).forEach(w => _knownWords.add(w.w)));
+      Object.values(PRACTICE.groups).flat().forEach(g => g.members.forEach(m =>
+        m.readings.forEach(r => r.words.forEach(w => _knownWords.add(w)))));
+      return _knownWords;
+    }
+    // Would character c at position i of text form a known word (2–4 characters around it)?
+    function makesWord(text, i, c) {
+      const t = [...text]; t[i] = c;
+      for (let len = 2; len <= 4; len++)
+        for (let a = Math.max(0, i - len + 1); a <= i && a + len <= t.length; a++)
+          if (knownWords().has(t.slice(a, a + len).join(""))) return true;
+      return false;
     }
 
-    function showSentenceFill() {
-      const item = state.sentencePool[Math.floor(Math.random() * state.sentencePool.length)];
-      state.current = { type:"sentence", answer:item.char, answerChar:item.char, hint:item.s, misses:0 };
+    // Wrong choices that make her think: up to two look-alikes (康軒《字音字形》), then learned
+    // characters that sound the same, sound almost the same, or share the radical.
+    function similarChars(target, fits, n = 3) {
+      const e = entryFor(target) || {};
+      const look = lookalikesFor(target).map(x => x.char).filter(c => c !== target);
+      const learned = [...learnedChars()].filter(c => c !== target && !look.includes(c));
+      const same = learned.filter(c => DATA.entries[c].bopomofo === e.bopomofo);
+      const near = learned.filter(c => DATA.entries[c].bopomofo !== e.bopomofo &&
+                                       toneless(DATA.entries[c].bopomofo) === toneless(e.bopomofo));
+      const rad  = learned.filter(c => e.radical && DATA.entries[c].radical === e.radical);
+      const out = [];
+      const take = (list, max) => {
+        for (const c of sample(list, list.length)) {
+          if (out.length >= n || max <= 0) return;
+          if (c !== target && !out.includes(c) && fits(c)) { out.push(c); max--; }
+        }
+      };
+      take(look, 2); take(same, n); take(near, n); take(rad, n); take(look, n);
+      take(state.words.map(w => w.char), n);
+      return out;
+    }
+
+    function wordsOf(item) {
+      const p = PRACTICE.chars[item.char];
+      if (p && p.words && p.words.length)
+        return p.words.filter(w => w.w.length >= 2 && w.w.includes(item.char));
+      return (item.phrases || []).filter(ph => ph.word.length >= 2 && ph.word.includes(item.char))
+        .map(ph => ({ w:ph.word, q:ph.zh.length <= 30 ? ph.zh : "", en:"" }));
+    }
+
+    function questionCandidates(words) {
+      const out = [];
+      const add = (char, type, id, data) => out.push({ key:`${type}:${char}:${id}`, char, type, data });
+      words.forEach(item => {
+        const ch = item.char, p = PRACTICE.chars[ch] || {};
+        const readings = readingsFor(ch), hasLook = lookalikesFor(ch).length > 0;
+        const sentences = (p.sentences || []).filter(s => s.includes(ch));
+        const ws = wordsOf(item);
+        sentences.forEach((s, i) => { add(ch, "sentence", i, s); if (hasLook) add(ch, "wrongInSentence", i, s); });
+        ws.filter(w => w.q || w.en).forEach(w => add(ch, "wordFill", w.w, w));
+        if (hasLook) ws.filter(w => w.w.length <= 6).forEach(w => add(ch, "wrongWord", w.w, w));
+        ws.filter(w => w.q).forEach(w => add(ch, "phraseMeaning", w.w, w));
+        if (readings.length > 1) readings.forEach(r => r.words.forEach(w => add(ch, "heteronym", w, { zhuyin:r.zhuyin, word:w })));
+        else if (item.bopomofo && !"一不".includes(ch)) add(ch, "tone", 0, null);
+        if ((item.definition || "").length >= 4) add(ch, "defToChar", 0, null);
+        add(ch, "charMeaning", 0, null);
+      });
+      return out;
+    }
+
+    // Deal up to `size` cards: characters take turns (shuffled each round, never the same one
+    // twice in a row); within a character, prefer heavier kinds, kinds it hasn't had yet, kinds
+    // the deck has few of, and words/sentences not used yet today.
+    function dealDeck(words, asked, size = 30) {
+      const byChar = new Map();
+      questionCandidates(words).filter(q => !asked.has(q.key)).forEach(q => {
+        if (!byChar.has(q.char)) byChar.set(q.char, []);
+        byChar.get(q.char).push(q);
+      });
+      const deck = [], typeCount = {}, charTypes = new Map(), usedText = new Set();
+      const textOf = q => q.type === "sentence" || q.type === "wrongInSentence" ? "s:" + q.data
+                        : q.data && q.data.w ? "w:" + q.data.w : q.data && q.data.word ? "w:" + q.data.word : "";
+      let last = null;
+      while (deck.length < size && byChar.size) {
+        let order = sample([...byChar.keys()], byChar.size);
+        if (order.length > 1 && order[0] === last) order.push(order.shift());
+        for (const ch of order) {
+          if (deck.length >= size) break;
+          const list = byChar.get(ch), used = charTypes.get(ch) || new Set();
+          let best = null, bestScore = -1;
+          list.forEach(q => {
+            const t = textOf(q);
+            const score = (Q_WEIGHT[q.type] || 1) / (1 + (typeCount[q.type] || 0))
+              * (used.has(q.type) ? .2 : 1) * (t && usedText.has(t) ? .15 : 1) * (.6 + Math.random() * .8);
+            if (score > bestScore) { best = q; bestScore = score; }
+          });
+          list.splice(list.indexOf(best), 1);
+          if (!list.length) byChar.delete(ch);
+          deck.push(best); last = ch;
+          typeCount[best.type] = (typeCount[best.type] || 0) + 1;
+          used.add(best.type); charTypes.set(ch, used);
+          const t = textOf(best); if (t) usedText.add(t);
+        }
+      }
+      return deck;
+    }
+
+    function deckScope() {
+      return state.challengeMode ? `challenge:${state.challengeType}` : `day:${state.activeDate}`;
+    }
+    function saveAsked() {
+      if (state.challengeMode) return;
+      try {
+        localStorage.setItem(`zh-asked:${state.activeDate}`, JSON.stringify([...state.asked]));
+        Object.keys(localStorage).filter(k => k.startsWith("zh-asked:") && k !== `zh-asked:${state.activeDate}`
+          && k.slice(9) < state.activeDate).forEach(k => localStorage.removeItem(k));
+      } catch (e) { /* private mode: no-repeat within this visit only */ }
+    }
+    function loadAsked() {
+      if (state.challengeMode) return new Set();
+      try { return new Set(JSON.parse(localStorage.getItem(`zh-asked:${state.activeDate}`) || "[]")); }
+      catch (e) { return new Set(); }
+    }
+
+    function nextDeckQuestion() {
+      const scope = deckScope();
+      if (state.deckScope !== scope) { state.deckScope = scope; state.asked = loadAsked(); state.deck = []; }
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (!state.deck.length) {
+          const words = state.challengeMode ? sample(state.words, 12) : state.words;
+          state.deck = dealDeck(words, state.asked);
+          if (!state.deck.length) { state.asked.clear(); state.deck = dealDeck(words, state.asked); }  // all asked: start over
+        }
+        while (state.deck.length) {
+          const q = state.deck.shift();
+          resetRoundUi();
+          if (showQuestion(q)) {
+            state.mode = q.type;
+            state.asked.add(q.key); saveAsked();
+            return;
+          }
+          state.asked.add(q.key);          // can't be asked well (e.g. no fair wrong choices): skip it
+        }
+      }
+      showCharMeaning();
+    }
+
+    // A missed character comes back three questions later, asked a different way.
+    function requeueChar(ch, type) {
+      if (!state.deck) return;
+      const item = state.words.find(w => w.char === ch);
+      if (!item) return;
+      const waiting = new Set(state.deck.map(q => q.key));
+      const again = questionCandidates([item]).filter(q => q.type !== type && !state.asked.has(q.key) && !waiting.has(q.key));
+      const pick = again.sort((a, b) => (Q_WEIGHT[b.type] || 1) - (Q_WEIGHT[a.type] || 1) + Math.random() - .5)[0];
+      if (pick) state.deck.splice(Math.min(3, state.deck.length), 0, pick);
+    }
+
+    function showQuestion(q) {
+      const item = state.words.find(w => w.char === q.char) || { char:q.char, ...entryFor(q.char) };
+      switch (q.type) {
+        case "sentence":        return qSentence(q);
+        case "wordFill":        return qWordFill(q);
+        case "wrongWord":       return qWrongWord(q);
+        case "wrongInSentence": return qWrongInSentence(q);
+        case "tone":            return qTone(q, item);
+        case "defToChar":       return qDefToChar(q, item);
+        case "heteronym":       return qHeteronym(q);
+        case "phraseMeaning":   return showPhraseMeaning({ word:q.data.w, zh:q.data.q, char:q.char, bopomofo:item.bopomofo }) !== false;
+        default:                return showCharMeaning(item) !== false;
+      }
+    }
+
+    // 句子填空: every choice looks or sounds like the answer.
+    function qSentence(q) {
+      const s = q.data, i = [...s].indexOf(q.char);
+      const others = similarChars(q.char, c => !s.includes(c) && !makesWord(s, i, c));
+      if (others.length < 2) return false;
+      state.current = { type:"sentence", answer:q.char, answerChar:q.char, hint:s, misses:0 };
       el.promptLabel.textContent = "哪一個字放進句子裡最合適？";
-      el.prompt.innerHTML = zy(item.s, item.char, '<span class="blank-slot"></span>');
+      el.prompt.innerHTML = zy(s, q.char, '<span class="blank-slot"></span>');
       el.prompt.className = "sentence-long zhuyin-text";
       el.promptExtra.textContent = "";
-      renderAnswers(charChoices(item.char), c => c, c => c === item.char);
+      renderAnswers(sample([q.char, ...others], 4), c => c, c => c === q.char);
+      return true;
     }
 
-    function showWordFill() {
-      const pool = state.phrasePool.filter(p => p.word.length >= 2 && p.word.includes(p.char));
-      if (!pool.length) return showCharMeaning();
-      const p = pool[Math.floor(Math.random() * pool.length)];
-      state.current = { type:"blank", answer:p.char, answerChar:p.char, hint:p.word, misses:0 };
+    // 語詞填空: the meaning (with the answer hidden as ○) is the only clue.
+    function qWordFill(q) {
+      const w = q.data.w, i = [...w].indexOf(q.char);
+      const others = similarChars(q.char, c => !w.includes(c) && !makesWord(w, i, c));
+      if (others.length < 2) return false;
+      state.current = { type:"blank", answer:q.char, answerChar:q.char, hint:w, misses:0 };
       el.promptLabel.textContent = "選一個字，把語詞補完整";
-      el.prompt.innerHTML = `「${esc(p.word).split(esc(p.char)).join('<span class="blank-slot"></span>')}」`;
+      el.prompt.innerHTML = `「${esc(w).split(esc(q.char)).join('<span class="blank-slot"></span>')}」`;
       el.prompt.className = "sentence";
-      el.promptExtra.textContent = p.zh + (p.en ? `（${p.en}）` : "");
-      renderAnswers(charChoices(p.char), c => c, c => c === p.char);
+      el.promptExtra.textContent = (q.data.q || q.data.en || "").split(q.char).join("○");
+      renderAnswers(sample([q.char, ...others], 4), c => c, c => c === q.char);
+      return true;
+    }
+
+    // 哪一個語詞有錯字？ One word has its character swapped for a look-alike; the other choices are
+    // correct words of those look-alikes, so she has to know which character belongs where.
+    function qWrongWord(q) {
+      const w = q.data.w, i = [...w].indexOf(q.char);
+      const looks = lookalikesFor(q.char);
+      const swap = sample(looks.filter(x => !w.includes(x.char) && !makesWord(w, i, x.char)), 1)[0];
+      if (!swap) return false;
+      const bad = w.split(q.char).join(swap.char);
+      const lookWords = sample(looks.map(x => x.word).filter(x => x && x.length <= 6), 3);
+      const ownWords  = sample(wordsOf({ char:q.char, ...entryFor(q.char) }).map(x => x.w)
+        .filter(x => x !== w && x.length <= 6), 2);
+      const good = [];
+      [...lookWords.slice(0, 2), ...ownWords, ...lookWords.slice(2)].forEach(x => {
+        if (good.length < 3 && x !== bad && x !== w && !good.includes(x)) good.push(x);
+      });
+      if (good.length < 2) return false;
+      state.current = { type:"wrongWord", answer:bad, answerChar:q.char, hint:w, misses:0,
+        explain:`「${bad}」應該寫成「${w}」。`, reveal:`有錯字的是「${bad}」，應該寫成「${w}」。` };
+      el.promptLabel.textContent = "小心長得像的字！";
+      el.prompt.textContent = "哪一個語詞有錯字？";
+      el.prompt.className = "sentence";
+      el.promptExtra.textContent = "";
+      renderAnswers(sample([bad, ...good], 4), x => x, x => x === bad);
+      return true;
+    }
+
+    // 句子裡有一個錯字: the character is swapped for a look-alike in a real sentence.
+    function qWrongInSentence(q) {
+      const s = q.data, chars = [...s], i = chars.indexOf(q.char);
+      const swap = sample(lookalikesFor(q.char).filter(x => !s.includes(x.char) && !makesWord(s, i, x.char)), 1)[0];
+      if (!swap) return false;
+      const t = [...chars]; t[i] = swap.char;
+      const pool = [...new Set(t.filter((c, k) => k !== i && isHan(c) && c !== swap.char))];
+      const hard = pool.filter(c => !COMMON.has(c));
+      const picks = [...sample(hard, 3), ...sample(pool.filter(c => COMMON.has(c)), 3)].slice(0, 3);
+      if (picks.length < 3) return false;
+      state.current = { type:"wrongInSentence", answer:swap.char, answerChar:q.char, hint:s, misses:0,
+        explain:`「${swap.char}」應該是「${q.char}」。`, reveal:`寫錯的是「${swap.char}」，應該是「${q.char}」。` };
+      el.promptLabel.textContent = "句子裡有一個錯字，是哪一個？";
+      el.prompt.innerHTML = zy(t.join(""));
+      el.prompt.className = "sentence-long zhuyin-text";
+      el.promptExtra.textContent = "";
+      renderAnswers(sample([swap.char, ...picks], 4), c => c, c => c === swap.char);
+      return true;
+    }
+
+    function splitTone(z) {
+      if (z.startsWith("˙")) return [z.slice(1), "˙"];
+      const m = z.match(/[ˊˇˋ]$/);
+      return m ? [z.slice(0, -1), m[0]] : [z, ""];
+    }
+
+    // 這個字怎麼念？ The same sound in other tones (and a look-alike's reading): the tone is the test.
+    function qTone(q, item) {
+      const right = item.bopomofo || "";
+      if (!right || /\s/.test(right)) return false;
+      const [base] = splitTone(right);
+      const valid = new Set([right, ...readingsFor(q.char).map(r => r.zhuyin)]);
+      const tones = ["", "ˊ", "ˇ", "ˋ"].map(t => base + t).filter(z => !valid.has(z));
+      const looks = [...new Set(lookalikesFor(q.char).map(x => x.zhuyin))]
+        .filter(z => z && !valid.has(z) && toneless(z) !== base);
+      const others = [...sample(looks, 1), ...sample(tones, 3)].slice(0, 3);
+      if (others.length < 3) return false;
+      state.current = { type:"tone", answer:right, answerChar:q.char, hint:"", misses:0 };
+      el.promptLabel.textContent = "這個字怎麼念？小心聲調！";
+      el.prompt.textContent = q.char;
+      el.prompt.className = "big-char";
+      el.promptExtra.textContent = "";
+      renderAnswers(sample([right, ...others], 4), z => z, z => z === right);
+      return true;
+    }
+
+    // 哪一個字是這個意思？ The card's meaning, the character hidden as ○; the choices look or sound
+    // alike. A choice whose own meaning shares words with this one is left out (could fit too).
+    const DEF_STOP = new Set(["一種","形容","比喻","用來","的人","樣子","東西","地方","可以","表示","事物",
+                              "沒有","就是","像是","意思","比如","例如","一個","時候","我們","他們","自己"]);
+    const defBigrams = d => { const t = [...(d || "")], b = new Set();
+      for (let k = 0; k + 1 < t.length; k++) if (isHan(t[k]) && isHan(t[k + 1])) b.add(t[k] + t[k + 1]);
+      DEF_STOP.forEach(x => b.delete(x)); return b; };
+    function qDefToChar(q, item) {
+      const def = (item.definition || "").split(q.char).join("○");
+      const mine = defBigrams(def);
+      const others = similarChars(q.char, c => !def.includes(c) &&
+        ![...defBigrams((entryFor(c) || {}).definition)].some(b => mine.has(b)));
+      if (others.length < 2) return false;
+      state.current = { type:"defToChar", answer:q.char, answerChar:q.char, hint:item.definition, misses:0 };
+      el.promptLabel.textContent = "哪一個字是這個意思？";
+      el.prompt.innerHTML = zy(def);
+      el.prompt.className = "sentence-long zhuyin-text";
+      el.promptExtra.textContent = "";
+      renderAnswers(sample([q.char, ...others], 4), c => c, c => c === q.char);
+      return true;
+    }
+
+    // 多音字 of the day: one of the character's words, which reading?
+    function qHeteronym(q) {
+      const readings = readingsFor(q.char);
+      if (readings.length < 2) return false;
+      const word = q.data.word;
+      state.current = { type:"heteronym", answer:q.data.zhuyin, answerChar:q.char, hint:word, misses:0 };
+      el.promptLabel.textContent = "這個字在這個詞裡怎麼念？";
+      el.prompt.innerHTML = esc(word).split(esc(q.char)).join(`<span class="hl-char">${esc(q.char)}</span>`);
+      el.prompt.className = "sentence";
+      el.promptExtra.textContent = `字：${q.char}`;
+      renderAnswers(sample([...new Set(readings.map(r => r.zhuyin))], 4), z => z, z => z === q.data.zhuyin);
+      return true;
     }
 
     /* ── Review card ──────────────────────────────────── */
@@ -2195,23 +2611,13 @@
       if (state.challengeMode && state.challengeType === "match")      return showMatchingGame();
       if (state.challengeMode && state.challengeType === "heteronym")  return showHeteronymReading();
       if (state.challengeMode && state.challengeType === "confusable") return showConfusableBlank();
-      // Daily practice + 快問快答: every question is about one of the day's characters.
-      // Sentences count double: seeing a character in a real sentence is the best test of understanding.
-      const modes = ["charMeaning", "wordFill"];
-      if (state.phrasePool.length >= 4)  modes.push("phraseMeaning");
-      if (state.sentencePool.length)     modes.push("sentence", "sentence");
-      if (state.readingPool.length)      modes.push("reading");
-      state.mode = sample(modes, 1)[0];
-      if (state.mode === "charMeaning")   return showCharMeaning();
-      if (state.mode === "phraseMeaning") return showPhraseMeaning();
-      if (state.mode === "sentence")      return showSentenceFill();
-      if (state.mode === "reading")       return showHeteronymReading(state.readingPool);
-      showWordFill();
+      // Daily practice + 快問快答: dealt from the question deck (no repeats, harder kinds first).
+      nextDeckQuestion();
     }
 
     /* ── Game modes ───────────────────────────────────── */
-    function showCharMeaning() {
-      const word = state.words[Math.floor(Math.random() * state.words.length)];
+    function showCharMeaning(given) {
+      const word = given || state.words[Math.floor(Math.random() * state.words.length)];
       const choices = sample([...getDistractors(state.words, word, "char"), word], 4);
       state.current = { type:"char", answer:word.char, answerChar:word.char, hint:word.definition, misses:0 };
       el.promptLabel.textContent = "這個字是什麼意思？";
@@ -2221,12 +2627,12 @@
       renderAnswers(choices, i => i.definition, i => i.char === word.char);
     }
 
-    function showPhraseMeaning() {
-      if (state.phrasePool.length < 4) return showCharMeaning();
-      const phrase = state.phrasePool[Math.floor(Math.random() * state.phrasePool.length)];
+    function showPhraseMeaning(given) {
+      if (!given && state.phrasePool.length < 4) return showCharMeaning();
+      const phrase = given || state.phrasePool[Math.floor(Math.random() * state.phrasePool.length)];
       const others = state.phrasePool.filter(p => p.word !== phrase.word && p.zh !== phrase.zh)
         .filter((p, i, a) => a.findIndex(q => q.zh === p.zh) === i);
-      if (others.length < 3) return showCharMeaning();
+      if (others.length < 3) return given ? false : showCharMeaning();
       const choices = sample([...sample(others, 3), phrase], 4);
       state.current = { type:"phrase", answer:phrase.word, answerChar:phrase.char, hint:phrase.zh, misses:0 };
       el.promptLabel.textContent = "這個語詞是什麼意思？";
@@ -2531,9 +2937,9 @@
         button.classList.add("correct");
         const rect = button.getBoundingClientRect();
         confettiBurst(rect.left + rect.width/2, rect.top);
-        setFeedback(`答對了！賺到 ${formatMoney(reward)} 元。`, "correct");
+        setFeedback(`答對了！賺到 ${formatMoney(reward)} 元。${state.current.explain ? " " + state.current.explain : ""}`, "correct");
         updateUi();
-        setTimeout(pickQuestion, 900);
+        setTimeout(pickQuestion, state.current.explain ? 2000 : 900);
         return;
       }
       state.current.misses += 1;
@@ -2547,6 +2953,7 @@
       revealCorrectAnswer();
       updateUi();
       const charToReview = state.current.answerChar || state.current.answer;
+      if (!state.challengeMode || state.challengeType === "quick") requeueChar(charToReview, state.mode);
       setTimeout(() => {
         if (DATA.entries[charToReview]) {
           showMissedCardSequence([charToReview], () => { state.locked = false; pickQuestion(); });
@@ -2557,8 +2964,9 @@
     }
 
     function revealCorrectAnswer() {
-      const hint = state.current.hint ? `：${state.current.hint}` : "";
-      setFeedback(`答案是「${state.current.answer}」${hint}。`, "wrong");
+      const hint = state.current.hint ? `：${state.current.hint.replace(/[。！？]$/, "")}` : "";
+      if (state.current.reveal) setFeedback(state.current.reveal, "wrong");
+      else setFeedback(`答案是「${state.current.answer}」${hint}。`, "wrong");
       document.querySelectorAll(".answer").forEach(b => {
         if (b.textContent === state.current.answer || b.textContent === state.current.hint)
           b.classList.add("correct");

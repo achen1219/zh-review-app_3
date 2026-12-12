@@ -238,15 +238,33 @@ def main():
             L = LESSON_OF.get(c)
             if L and f'L{L}' not in starts and LESSONS[f'L{L}'][0] == c:
                 starts[f'L{L}'] = day
+    # Card data for look-alike characters the app has no entry for (so every look-alike chip opens a
+    # card): 教育部國語辭典簡編本 (tzdict.json) sense 1, same conversion as the app's other entries.
+    game = (REPO / 'game-data.js').read_text(encoding='utf-8')
+    have = set(json.loads(game[game.index('{'):game.rindex('}') + 1])['entries'])
+    extra = {}
+    for L in groups.values():
+        for g in L:
+            for m in g['members']:
+                c = m['char']
+                if c in have or c in extra or c not in TZ:
+                    continue
+                t = TZ[c]
+                sense1 = re.split(r'\n\s*2\.', t['definition'])[0]
+                sense1 = re.sub(r'^1\.', '', sense1).split('[例]')[0].strip()
+                phrases = [{'word': ph['word'], 'zh': ph['zh']} for k in sorted(t.get('phrases') or {})
+                           for ph in t['phrases'][k]][:5]
+                extra[c] = {'radical': t['radical'], 'bopomofo': t['bopomofo'], 'definition': sense1, 'phrases': phrases}
     payload = {'source': 'practice-src/build_practice.py', 'chars': chars,
-               'groups': {f'L{k}': v for k, v in groups.items()}, 'lessonStarts': starts}
+               'groups': {f'L{k}': v for k, v in groups.items()}, 'lessonStarts': starts,
+               'extraEntries': extra}
     (REPO / 'practice-data.js').write_text(
         '// Per-character practice material (words, example sentences, look-alikes, readings).\n'
         '// Built by practice-src/build_practice.py from the publisher pack + lesson-prep tables; do not edit by hand.\n'
         'window.ZH_PRACTICE = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n',
         encoding='utf-8')
 
-    print("characters:", len(chars))
+    print("characters:", len(chars), "| extra look-alike cards:", ''.join(extra) or '-')
     for k, v in report.items():
         print(f"  {k:18s} {v}")
     print("  no words at all   ", ''.join(missing_words) or '-')
