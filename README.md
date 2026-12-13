@@ -57,7 +57,8 @@ fonts/              ToneOZ zhuyin font (WOFF2)
 schedule.json       Source data used to generate game-data.js (not loaded by the app)
 tzdict.json         Source dictionary used to generate game-data.js (not loaded by the app)
 curriculum-g5a.json 康軒國語五上 lessons 1-14 生字, from the publisher's 生字表
-kid-definitions.json Kid-friendly definitions + English for those 260 characters
+kid-definitions.json Kid-friendly definitions + English for those 260 characters, plus the 407
+                    earlier (二上–四下) characters the 2026 review covers
 card-images.js      Character -> picture map for the study cards (written by card-art/slice.py)
 images/cards/       Study-card pictures, 512px WebP, named by code point (u62d4.webp = 拔)
 card-art/           How the pictures are made (see below)
