@@ -47,6 +47,10 @@ pet happy — skipping a day has consequences!
 - 📜 成語庫: every 成語 from her lessons, by grade and lesson or by search, each with 注音, meaning,
   example sentences, its characters (tap for the character card) and the lessons it came up in;
   ⭐ marks 還不熟, and 🏮 用這些成語來挑戰 plays the game with just the list shown
+- 🔍 查字 (header button): type a character or a word (each of its characters), its 注音 (tone
+  optional: ㄕㄥ finds every tone; a 也念 reading counts) or an English word; tap a result for
+  its character card. 注音/English search the 1000 studied characters, a typed character finds
+  any card. No lesson labels; recently opened characters (this device only) show when empty
 - 📱 Installable as a home-screen app on iPad/Android (PWA manifest)
 
 ## Project structure
