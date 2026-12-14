@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 REPO = Path(__file__).resolve().parent.parent
-FILES = ['game-data.js', 'confusable-data.js', 'card-images.js', 'practice-data.js']
+FILES = ['game-data.js', 'confusable-data.js', 'card-images.js', 'practice-data.js', 'chengyu-data.js']
 p = REPO / 'index.html'
 html = p.read_text(encoding='utf-8')
 for f in FILES:

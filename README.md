@@ -22,6 +22,7 @@ pet happy — skipping a day has consequences!
 | 🔊 讀音對決 | Heteronyms (破音字): pick the right pronunciation in context |
 | 🔍 字形捉迷藏 | Visually confusable characters: find the right one |
 | 🎧 聽音選詞 | Hear a word, tap it among look-alike, close-sounding and same-length words (not part of 每日練習) |
+| 🏮 成語挑戰 | 成語 from her lessons (三上–五上): fill a sentence, meaning → 成語, a missing character, spot the wrong character, 成語 → meaning |
 
 ### Features
 
@@ -43,6 +44,9 @@ pet happy — skipping a day has consequences!
   character a share of the 30 questions: 1, +1.5 in its first 3 days on the schedule, + its score
   (max 3); up to 3 characters from earlier days with a score ≥ 1 join the day (marked 🔁 常錯的字).
   Only multiple-choice answers count, not the speed games (bubbles, matching)
+- 📜 成語庫: every 成語 from her lessons, by grade and lesson or by search, each with 注音, meaning,
+  example sentences, its characters (tap for the character card) and the lessons it came up in;
+  ⭐ marks 還不熟, and 🏮 用這些成語來挑戰 plays the game with just the list shown
 - 📱 Installable as a home-screen app on iPad/Android (PWA manifest)
 
 ## Project structure
@@ -60,6 +64,7 @@ curriculum-g5a.json 康軒國語五上 lessons 1-14 生字, from the publisher's
 kid-definitions.json Kid-friendly definitions + English for those 260 characters, plus the 407
                     earlier (二上–四下) characters the 2026 review covers
 card-images.js      Character -> picture map for the study cards (written by card-art/slice.py)
+chengyu-data.js     成語 for 成語挑戰 / 成語庫 (written by practice-src/build_chengyu.py)
 images/cards/       Study-card pictures, 512px WebP, named by code point (u62d4.webp = 拔)
 card-art/           How the pictures are made (see below)
 ```
@@ -100,6 +105,29 @@ plain font with the correct zhuyin beside them.
 Stroke-order coverage comes from the site's list 全筆順動畫嵌入碼網址列表.csv (6,063 characters),
 kept as `practice-src/src-text/moe-stroke-embeds.csv` (not published). `build_practice.py` turns
 it into `strokeChars`; without the CSV it keeps the list from the last build.
+
+## 成語 (chengyu-data.js)
+
+`practice-src/build_chengyu.py` gathers the 成語 she studied from her own lesson files (the paths
+are at the top of the script; the files stay on the family computer):
+
+| Grade | Source |
+|---|---|
+| 三上 / 三下 | 康軒《成語加油站》(學) PDFs: page 1 成語 + meaning, page 2 看句子寫成語 sentences |
+| 四上 / 四下 | 四年級暑假複習 成語總複習表.docx: 成語, 白話解釋, 例句 |
+| 五上 1–9 | lesson-prep 成語清單 (meaning, example, English, the 生字 each belongs to) |
+| 五上 10–14 | 五上《成語加油站》(學) PDFs |
+
+A 成語 in several lessons is listed once with all its lessons (the 白話 meaning wins). Lesson
+titles are in `chengyu-titles.json` (教育百科, 康軒 110 edition). 注音 come from 教育百科's
+dictionary entries, cached in `chengyu-zhuyin.json` (`fetch_chengyu_zhuyin.py` adds new ones).
+The zhuyin font has one reading per character, so the build checks each 成語 character against
+it (`zf`: 相 in 似曾相識, 朝 in 朝令夕改, …) and the app draws those plain; headwords on the
+成語 card show the dictionary's 注音 beside every character. 五上 lessons join the game on their
+first scheduled day. Misses are remembered per 成語 (`state.cyStats`, synced like `charStats`).
+
+After adding 成語 files: `py practice-src/build_chengyu.py` (and `fetch_chengyu_zhuyin.py` for new
+ones), then `py practice-src/stamp_versions.py`.
 
 ## Study-card pictures
 

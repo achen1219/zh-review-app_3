@@ -1056,6 +1056,94 @@
     .site-footer a:hover { text-decoration: underline; }
 
     /* ─── Responsive ──────────────────────────────────── */
+    /* ─── 成語: 🏮 成語挑戰 and 📜 成語庫 ─────────────────── */
+    body:not([data-view="chengyu"]) .cy-library,
+    body:not([data-view="challenge"]) .cy-scope { display: none !important; }
+    body[data-view="chengyu"] .practice,
+    body[data-view="chengyu"] .pet-panel,
+    body[data-view="chengyu"] .history { display: none; }
+
+    .cy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cy-chip {
+      min-height: 38px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+      font-weight: 800; font-size: .92rem;
+    }
+    .cy-chip.active { background: #fff7ed; border-color: #fb923c; color: #c2410c; }
+    .cy-chip small { font-weight: 700; opacity: .75; margin-left: 3px; }
+    .cy-chip.later { border-style: dashed; }
+    .cy-scope { margin: -4px 0 12px; }
+    .cy-scope[hidden] { display: none; }
+    .cy-scope::before { content: "練習範圍："; align-self: center; font-weight: 800; color: var(--muted); font-size: .9rem; }
+
+    .cy-library { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px; min-width: 0; }
+    .cy-lib-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .cy-lib-head h2 { margin: 0; font-size: 1.3rem; }
+    .cy-count { color: var(--muted); font-weight: 700; }
+    .cy-search {
+      width: 100%; min-height: 46px; padding: 10px 14px; font-size: 1.05rem;
+      border: 1.5px solid var(--line); border-radius: var(--r-sm); background: #fff;
+    }
+    .cy-lesson-chips .cy-chip { font-size: .85rem; min-height: 34px; padding: 4px 12px; }
+    .cy-lib-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cy-list { display: grid; gap: 8px; }
+    .cy-group-title {
+      margin: 10px 0 2px; font-size: 1rem; font-weight: 900; color: #c2410c;
+      border-bottom: 2px solid #fed7aa; padding-bottom: 4px;
+    }
+    .cy-group-title small { color: var(--muted); font-weight: 700; margin-left: 6px; }
+    .cy-row {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center;
+      width: 100%; text-align: left; padding: 10px 14px; cursor: pointer;
+      border: 1.5px solid var(--line); border-radius: var(--r-sm); background: #fff; color: var(--ink);
+    }
+    .cy-row:hover { border-color: #fb923c; background: #fffbf5; }
+    .cy-row-w { font-family: 'ToneOZZhuyin', var(--font-ui); font-size: 1.7rem; font-weight: 900; white-space: nowrap; }
+    .cy-row-m { color: var(--muted); font-weight: 600; font-size: .95rem; line-height: 1.5; }
+    .cy-row-tags { font-size: .85rem; font-weight: 800; white-space: nowrap; }
+    .cy-miss { color: var(--rose); }
+    .cy-empty { color: var(--muted); font-weight: 700; padding: 18px 4px; }
+
+    .cy-card-box { max-width: 600px; }
+    .cy-card-box .char-card-head { gap: 6px; }
+    .cy-word {
+      text-align: center; font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 900; line-height: 1.15;
+      padding: 14px 8px; margin-bottom: 10px; border-radius: var(--r);
+      background: linear-gradient(160deg, #fff7ed, #fef3c7); color: #9a3412;
+    }
+    .cy-zc { display: inline-flex; align-items: center; margin: 0 .04em; }
+    .cy-z {
+      display: inline-flex; flex-direction: column; align-items: center; position: relative;
+      font-size: .27em; line-height: 1.05; font-weight: 800; margin-left: .08em;
+    }
+    .cy-z i { position: absolute; right: -.75em; top: 50%; transform: translateY(-50%); font-style: normal; }
+    .cy-line { margin-bottom: 8px; line-height: 1.9; }
+    .cy-line strong { font-size: 1.1rem; }
+    .cy-from { margin-top: 12px; color: var(--muted); font-weight: 700; font-size: .9rem; line-height: 1.7; }
+    .cy-from b { color: #c2410c; }
+    .cy-card-box .example { margin-bottom: 6px; font-family: 'ToneOZZhuyin', var(--font-ui); font-size: 1.05rem; }
+    .cy-card-box .example mark { background: #fed7aa; color: #9a3412; border-radius: 4px; padding: 0 2px; }
+    .cy-card-box.missed .char-card-head #cyPrev,
+    .cy-card-box.missed .char-card-head #cyNext { visibility: hidden; }
+
+    /* 成語挑戰 prompts */
+    .cy-blank {
+      display: inline-block; width: 4.4em; height: 1.1em; vertical-align: -0.2em; margin: 0 3px;
+      border-bottom: 4px solid #fb923c; background: #fff7ed; border-radius: 6px 6px 0 0;
+    }
+    .cy-prompt-word { font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 900; line-height: 1.2; letter-spacing: .06em; }
+    .answers.long .answer { font-size: 1.02rem; line-height: 1.55; text-align: left; font-weight: 700; }
+    .answers.chars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .answers.chars .answer { font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 900; }
+    @media (max-width: 480px) {
+      .cy-library { padding: 14px; }
+      .cy-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .cy-row-w { white-space: normal; }
+      .cy-row-m { grid-column: 1 / -1; grid-row: 2; }
+      .cy-card-box { padding: 16px; }
+      .cy-card-box .char-card-head .small-button { padding-left: 10px; padding-right: 10px; }
+    }
+
     @media (max-width: 840px) {
       header { flex-direction: column; align-items: flex-start; }
       .app-tabs { display: flex; width: 100%; }
@@ -1115,6 +1203,7 @@
     <nav class="app-tabs" aria-label="主要頁面">
       <button class="view-tab active" data-view="practice">📚 每日練習</button>
       <button class="view-tab" data-view="challenge">⚡ 中文挑戰</button>
+      <button class="view-tab" data-view="chengyu">📜 成語庫</button>
       <button class="view-tab" data-view="pet">🛍️ 寵物商店</button>
     </nav>
 
@@ -1156,7 +1245,9 @@
           <button class="challenge-tab" data-challenge="heteronym">🔊 讀音對決</button>
           <button class="challenge-tab" data-challenge="confusable">🔍 字形捉迷藏</button>
           <button class="challenge-tab" data-challenge="listen">🎧 聽音選詞</button>
+          <button class="challenge-tab" data-challenge="chengyu">🏮 成語挑戰</button>
         </div>
+        <div id="cyScopeRow" class="cy-scope cy-chips" aria-label="成語挑戰的範圍" hidden></div>
 
         <div class="mode-row" aria-label="練習模式" hidden>
           <button class="mode active" data-mode="charMeaning">看字選意思</button>
@@ -1305,6 +1396,21 @@
         <div id="shop" class="shop"></div>
       </aside>
 
+      <!-- 📜 成語庫: every 成語 from her lessons (chengyu-data.js), to browse, search and review -->
+      <section class="cy-library" aria-labelledby="cyLibTitle">
+        <div class="cy-lib-head">
+          <h2 id="cyLibTitle">📜 成語庫</h2>
+          <span id="cyLibCount" class="cy-count"></span>
+        </div>
+        <input id="cySearch" class="cy-search" type="search" placeholder="🔍 找成語或意思（例如：心、努力）" autocomplete="off" enterkeyhint="search">
+        <div id="cyTerms" class="cy-chips" aria-label="年級"></div>
+        <div id="cyLessons" class="cy-chips cy-lesson-chips" aria-label="課別"></div>
+        <div class="cy-lib-actions">
+          <button id="cyPlayThese" class="small-button" type="button">🏮 用這些成語來挑戰</button>
+        </div>
+        <div id="cyList" class="cy-list"></div>
+      </section>
+
       <section class="history" aria-labelledby="progress-title">
         <h2 id="progress-title">🏆 今日小成就</h2>
         <div id="badges" class="badges"><span class="badge">開始練習</span></div>
@@ -1354,6 +1460,28 @@
         </div>
       </div>
       <div class="modal-timer-track"><div id="missedTimerBar" class="modal-timer-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 成語 card: opened from the 成語庫 list, and after a missed 成語挑戰 question -->
+  <div id="cyCardOverlay" class="modal-overlay" hidden>
+    <div class="modal-box char-card-box cy-card-box" role="dialog" aria-modal="true" aria-labelledby="cyCardTitle">
+      <div class="char-card-head">
+        <button id="cyPrev" class="small-button" type="button" aria-label="上一個">←</button>
+        <span id="cyCardTitle"></span>
+        <button id="cyNext" class="small-button" type="button" aria-label="下一個">→</button>
+        <button id="cyCardClose" class="small-button" type="button">✕ 關閉</button>
+      </div>
+      <div id="cyWord" class="cy-word"></div>
+      <div class="card-tools cy-tools">
+        <button type="button" class="tool-btn speak-btn" id="cySpeak">🔊 聽一聽</button>
+        <button type="button" class="tool-btn" id="cyStarBtn">☆ 還不熟</button>
+      </div>
+      <div class="study-line cy-line"><span>意思：</span><strong id="cyMeaning" class="zhuyin-text"></strong></div>
+      <div class="study-line study-en cy-line" id="cyEnLine"><span>English：</span><strong id="cyEn"></strong></div>
+      <div id="cySents" class="phrase-group"></div>
+      <div id="cyChars" class="phrase-group"></div>
+      <div id="cyFrom" class="cy-from"></div>
     </div>
   </div>
 
@@ -1459,6 +1587,7 @@
   <script src="confusable-data.js?v=b7238d01"></script>
   <script src="card-images.js?v=d4128ffd"></script>
   <script src="practice-data.js?v=37948256"></script>
+  <script src="chengyu-data.js?v=f4328c5d"></script>
   <script>
     const DATA = window.ZH_REVIEW_DATA;
 
@@ -1494,6 +1623,9 @@
       reviewed: {},          // date -> true once that day's cards were looked through (synced)
       petTickAt: 0,          // when pet stats were last brought up to date (ms)
       charStats: {},         // per character: d (how much it needs practice), r/h/w counts, lw/ls dates
+      cyStats: {},           // per 成語, the same
+      cyStar: {},            // 成語 she marked 還不熟 (1) or unmarked again (0)
+      cyScope: "all", cyCustom: null, cyRecent: [],   // 成語挑戰: 練習範圍, a list from the 成語庫, recent ones
       challengeMode: false, challengeType: "quick",
       bubbleLives: 3, bubbleMissed: [], bubbleTargetTimer: null,
       shopCategory: "pets",
@@ -1773,6 +1905,8 @@
         state.reviewed  = saved.reviewed || {};
         state.petTickAt = saved.petTickAt || 0;
         state.charStats = saved.charStats || {};
+        state.cyStats   = saved.cyStats || {};
+        state.cyStar    = saved.cyStar || {};
       } catch { state.history = {}; }
     }
 
@@ -1780,7 +1914,8 @@
       return {
         coins: state.coins, stats: state.stats,
         petStats: state.petStats, inventory: state.inventory, history: state.history,
-        reviewed: state.reviewed, petTickAt: state.petTickAt, charStats: state.charStats
+        reviewed: state.reviewed, petTickAt: state.petTickAt, charStats: state.charStats,
+        cyStats: state.cyStats, cyStar: state.cyStar
       };
     }
 
@@ -1859,6 +1994,8 @@
       state.reviewed  = { ...state.reviewed, ...(cloud.reviewed || {}) };   // reviewed on either device counts
       state.petTickAt = cloud.petTickAt || Date.now();                       // older saves: start the clock now
       state.charStats = cloud.charStats || state.charStats;
+      state.cyStats   = cloud.cyStats || state.cyStats;
+      state.cyStar    = cloud.cyStar || state.cyStar;
       state.stats     = state.petStats[state.inventory.pet] || state.stats;
       decayPets();
       if (!state.challengeMode && !state.reviewComplete && state.reviewed[state.activeDate]) setPracticeLocked(false);
@@ -2451,6 +2588,380 @@
       showCharMeaning();
     }
 
+    /* ── 成語: 🏮 成語挑戰 (a 中文挑戰 game) and the 📜 成語庫 library ──────────────────────
+       chengyu-data.js (practice-src/build_chengyu.py) holds every 成語 from her 康軒 lessons,
+       三上 to 五上: meaning, example sentences, 注音 (教育百科), the lessons it came up in.
+       五上 lessons join the game on their first scheduled day; the library shows them all.
+       Misses are remembered per 成語 (cyStats, like charStats) and she can star the ones she
+       doesn't know yet (cyStar; 0 = unstarred, so the cloud merge never brings a star back). */
+    const CY = window.ZH_CHENGYU || { lessons: [], items: [] };
+    const CY_BY_W   = new Map(CY.items.map(it => [it.w, it]));
+    const CY_LESSON = new Map(CY.lessons.map(l => [l.key, l]));
+    const CY_TERMS  = ["三上", "三下", "四上", "四下", "五上"];
+    const cnNum = n => n <= 10 ? "一二三四五六七八九十"[n - 1] : "十" + "一二三四五六七八九"[n - 11];
+    function cyLessonName(key, withTitle = true) {
+      const l = CY_LESSON.get(key);
+      if (!l) return key;
+      return `${l.term}第${cnNum(l.n)}課` + (withTitle && l.title ? `〈${l.title}〉` : "");
+    }
+    const cyLessonStart = key => { const l = CY_LESSON.get(key); return l && l.term === "五上" ? (PRACTICE.lessonStarts || {})["L" + l.n] : ""; };
+    const cyLessonOpen  = key => { const d = cyLessonStart(key); return !d || d <= todayKey(); };
+    const cyOpen    = it => it.L.some(cyLessonOpen);
+    const cyStat    = w => state.cyStats[w] || {};
+    const cyStarred = w => !!state.cyStar[w];
+    const cyWeak    = w => cyStarred(w) || (cyStat(w).d || 0) >= 0.5;
+
+    function noteIdiom(w, result) {
+      const s = state.cyStats[w] ||= { d:0, r:0, h:0, w:0 };
+      if (result === "first")       { s.r++; s.d *= 0.7; }
+      else if (result === "second") { s.h++; s.d = s.d * 0.85 + 0.7; }
+      else                          { s.w++; s.d = s.d * 0.85 + 2; s.lw = todayKey(); }
+      s.d = Math.round(s.d * 100) / 100;
+      s.ls = todayKey();
+    }
+
+    // The 成語 inside zhuyin-font text: characters the font would read wrongly here (zf, found by
+    // the build against the dictionary's 注音) are drawn plain rather than with a wrong reading.
+    function cyZy(it) {
+      return [...it.w].map((c, i) => (it.zf || []).includes(i) || FONT_READING_FIX[c]
+        ? `<span class="plain">${esc(c)}</span>` : esc(c)).join("");
+    }
+    // Big headword: each character with the dictionary's 注音 beside it (always the right reading).
+    function zyColumn(z) {
+      const tone = /[ˊˇˋ]$/.test(z) ? z.slice(-1) : "";
+      return `<span class="cy-z">${[...(tone ? z.slice(0, -1) : z)].map(esc).join("<br>")}${tone ? `<i>${tone}</i>` : ""}</span>`;
+    }
+    function cyWordHtml(it) {
+      if (!it.z) return `<span class="zhuyin-text">${cyZy(it)}</span>`;
+      const z = it.z.split(" ");
+      let k = 0;
+      return [...it.w].map(c => c === "，" ? "，"
+        : `<span class="cy-zc"><span>${esc(c)}</span>${zyColumn(z[k++] || "")}</span>`).join("");
+    }
+    // A sentence in zhuyin font with the 成語 highlighted (or replaced by a blank).
+    const cySentenceHtml = (s, it, blankHtml) => zy(s, it.w, blankHtml ?? `<mark>${cyZy(it)}</mark>`);
+
+    // The meaning as a clue: the 成語 itself hidden, and either one character (fill-in questions)
+    // or the characters a gloss names (「疾：快」) hidden too.
+    function cyMasked(it, only) {
+      let m = (it.m || "").split(it.w).join("○".repeat(it.w.length));
+      if (only) return m.split(only).join("○");
+      return m.replace(/(\p{Script=Han})(?=：)/gu, c => it.w.includes(c) ? "○" : c);
+    }
+
+    /* 🏮 成語挑戰 — five kinds of question, the harder ones more often:
+       a sentence missing its 成語 (from her worksheets' 看句子寫成語 and example sentences),
+       meaning → 成語, one character missing (choices look or sound alike), spot the wrong
+       character, 成語 → meaning. A first miss shows the meaning as a hint; a second shows the card. */
+    const CY_KINDS = { sentence:3, meaningToWord:2, fillChar:2, wrongChar:2, wordToMeaning:1 };
+    // Spellings the dictionary accepts too: never offered as a wrong character.
+    const CY_VARIANTS = ["副符", "布佈", "厲勵", "采彩", "了瞭", "汙污", "嘆歎", "唯惟", "跡蹟", "劃畫", "沈沉",
+                         "欲慾", "份分", "煙菸", "臺台", "裡裏", "週周", "托託", "床牀", "群羣", "峰峯", "鉤勾", "姊姐"];
+    const cyVariant = (a, b) => CY_VARIANTS.some(p => p.includes(a) && p.includes(b));
+    const cyMakesIdiom = (w, i, c) => { const t = [...w]; t[i] = c; return CY_BY_W.has(t.join("")); };
+
+    function cyScopes() {
+      const list = [["all", "全部學過的"], ["五上", "五上"], ["四", "四年級"], ["三", "三年級"], ["weak", "⭐ 還不熟＋常錯"]];
+      if (state.cyCustom) list.push(["custom", "📜 " + state.cyCustom.label]);
+      return list;
+    }
+    function renderCyScope() {
+      const row = $cc("cyScopeRow");
+      row.hidden = !(state.challengeMode && state.challengeType === "chengyu");
+      if (row.hidden) return;
+      row.innerHTML = cyScopes().map(([id, label]) =>
+        `<button type="button" class="cy-chip${state.cyScope === id ? " active" : ""}" data-scope="${id}">${esc(label)}</button>`).join("");
+    }
+    function cyPool(scope = state.cyScope) {
+      if (scope === "custom" && state.cyCustom) return state.cyCustom.words.map(w => CY_BY_W.get(w)).filter(Boolean);
+      const open = CY.items.filter(cyOpen);
+      if (scope === "weak") return open.filter(it => cyWeak(it.w));
+      if (scope === "五上" || scope === "四" || scope === "三") return open.filter(it => it.L.some(k => k.startsWith(scope)));
+      return open;
+    }
+
+    // Wrong 成語 that make her think: up to two with a character the clue shows (lure), one sharing
+    // a character with the answer, then the same lesson's, then the same term's.
+    const CY_PLAIN = "一不之而以於其無有人大";
+    function cyOthers(it, n, ok, lure = "") {
+      const open = CY.items.filter(x => x !== it && cyOpen(x) && ok(x));
+      const shares = x => [...x.w].some(c => c !== "，" && it.w.includes(c) && !CY_PLAIN.includes(c));
+      const term = k => k.slice(0, 2);
+      const tiers = [
+        sample(open.filter(x => [...x.w].some(c => lure.includes(c))), 2),
+        sample(open.filter(shares), 1),
+        sample(open.filter(x => x.L.some(k => it.L.includes(k))), n),
+        sample(open.filter(x => x.L.some(k => it.L.some(j => term(j) === term(k)))), n),
+        sample(open, n),
+      ];
+      const out = [];
+      tiers.flat().forEach(x => { if (out.length < n && !out.includes(x)) out.push(x); });
+      return out;
+    }
+
+    function cyAsk(it, kind) {
+      state.current = { type:"chengyu", idiom:it.w, answer:it.w, answerChar:null, hint:"", misses:0,
+                        reveal:`答案是「${it.w}」：${it.m}` };
+      el.promptExtra.textContent = "";
+      if (kind === "sentence") {
+        const ss = (it.s || []).filter(x => x.includes(it.w));
+        if (!ss.length) return false;
+        const s = ss[Math.floor(Math.random() * ss.length)];
+        const others = cyOthers(it, 3, x => x.w.length === it.w.length && !s.includes(x.w));
+        if (others.length < 3) return false;
+        el.promptLabel.textContent = "哪一個成語放進句子裡最合適？";
+        el.prompt.innerHTML = cySentenceHtml(s, it, `<span class="cy-blank" style="width:${it.w.length * 1.1}em"></span>`);
+        el.prompt.className = "sentence-long zhuyin-text";
+        state.current.onMiss = () => { el.promptExtra.textContent = "提示：" + cyMasked(it); };
+        renderAnswers(sample([it, ...others], 4), x => x.w, x => x === it);
+        return true;
+      }
+      if (kind === "meaningToWord") {
+        if (!it.m) return false;
+        // the meaning often repeats a character of the answer (斷…手腕 for 壯士斷腕): offer others with it too
+        const lure = [...it.w].filter(c => it.m.includes(c) && !CY_PLAIN.includes(c)).join("");
+        const others = cyOthers(it, 3, x => x.m !== it.m && !it.m.includes(x.w), lure);
+        if (others.length < 3) return false;
+        el.promptLabel.textContent = "哪一個成語是這個意思？";
+        el.prompt.innerHTML = zy(cyMasked(it));
+        el.prompt.className = "sentence-long zhuyin-text";
+        renderAnswers(sample([it, ...others], 4), x => x.w, x => x === it);
+        return true;
+      }
+      if (kind === "wordToMeaning") {
+        if (!it.m || it.m.length > 70) return false;
+        const others = cyOthers(it, 3, x => x.m && x.m !== it.m && x.m.length <= 70);
+        if (others.length < 3) return false;
+        el.promptLabel.textContent = "這個成語是什麼意思？";
+        el.prompt.innerHTML = cyWordHtml(it);
+        el.prompt.className = "cy-prompt-word";
+        state.current.answer = it.m;                    // the right button shows the meaning
+        el.answers.classList.add("long");
+        renderAnswers(sample([it, ...others], 4), x => x.m, x => x === it);
+        return true;
+      }
+      const chars = [...it.w];
+      const once = i => isHan(chars[i]) && entryFor(chars[i]) && chars.indexOf(chars[i]) === chars.lastIndexOf(chars[i]);
+      const fits = (c, i) => x => !it.w.includes(x) && !cyMakesIdiom(it.w, i, x) && !cyVariant(c, x);
+      if (kind === "fillChar") {
+        for (const i of sample(chars.map((_, i) => i).filter(once), chars.length)) {
+          const c = chars[i], others = similarChars(c, fits(c, i));
+          if (others.length < 2) continue;
+          el.promptLabel.textContent = "選一個字，把成語補完整";
+          el.prompt.innerHTML = chars.map((x, j) => j === i ? '<span class="blank-slot"></span>' : esc(x)).join("");
+          el.prompt.className = "cy-prompt-word";
+          Object.assign(state.current, { answer:c, reveal:`答案是「${c}」：${it.w}。${it.m}`,
+            onMiss: () => { el.promptExtra.textContent = "提示：" + cyMasked(it, c); } });
+          el.answers.classList.add("chars");
+          renderAnswers(sample([c, ...others], 4), x => x, x => x === c);
+          return true;
+        }
+        return false;
+      }
+      if (kind === "wrongChar") {
+        if (chars.length !== 4 || !chars.every(isHan)) return false;
+        for (const i of sample(chars.map((_, i) => i).filter(once), 4)) {
+          const c = chars[i], subs = similarChars(c, fits(c, i));
+          if (!subs.length) continue;
+          const bad = subs[Math.floor(Math.random() * subs.length)];
+          const shown = chars.slice(); shown[i] = bad;
+          el.promptLabel.textContent = "這個成語裡有一個錯字，把它點出來！";
+          el.prompt.textContent = shown.join("");
+          el.prompt.className = "cy-prompt-word";
+          Object.assign(state.current, { answer:bad, explain:`應該寫「${c}」：${it.w}。`,
+            reveal:`錯字是「${bad}」，應該寫「${c}」：${it.w}。`,
+            onMiss: () => { el.promptExtra.textContent = "提示：" + cyMasked(it, c); } });
+          el.answers.classList.add("chars");
+          renderAnswers(shown.map((x, j) => ({ x, j })), o => o.x, o => o.j === i);
+          return true;
+        }
+        return false;
+      }
+      return false;
+    }
+
+    function nextChengyuQuestion() {
+      renderCyScope();
+      let pool = cyPool(), note = "";
+      if (pool.length < 4) {
+        note = state.cyScope === "weak" ? "還不熟的成語不到 4 個，先練全部學過的。" : "這裡的成語不到 4 個，先練全部學過的。";
+        state.cyScope = "all";
+        renderCyScope();
+        pool = cyPool();
+      }
+      const recent = state.cyRecent;
+      while (recent.length > Math.min(12, Math.floor(pool.length / 2))) recent.shift();
+      // the newest 五上 lesson she has reached comes up a little more
+      const latest = CY.lessons.filter(l => l.term === "五上" && cyLessonOpen(l.key)).map(l => l.key).pop();
+      const weight = it => recent.includes(it.w) ? 0
+        : 1 + Math.min(3, cyStat(it.w).d || 0) + (cyStarred(it.w) ? 2 : 0) + (it.L.includes(latest) ? 1 : 0);
+      const pickOne = (list, wt) => {
+        const total = list.reduce((a, x) => a + wt(x), 0);
+        let r = Math.random() * total;
+        for (const x of list) { r -= wt(x); if (r < 0) return x; }
+        return list[list.length - 1];
+      };
+      for (let tries = 0; tries < 30; tries++) {
+        const it = pickOne(pool, weight);
+        const kinds = Object.keys(CY_KINDS);
+        while (kinds.length) {
+          const kind = pickOne(kinds, k => CY_KINDS[k]);
+          kinds.splice(kinds.indexOf(kind), 1);
+          resetRoundUi();
+          if (cyAsk(it, kind)) {
+            recent.push(it.w);
+            state.mode = "chengyu";
+            if (note) setFeedback(note, "");
+            return;
+          }
+        }
+      }
+      showCharMeaning();
+    }
+
+    $cc("cyScopeRow").addEventListener("click", e => {
+      const b = e.target.closest("[data-scope]");
+      if (!b || state.locked) return;
+      state.cyScope = b.dataset.scope;
+      state.cyRecent.length = 0;
+      pickQuestion();
+    });
+
+    /* 📜 成語庫 — browse by grade and lesson, or search a character or a meaning. */
+    const cyLib = { term: "五上", lesson: "", q: "", list: [] };
+    function cyLibItems() {
+      const q = cyLib.q.trim();
+      if (q) return CY.items.filter(it => it.w.includes(q) || (it.m || "").includes(q) ||
+                                          (it.en || "").toLowerCase().includes(q.toLowerCase()));
+      if (cyLib.term === "weak") return CY.items.filter(it => cyWeak(it.w));
+      if (cyLib.term === "all") return CY.items;
+      return CY.items.filter(it => it.L.some(k => k.startsWith(cyLib.term) && (!cyLib.lesson || k === cyLib.lesson)));
+    }
+    function cyRowHtml(it) {
+      const miss = cyStat(it.w).w || 0;
+      return `<button type="button" class="cy-row" data-w="${esc(it.w)}">
+        <span class="cy-row-w">${cyZy(it)}</span>
+        <span class="cy-row-m">${esc(it.m)}</span>
+        <span class="cy-row-tags">${cyStarred(it.w) ? "⭐" : ""}${miss ? ` <span class="cy-miss" title="答錯次數">✗${miss}</span>` : ""}</span>
+      </button>`;
+    }
+    function renderCyLibrary() {
+      const termCount = t => t === "all" ? CY.items.length : t === "weak" ? CY.items.filter(it => cyWeak(it.w)).length
+        : CY.items.filter(it => it.L.some(k => k.startsWith(t))).length;
+      $cc("cyTerms").innerHTML = [["all", "全部"], ...CY_TERMS.map(t => [t, t]), ["weak", "⭐ 還不熟＋常錯"]].map(([id, label]) =>
+        `<button type="button" class="cy-chip${cyLib.term === id && !cyLib.q ? " active" : ""}" data-term="${id}">${label}<small>${termCount(id)}</small></button>`).join("");
+      const lessons = CY_TERMS.includes(cyLib.term) && !cyLib.q ? CY.lessons.filter(l => l.term === cyLib.term) : [];
+      $cc("cyLessons").innerHTML = lessons.length ? [`<button type="button" class="cy-chip${cyLib.lesson ? "" : " active"}" data-lesson="">全部課</button>`,
+        ...lessons.map(l => `<button type="button" class="cy-chip${cyLib.lesson === l.key ? " active" : ""}${cyLessonOpen(l.key) ? "" : " later"}" data-lesson="${l.key}">${cnNum(l.n)}・${esc(l.title)}<small>${l.count}</small></button>`)].join("") : "";
+      const items = cyLibItems();
+      // grouped by lesson: the first lesson it came up in (or the first in the chosen grade)
+      const groups = new Map(CY.lessons.map(l => [l.key, []]));
+      items.forEach(it => {
+        const key = CY_TERMS.includes(cyLib.term) && !cyLib.q ? it.L.find(k => k.startsWith(cyLib.term) && (!cyLib.lesson || k === cyLib.lesson)) : it.L[0];
+        (groups.get(key) || []).push(it);
+      });
+      let html = "";
+      cyLib.list = [];                                  // ← → on the card follow the list as shown
+      groups.forEach((list, key) => {
+        if (!list.length) return;
+        cyLib.list.push(...list.map(it => it.w));
+        const start = cyLessonOpen(key) ? "" : `・${+cyLessonStart(key).slice(5, 7)}/${+cyLessonStart(key).slice(8)} 開始上`;
+        html += `<h3 class="cy-group-title">${esc(cyLessonName(key))}<small>${list.length} 個${start}</small></h3>` + list.map(cyRowHtml).join("");
+      });
+      $cc("cyList").innerHTML = html || `<p class="cy-empty">${cyLib.term === "weak" && !cyLib.q ? "還沒有標記「還不熟」或答錯過的成語。在成語卡上按「☆ 標記還不熟」，或去玩🏮 成語挑戰。" : "找不到這個成語。"}</p>`;
+      $cc("cyLibCount").textContent = `共 ${items.length} 個成語`;
+      $cc("cyPlayThese").hidden = items.length < 4;
+    }
+    $cc("cyTerms").addEventListener("click", e => {
+      const b = e.target.closest("[data-term]");
+      if (!b) return;
+      cyLib.term = b.dataset.term; cyLib.lesson = ""; cyLib.q = ""; $cc("cySearch").value = "";
+      renderCyLibrary();
+    });
+    $cc("cyLessons").addEventListener("click", e => {
+      const b = e.target.closest("[data-lesson]");
+      if (!b) return;
+      cyLib.lesson = b.dataset.lesson;
+      renderCyLibrary();
+    });
+    let _cySearchTimer = null;
+    $cc("cySearch").addEventListener("input", e => {
+      clearTimeout(_cySearchTimer);
+      _cySearchTimer = setTimeout(() => { cyLib.q = e.target.value; renderCyLibrary(); }, 200);
+    });
+    $cc("cyList").addEventListener("click", e => {
+      const row = e.target.closest(".cy-row[data-w]");
+      if (row) openCyCard(row.dataset.w, { list: cyLib.list });
+    });
+    $cc("cyPlayThese").addEventListener("click", () => {
+      const label = cyLib.q ? `找「${cyLib.q.trim()}」` : cyLib.term === "weak" ? "還不熟＋常錯"
+        : cyLib.term === "all" ? "全部" : cyLib.lesson ? cyLessonName(cyLib.lesson, false) : cyLib.term;
+      state.cyCustom = { label, words: cyLib.list.slice() };
+      state.cyScope = "custom";
+      state.cyRecent.length = 0;
+      document.querySelector('.challenge-tab[data-challenge="chengyu"]').click();
+      document.querySelector('.view-tab[data-view="challenge"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // The 成語 card (from the library, or after a missed 成語挑戰 question: then 繼續 goes on).
+    let _cyCard = { list: [], w: "", missed: false, onClose: null };
+    function openCyCard(w, opts) {
+      const it = CY_BY_W.get(w);
+      if (!it) { if (opts && opts.onClose) opts.onClose(); return; }
+      if (opts) _cyCard = { list: opts.list || [w], w, missed: !!opts.missed, onClose: opts.onClose || null };
+      _cyCard.w = w;
+      const i = _cyCard.list.indexOf(w);
+      document.querySelector(".cy-card-box").classList.toggle("missed", _cyCard.missed);
+      $cc("cyCardTitle").textContent = _cyCard.missed ? "📖 再看一次這個成語！" : `📜 ${i + 1} / ${_cyCard.list.length}`;
+      $cc("cyPrev").disabled = i <= 0;
+      $cc("cyNext").disabled = i < 0 || i >= _cyCard.list.length - 1;
+      $cc("cyWord").innerHTML = cyWordHtml(it);
+      $cc("cySpeak").dataset.say = it.w;
+      $cc("cyMeaning").innerHTML = zy(it.m || "");
+      $cc("cyEn").textContent = it.en || "";
+      $cc("cyEnLine").hidden = !it.en;
+      $cc("cySents").innerHTML = (it.s || []).length
+        ? "<h3>例句</h3>" + it.s.map(s => `<p class="example">${cySentenceHtml(s, it)}</p>`).join("") : "";
+      const chips = [...new Set(it.w)].filter(c => isHan(c) && entryFor(c)).map(c =>
+        `<button type="button" class="look-chip" data-char="${esc(c)}"><b>${esc(c)}</b>${c === it.ch ? "生字" : ""}</button>`);
+      $cc("cyChars").innerHTML = chips.length
+        ? `<h3>看每一個字<span class="tap-hint">點一下看字卡</span></h3><div class="lookalikes">${chips.join("")}</div>` : "";
+      $cc("cyFrom").innerHTML = "學過：" + it.L.map(k => `<b>${esc(cyLessonName(k))}</b>`).join("、");
+      cyStarUi();
+      const close = $cc("cyCardClose");
+      clearTimeout(_cyCard.timer);
+      if (_cyCard.missed) {
+        close.textContent = "繼續 ▶";
+        close.disabled = true;
+        _cyCard.timer = setTimeout(() => { close.disabled = false; }, 2500);
+      } else { close.textContent = "✕ 關閉"; close.disabled = false; }
+      $cc("cyCardOverlay").hidden = false;
+      $cc("cyCardOverlay").querySelector(".modal-box").scrollTop = 0;
+    }
+    function cyStarUi() {
+      const on = cyStarred(_cyCard.w), b = $cc("cyStarBtn");
+      b.textContent = on ? "⭐ 還不熟（再按一下：我會了）" : "☆ 標記還不熟";
+    }
+    function closeCyCard() {
+      if ($cc("cyCardClose").disabled) return;
+      $cc("cyCardOverlay").hidden = true;
+      const done = _cyCard.onClose;
+      _cyCard.onClose = null;
+      _cyCard.missed = false;
+      if (done) done();
+      else if (document.body.dataset.view === "chengyu") renderCyLibrary();
+    }
+    $cc("cyCardClose").addEventListener("click", closeCyCard);
+    $cc("cyCardOverlay").addEventListener("click", e => { if (e.target.id === "cyCardOverlay" && !_cyCard.missed) closeCyCard(); });
+    $cc("cyPrev").addEventListener("click", () => { const i = _cyCard.list.indexOf(_cyCard.w); if (i > 0) openCyCard(_cyCard.list[i - 1]); });
+    $cc("cyNext").addEventListener("click", () => { const i = _cyCard.list.indexOf(_cyCard.w); if (i >= 0 && i < _cyCard.list.length - 1) openCyCard(_cyCard.list[i + 1]); });
+    $cc("cyStarBtn").addEventListener("click", () => {
+      state.cyStar[_cyCard.w] = cyStarred(_cyCard.w) ? 0 : 1;
+      cyStarUi();
+      saveProgress();
+    });
+
     /* ── Daily questions: a deck, no repeats, harder kinds first ──────────────
        Every question about the day's characters is a card with its own key. The day's 30 are
        dealt so each character takes its turn, each is asked a different way each time, and the
@@ -2888,6 +3399,7 @@
       el.feedback.textContent  = "";
       el.feedback.className    = "feedback";
       el.answers.innerHTML     = "";
+      el.answers.classList.remove("long", "chars");
       el.bubbleArena.innerHTML = "";
       el.bubbleArena.classList.remove("show");
       el.bubbleStart.hidden = true;
@@ -2912,6 +3424,8 @@
       if (state.challengeMode && state.challengeType === "heteronym")  return showHeteronymReading();
       if (state.challengeMode && state.challengeType === "confusable") return showConfusableBlank();
       if (state.challengeMode && state.challengeType === "listen")     return nextListenChallenge();
+      if (state.challengeMode && state.challengeType === "chengyu")    return nextChengyuQuestion();
+      renderCyScope();
       // Daily practice + 快問快答: dealt from the question deck (no repeats, harder kinds first).
       nextDeckQuestion();
     }
@@ -3235,6 +3749,7 @@
         const secondTry = state.current.misses > 0;
         const reward    = secondTry ? .5 : 1;
         noteChar(state.current.answerChar, secondTry ? "second" : "first");
+        if (state.current.idiom) noteIdiom(state.current.idiom, secondTry ? "second" : "first");
         rewardCorrect(reward, secondTry ? "second" : "first");
         button.classList.add("correct");
         const rect = button.getBoundingClientRect();
@@ -3247,14 +3762,24 @@
       state.current.misses += 1;
       button.classList.add("wrong");
       button.disabled = true;
-      if (state.current.misses === 1) { setFeedback("再試一次，答對還可以賺 0.5 元。", ""); return; }
+      if (state.current.misses === 1) {
+        setFeedback("再試一次，答對還可以賺 0.5 元。", "");
+        if (state.current.onMiss) state.current.onMiss();
+        return;
+      }
       state.locked = true;
       state.streak = 0;
       noteChar(state.current.answerChar, "wrong");
+      if (state.current.idiom) noteIdiom(state.current.idiom, "wrong");
       recordQuestion("wrong", 0);
       hurtPets();
       revealCorrectAnswer();
       updateUi();
+      if (state.current.idiom) {                       // 成語挑戰: look at the 成語's card, then go on
+        const w = state.current.idiom;
+        setTimeout(() => openCyCard(w, { missed:true, onClose: () => { state.locked = false; pickQuestion(); } }), 1500);
+        return;
+      }
       const charToReview = state.current.answerChar || state.current.answer;
       if (!state.challengeMode || state.challengeType === "quick") requeueChar(charToReview, state.mode);
       setTimeout(() => {
@@ -3571,6 +4096,7 @@
         state.challengeMode = button.dataset.view === "challenge";
         if (state.challengeMode) { el.reviewGate.hidden = true; buildChallengePools(); }
         else if (button.dataset.view === "practice") buildPools();
+        else if (button.dataset.view === "chengyu") renderCyLibrary();
       });
     });
 
@@ -3604,6 +4130,7 @@
       state.history   = {};
       state.reviewed  = {};
       state.charStats = {};
+      state.cyStats   = {};
       state.petTickAt = Date.now();
       saveProgress(); applyInventory(); renderStreak(); updateUi();
     });
