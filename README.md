@@ -62,7 +62,8 @@ schedule.json       Source data used to generate game-data.js (not loaded by the
 tzdict.json         Source dictionary used to generate game-data.js (not loaded by the app)
 curriculum-g5a.json 康軒國語五上 lessons 1-14 生字, from the publisher's 生字表
 kid-definitions.json Kid-friendly definitions + English for those 260 characters, plus the 407
-                    earlier (二上–四下) characters the 2026 review covers
+                    earlier (二上–四下) characters the 2026 review covers and the 333 scheduled
+                    only in 2025: all 1000 scheduled characters
 card-images.js      Character -> picture map for the study cards (written by card-art/slice.py)
 chengyu-data.js     成語 for 成語挑戰 / 成語庫 (written by practice-src/build_chengyu.py)
 images/cards/       Study-card pictures, 512px WebP, named by code point (u62d4.webp = 拔)

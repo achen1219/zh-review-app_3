@@ -1583,7 +1583,7 @@
     const fbDb   = firebase.firestore();
   </script>
 
-  <script src="game-data.js?v=735a3a97"></script>
+  <script src="game-data.js?v=17c5ab63"></script>
   <script src="confusable-data.js?v=b7238d01"></script>
   <script src="card-images.js?v=d4128ffd"></script>
   <script src="practice-data.js?v=37948256"></script>
@@ -2303,9 +2303,10 @@
     // The zhuyin web font draws each character with its default reading and has no glyphs for
     // other readings. These lesson characters use a non-default reading (checked by rendering
     // every polyphonic lesson character against its card, 2026-12-12; the 2026 review characters
-    // were checked against the font's zhuyin blocks, 2026-12-13), so they are always drawn
+    // were checked against the font's zhuyin blocks, 2026-12-13, as were the 2025-only review
+    // characters, where only 盛 ㄕㄥˋ is drawn wrong, as ㄔㄥˊ), so they are always drawn
     // in the plain font with the correct zhuyin beside them.
-    const FONT_READING_FIX = { "縱":"ㄗㄨㄥ", "禁":"ㄐㄧㄣ", "彷":"ㄈㄤˇ", "彈":"ㄊㄢˊ", "冠":"ㄍㄨㄢ", "裳":"˙ㄕㄤ" };
+    const FONT_READING_FIX = { "縱":"ㄗㄨㄥ", "禁":"ㄐㄧㄣ", "彷":"ㄈㄤˇ", "彈":"ㄊㄢˊ", "冠":"ㄍㄨㄢ", "裳":"˙ㄕㄤ", "盛":"ㄕㄥˋ" };
 
     // Escape, highlight the target character (plain font: a 多音字 never picks up the font's
     // default reading), and protect FONT_READING_FIX characters elsewhere in zhuyin-font text.
@@ -2457,8 +2458,8 @@
        known to be meant (the lone character, and its listed words such as 縱谷, 不禁), a same-sounding
        character is spoken instead; anywhere else the voice's own reading is kept. */
     // A lone character is spoken in its card reading (the voice would pick another one).
-    // Only 縱/禁 also need swapping inside words; in 彈琴, 皇冠, 彷彿, 衣裳 the word picks the reading.
-    const SPEAK_AS = { "縱":"蹤", "禁":"金", "彈":"談", "冠":"關", "彷":"紡", "裳":"商" };
+    // Only 縱/禁 also need swapping inside words; in 彈琴, 皇冠, 彷彿, 衣裳, 盛開 the word picks the reading.
+    const SPEAK_AS = { "縱":"蹤", "禁":"金", "彈":"談", "冠":"關", "彷":"紡", "裳":"商", "盛":"聖" };
     function speakFix(text) {
       if (SPEAK_AS[text]) return SPEAK_AS[text];
       return text.replace(/[縱禁]/g, (c, i) => {
