@@ -1,7 +1,7 @@
 """Cut ChatGPT / Gemini picture sheets into study-card images and register them in the app.
 
 Put downloaded images in card-art/inbox/ named either
-    sheet-07.png         a grid sheet (layout and characters come from sheets.json)
+    sheet-07.png / 101.jpg  a grid sheet (layout and characters come from sheets.json)
     拔.png / 檳榔.png     a single redo picture for that character (or pair)
 then run
     py card-art/slice.py                 cut, install into images/cards/, rebuild card-images.js
@@ -167,7 +167,7 @@ def main():
             if n in SHEETS:
                 jobs.append((p, 'sheet', n))
     INBOX.mkdir(exist_ok=True)
-    named = lambda p: re.fullmatch(r'sheet[-_ ]?(\d+)', p.stem, re.I) or p.stem in GROUP_OF
+    named = lambda p: re.fullmatch(r'(?:sheet[-_ ]?)?(\d+)', p.stem, re.I) or p.stem in GROUP_OF
     if args.batch:
         loose = sorted((p for p in INBOX.iterdir() if p.suffix.lower() in IMG_EXT and not named(p)),
                        key=lambda p: (p.stat().st_mtime, p.name))
@@ -178,7 +178,7 @@ def main():
     for p in sorted(INBOX.iterdir()):
         if p.suffix.lower() not in IMG_EXT or p in queued:
             continue
-        m = re.fullmatch(r'sheet[-_ ]?(\d+)', p.stem, re.I)
+        m = re.fullmatch(r'(?:sheet[-_ ]?)?(\d+)', p.stem, re.I)
         if m and int(m.group(1)) in SHEETS:
             jobs.append((p, 'sheet', int(m.group(1))))
         elif p.stem in GROUP_OF:
