@@ -1,4 +1,4 @@
-"""Cut ChatGPT picture sheets into study-card images and register them in the app.
+"""Cut ChatGPT / Gemini picture sheets into study-card images and register them in the app.
 
 Put downloaded images in card-art/inbox/ named either
     sheet-07.png         a grid sheet (layout and characters come from sheets.json)
@@ -7,7 +7,8 @@ then run
     py card-art/slice.py                 cut, install into images/cards/, rebuild card-images.js
     py card-art/slice.py --dry           cut and write review contact sheets only (nothing installed)
     py card-art/slice.py --from "C:\\Users\\me\\Downloads" --start 7
-                                         take unnamed 'ChatGPT Image*' files from a folder, oldest first,
+                                         take unnamed 'ChatGPT Image*' / 'Gemini_Generated_Image*' files
+                                         from a folder, oldest first,
                                          as sheets 7, 8, 9 ... (check the contact sheets before trusting it)
     py card-art/slice.py --batch 1       unrenamed images in card-art/inbox (e.g. the downloads of one
                                          "10 sheets in one request" prompt), oldest first, as sheets
@@ -32,7 +33,8 @@ SIZE, QUALITY = 512, 82
 FONT = r'C:\Windows\Fonts\msjhbd.ttc'
 IMG_EXT = {'.png', '.jpg', '.jpeg', '.webp'}
 
-SCENES = json.loads((HERE / 'scenes.json').read_text(encoding='utf-8'))['scenes']
+SCENES = [s for f in ('scenes.json', 'scenes-earlier.json')           # 五上 sheets 1-43, earlier 101+
+          for s in json.loads((HERE / f).read_text(encoding='utf-8'))['scenes']]
 GROUPS = [s['chars'] for s in SCENES]                     # '拔', '檳榔', ...
 GROUP_OF = {c: g for g in GROUPS for c in g}
 SHEETS = {s['sheet']: s for s in json.loads((HERE / 'sheets.json').read_text(encoding='utf-8'))}
@@ -157,7 +159,8 @@ def main():
     jobs = []   # (path, kind, key)
     if args.src:
         files = sorted((p for p in Path(args.src).iterdir()
-                        if p.suffix.lower() in IMG_EXT and p.name.lower().startswith('chatgpt image')),
+                        if p.suffix.lower() in IMG_EXT
+                        and p.name.lower().startswith(('chatgpt image', 'gemini_generated_image'))),
                        key=lambda p: p.stat().st_mtime)
         for i, p in enumerate(files):
             n = args.start + i

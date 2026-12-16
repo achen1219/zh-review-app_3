@@ -148,6 +148,19 @@ looks exactly as before, so pictures can be added a few at a time.
    rebuilds `card-images.js`, and writes labelled contact sheets to `card-art/review/` so
    every picture can be checked against its character before it is pushed.
 
+The 五上 characters (sheets 1–43) were made in ChatGPT. The earlier characters (二上–四下, the
+740 with kid cards) are made in Gemini (Nano Banana 3), going backwards from 四下:
+
+- `card-art/earlier-order.json` is their order (backwards by semester, lesson order inside one)
+  with each character's lesson; `card-art/scenes-earlier.json` holds their scenes, appended a
+  semester at a time in that order. Their sheets start at 101 and never renumber.
+- `build_prompts.py` also writes `card-art/prompts-gemini.html` (online at
+  `/card-art/prompts-gemini.html`): Gemini-worded prompts (3:2, panels named by position),
+  an optional custom-style tag put in front of every copied prompt, and the five
+  `card-art/style-refs/` pictures to build that style from.
+- `slice.py` takes them the same way (`sheet-101.png`, or `--batch 101` / `--from` for
+  Gemini's own `Gemini_Generated_Image…` names).
+
 ## Development
 
 No build step — serve the folder with any static server:

@@ -3811,9 +3811,21 @@ Scene: Little birds chirping on a branch at sunrise, tiny sparkles near their be
     ta.remove();
     return ok;
   }
+  // Optional: a saved Gemini custom style (e.g. @petcards) goes in front of every copied prompt.
+  const tagBox = document.getElementById('styleTag');
+  if (tagBox) {
+    tagBox.value = localStorage.getItem('cardArtStyleTag') || '';
+    tagBox.addEventListener('input', () => localStorage.setItem('cardArtStyleTag', tagBox.value.trim()));
+  }
+  const withTag = t => {
+    let tag = tagBox ? tagBox.value.trim() : '';
+    if (!tag || /\.png$/.test(t)) return t;
+    if (!tag.startsWith('@')) tag = '@' + tag;
+    return `Use my ${tag} style.\n\n` + t;
+  };
   document.addEventListener('click', async e => {
     const b = e.target.closest('button.copy'); if (!b) return;
-    const ok = await copyText(b.dataset.text);
+    const ok = await copyText(withTag(b.dataset.text));
     const old = b.textContent;
     b.classList.toggle('copied', ok);
     b.textContent = ok ? '✓ Copied' : 'Copy blocked: open Show prompt';
