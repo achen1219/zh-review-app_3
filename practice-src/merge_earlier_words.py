@@ -6,9 +6,10 @@ Words: up to two 2-character, one 3-character and one 4-character word (only rea
 none is fine; two 4-character words only when there is no 2-character one). Keep the character out of the
 meaning where you can (the app hides it as ○ in word fill-ins anyway).
 
-Run:  py practice-src/merge_earlier_words.py <batch.txt> [--check]
+Run:  py practice-src/merge_earlier_words.py <batch.txt> [--check]   |   --review (list page only)
+      (also rewrites earlier-words.html, a one-page review list: /practice-src/earlier-words.html)
 """
-import json, sys
+import html, json, sys
 from collections import Counter
 from pathlib import Path
 
@@ -58,6 +59,9 @@ def problems(c, d):
 
 
 def main():
+    if '--review' in sys.argv:
+        write_review(json.loads(OUT.read_text(encoding='utf-8'))['chars'])
+        return
     batch = parse(sys.argv[1])
     bad = {c: p for c, d in batch.items() if (p := problems(c, d))}
     for c, p in bad.items():
@@ -74,6 +78,26 @@ def main():
     body = ',\n'.join(f'    {json.dumps(c, ensure_ascii=False)}: {json.dumps(d, ensure_ascii=False)}' for c, d in data['chars'].items())
     OUT.write_text('{\n  "_about": ' + json.dumps(data['_about'], ensure_ascii=False) + ',\n  "chars": {\n' + body + '\n  }\n}\n', encoding='utf-8')
     print('earlier-words.json:', len(data['chars']), 'characters')
+    write_review(data['chars'])
+
+
+def write_review(chars):
+    esc = html.escape
+    rows = []
+    for i, (c, d) in enumerate(chars.items(), 1):
+        if i % 100 == 1:
+            rows.append(f'<h2>第 {(i - 1) // 100 + 1} 批（{i}–{min(i + 99, len(chars))}）</h2>')
+        words = ''.join(f'<li><b>{esc(w["w"])}</b>：{esc(w["zh"])} <i>{esc(w["en"])}</i></li>' for w in d['words'])
+        rows.append(f'<section><div class="c">{esc(c)}<small>{i}</small></div><div><ul>{words or "<li class=none>（沒有常用語詞）</li>"}</ul>'
+                    f'<p>{esc(d["sentence"])}</p></div></section>')
+    (HERE / 'earlier-words.html').write_text(
+        '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>早期生字：語詞與例句</title><style>body{font:17px/1.6 system-ui,"Noto Sans TC",sans-serif;max-width:900px;margin:auto;padding:16px;color:#1f2937}'
+        'h1{font-size:22px}h2{margin-top:28px;color:#0d9488}section{display:flex;gap:14px;border-top:1px solid #e5e7eb;padding:10px 0}'
+        '.c{font-size:40px;min-width:64px;text-align:center;color:#0f766e}.c small{display:block;font-size:12px;color:#9ca3af}'
+        'ul{margin:0;padding-left:18px}i{color:#2563eb}p{margin:6px 0 0;padding:6px 10px;background:#f0fdfa;border-left:3px solid #0d9488}.none{color:#9ca3af}</style></head>'
+        f'<body><h1>早期生字：語詞與例句（{len(chars)} 字）</h1><p>從 8/15 往回排。語詞以兩個二字詞、一個三字詞、一個四字詞為原則，沒有常用的就不湊。</p>'
+        + ''.join(rows) + '</body></html>\n', encoding='utf-8')
 
 
 if __name__ == '__main__':
