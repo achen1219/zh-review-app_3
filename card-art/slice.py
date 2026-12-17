@@ -35,7 +35,7 @@ IMG_EXT = {'.png', '.jpg', '.jpeg', '.webp'}
 
 SCENES = [s for f in ('scenes.json', 'scenes-earlier.json')           # 五上 sheets 1-43, earlier 101+
           for s in json.loads((HERE / f).read_text(encoding='utf-8'))['scenes']]
-GROUPS = [s['chars'] for s in SCENES]                     # '拔', '檳榔', ...
+GROUPS = list(dict.fromkeys(s['chars'] for s in SCENES))  # '拔', '檳榔', ... (a "redo" scene repeats one)
 GROUP_OF = {c: g for g in GROUPS for c in g}
 SHEETS = {s['sheet']: s for s in json.loads((HERE / 'sheets.json').read_text(encoding='utf-8'))}
 KID = json.loads((REPO / 'kid-definitions.json').read_text(encoding='utf-8'))['cards']

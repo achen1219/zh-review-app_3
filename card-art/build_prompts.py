@@ -333,18 +333,28 @@ def main():
     pos = {x['c']: i for i, x in enumerate(order)}
     lesson_e = {x['c']: x['lesson'] for x in order}
     edata = json.loads((HERE / 'scenes-earlier.json').read_text(encoding='utf-8'))['scenes']
-    ecov = [c for item in edata for c in item['chars']]
+    # "redo": true = a new picture for a character that already has one, riding along on a new sheet
+    # (its new picture replaces the old one when that sheet is sliced). It is not a new character.
+    ecov = [c for item in edata if not item.get('redo') for c in item['chars']]
     bad = [c for c in ecov if c not in pos or c not in kid]
     edup = sorted({c for c in ecov if ecov.count(c) > 1})
     assert not (bad or edup), f"not earlier chars={bad} dup={edup}"
+    seen, bad_redo = set(), []
+    for item in edata:
+        if item.get('redo') and item['chars'] not in seen:
+            bad_redo.append(item['chars'])
+        seen.add(item['chars'])
+    assert not bad_redo, f"redo for a picture that has no earlier scene: {bad_redo}"
+    nredo = sum(1 for item in edata if item.get('redo'))
     assert not set(ecov) & set(flat), "an earlier scene covers a 五上 character"
     assert ecov == [x['c'] for x in order][:len(ecov)], "earlier scenes must follow earlier-order.json, no gaps"
     complete = len(ecov) == len(order)
     esheets = make_sheets(edata, EARLIER_FIRST_SHEET, allow_tail=complete)
     for s in esheets:
         s['prompt'] = gemini_sheet_prompt(s['scenes'])
-    in_sheets = sum(len(p) for s in esheets for p in s['panels'])
-    print(f"earlier: {len(edata)} pictures for {len(ecov)} of {len(order)} characters; "
+    in_sheets = sum(len(it['chars']) for it in edata[:sum(len(s['panels']) for s in esheets)]
+                    if not it.get('redo'))
+    print(f"earlier: {len(edata) - nredo} pictures (+{nredo} redo) for {len(ecov)} of {len(order)} characters; "
           f"sheets {EARLIER_FIRST_SHEET}-{EARLIER_FIRST_SHEET + len(esheets) - 1}"
           + ("" if complete else f" ({len(ecov) - in_sheets} characters wait for the next sheet)"))
 
@@ -385,13 +395,13 @@ def main():
             sems.append([sem, 0])
         sems[-1][1] += 1
     sem_text = "、".join(f"{s} {n}" for s, n in sems)
-    pairs = "、".join(item['chars'] for item in edata if len(item['chars']) > 1) or "none yet"
+    pairs = "、".join(item['chars'] for item in edata if len(item['chars']) > 1 and not item.get('redo')) or "none yet"
     refs = "".join(f'<a href="style-refs/style-{i}.jpg" download><img src="style-refs/style-{i}.jpg" alt="" '
                    f'style="width:72px;height:72px;border-radius:10px;margin:4px 4px 0 0;vertical-align:middle"></a>'
                    for i in range(1, 6))
     eintro = f'''  <h1>🍌 生字卡插圖 · earlier characters (Gemini)</h1>
   <p class="lead">Pictures for the characters she learned before 五上, going backwards: {sem_text} so far
-  ({len(edata)} pictures for {len(ecov)} of the {len(order)} earlier characters; more semesters get added here).
+  ({len(edata) - nredo} pictures for {len(ecov)} of the {len(order)} earlier characters{f", plus {nredo} redo" if nredo else ""}; more semesters get added here).
   Made in Gemini with Nano Banana 3, six per sheet. Pairs that only exist together share one picture ({pairs}).</p>
   <div class="steps">
     <b>One time: make a custom style</b> so every sheet matches the 五上 pictures.<br>
@@ -418,7 +428,7 @@ def main():
     Claude which sheets they are; Claude checks every panel before anything goes live.
   </div>'''
     ebatches = [(esheets[i:i + 10], gemini_batch_prompt(esheets[i:i + 10])) for i in range(0, len(esheets), 10)]
-    esingles = [(item['chars'], gemini_single_prompt(item['scene'])) for item in edata]
+    esingles = [(item['chars'], gemini_single_prompt(item['scene'])) for item in edata if not item.get('redo')]
     (HERE / 'prompts-gemini.html').write_text(page(
         "生字卡插圖 · Gemini prompts (earlier characters)", eintro, ebatch_intro, esheets, ebatches, esingles,
         lesson_e, kid), encoding='utf-8')
