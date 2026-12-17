@@ -8,6 +8,7 @@ Sources
   sentence   康軒《國語5上各課生字詞語解釋》 例句 (everyday example sentences)
   senses     康軒《國語5上生字解釋》 (the character's meanings, with part of speech)
   look-alikes / other readings   康軒《國語5上字音字形》 via practice-src/ziyin.json (proof-read)
+  earlier chars  practice-src/earlier-words.json (kid words + English + sentence, written in batches)
 
 Run:  py practice-src/build_practice.py         (writes ../practice-data.js and a coverage report)
 """
@@ -224,6 +225,24 @@ def main():
                     report['multi-reading'] += 1
                 break
             chars[c] = d
+
+    # Earlier characters (二上–四下, reviewed before 五上): hand-written kid words with English and an
+    # everyday sentence from earlier-words.json (merge_earlier_words.py). No lesson number, so their
+    # cards keep the plain title; the quiz uses the words and sentence like a lesson character's.
+    early = json.loads((HERE / 'earlier-words.json').read_text(encoding='utf-8'))['chars']
+    for c, e in early.items():
+        if c in chars:                  # a 五上 character: keep her words, borrow the sentence if it has none
+            if e['sentence'] and not chars[c].get('sentences'):
+                chars[c]['sentences'], chars[c]['sentenceSource'] = [e['sentence']], '字卡例句'
+            continue
+        d = {}
+        if e['words']:
+            d['words'] = [{'w': w['w'], 'zh': w['zh'], 'en': w['en'], 'src': '字卡語詞', 'q': quiz_gloss(w['zh'])}
+                          for w in e['words']]
+        if e['sentence']:
+            d['sentences'], d['sentenceSource'] = [e['sentence']], '字卡例句'
+        chars[c] = d
+    report['earlier chars'] = sum(1 for c in early if c not in LESSON_OF)
 
     # games: groups and multi-reading characters by lesson (all members, not only lesson chars)
     # keep single-member groups too: they carry multi-reading characters (縱, 禁, 稱 …) for 讀音對決;
