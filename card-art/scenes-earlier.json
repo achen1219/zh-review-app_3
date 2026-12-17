@@ -735,6 +735,8 @@
     {"chars": "荷", "scene": "Kids holding giant round lotus leaves over their heads like umbrellas in the rain beside a lotus pond."},
     {"chars": "闆", "scene": "A cheerful shop owner at a breakfast stall flipping egg pancakes and greeting customers."},
     {"chars": "葡萄", "scene": "Bunches of purple and green grapes hanging from a vine."},
-    {"chars": "丑", "scene": "A circus clown with a red nose and a rainbow wig making balloon animals for kids."}
+    {"chars": "丑", "scene": "A circus clown with a red nose and a rainbow wig making balloon animals for kids."},
+    {"chars": "終", "scene": "A little snail at the very end of a long, winding garden path, raising its tiny feelers and cheering because it finally made it, its shiny trail stretching all the way back along the path to where it started, far away.", "redo": true, "new_sheet": true},
+    {"chars": "反", "scene": "A long line of penguins all waddling to the right across the snow, and one little penguin in the middle of the line facing and waddling the opposite way, to the left, nose to nose with the penguin behind it, both looking surprised.", "redo": true}
   ]
 }

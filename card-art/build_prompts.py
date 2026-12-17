@@ -97,6 +97,9 @@ GRID_G = ("ONE landscape image in a 3:2 aspect ratio, laid out as a 3 × 2 grid:
 def gemini_layout(n):
     if n == 6:
         return GRID_G, POS_GRID
+    if n == 2:   # 16:9 keeps two panels close to square, so little is lost when they are cropped
+        return ("ONE wide landscape image in a 16:9 aspect ratio with only 2 equal, nearly square panels side by "
+                "side, separated by a thin plain white gutter.", ["Left", "Right"])
     return (f"ONE landscape image in a 3:2 aspect ratio with only {n} equal panels side by side in a single "
             "row, separated by thin plain white gutters.", POS_ROW[:n - 1] + POS_ROW[-1:])
 
@@ -142,11 +145,16 @@ def gemini_single_prompt(scene):
 # ---------- shared ----------
 def make_sheets(items, first, allow_tail=True):
     """Six pictures per sheet. A short tail becomes one single-row sheet, unless more pictures are
-    still to come (then it waits, so sheet numbers never change as scenes are added)."""
-    sheets = []
-    for i in range(0, len(items), 6):
-        chunk = items[i:i + 6]
-        if len(chunk) < 6 and not allow_tail:
+    still to come (then it waits, so sheet numbers never change as scenes are added).
+    An item with "new_sheet": true starts a fresh sheet, so scenes added after a finished short
+    sheet don't change it."""
+    sheets, chunks = [], []
+    for item in items:
+        if not chunks or item.get('new_sheet') or len(chunks[-1]) == 6:
+            chunks.append([])
+        chunks[-1].append(item)
+    for k, chunk in enumerate(chunks):
+        if len(chunk) < 6 and not allow_tail and k == len(chunks) - 1:
             break
         cols, rows = (3, 2) if len(chunk) == 6 else (len(chunk), 1)
         sheets.append({"sheet": first + len(sheets), "cols": cols, "rows": rows,
