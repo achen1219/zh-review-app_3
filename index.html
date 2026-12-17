@@ -329,6 +329,8 @@
     .say-btn:hover { background: #f0fdfa; }
     .no-speech .speak-btn, .no-speech .say-btn, .no-speech [data-challenge="listen"] { display: none !important; }
     .listen-prompt { display: grid; place-items: center; }
+    .pic-prompt { display: grid; place-items: center; }
+    .pic-prompt .study-art { width: min(280px, 68vw); }
     .listen-btn {
       font-size: 3rem; width: 112px; height: 112px; border-radius: 50%; border: 0; cursor: pointer;
       background: linear-gradient(135deg, #a78bfa, #2dd4bf); color: #fff; box-shadow: var(--shadow-sm);
@@ -1280,6 +1282,7 @@
           <button class="challenge-tab" data-challenge="heteronym">🔊 讀音對決</button>
           <button class="challenge-tab" data-challenge="confusable">🔍 字形捉迷藏</button>
           <button class="challenge-tab" data-challenge="listen">🎧 聽音選詞</button>
+          <button class="challenge-tab" data-challenge="picture">🖼️ 用圖片猜字</button>
           <button class="challenge-tab" data-challenge="chengyu">🏮 成語挑戰</button>
         </div>
         <div id="cyScopeRow" class="cy-scope cy-chips" aria-label="成語挑戰的範圍" hidden></div>
@@ -2757,6 +2760,51 @@
       showCharMeaning();
     }
 
+    // 🖼️ 用圖片猜字 (a 中文挑戰 game): look at a study-card picture, tap its character. Pictures come from her
+    // learned characters, dealt from a shuffled deck so none repeats until all have been seen. One wrong choice
+    // is a 形近字 she has learned (or else a learned character with the same 部首), so she has to know the
+    // character, not just guess the idea.
+    // Characters whose meaning overlaps the answer's are never offered (蛇/蟒; 檳/榔 share one picture).
+    // First miss: the 注音 as a hint for the half-coin try. Second miss: the character's card, like the other games.
+    const picFile = c => (CARD_ART[c] || "").split("?")[0];
+    function picOverlap(a, b) {
+      if (picFile(a) === picFile(b)) return true;
+      const ea = entryFor(a) || {}, eb = entryFor(b) || {};
+      if ((ea.definition || "").includes(b) || (eb.definition || "").includes(a)) return true;
+      return wordsOf({ char:a, ...ea }).some(x => x.w.includes(b)) || wordsOf({ char:b, ...eb }).some(x => x.w.includes(a));
+    }
+    function nextPictureQuestion() {
+      const pool = state.words.filter(w => CARD_ART[w.char]);
+      if (pool.length < 4) return showCharMeaning();
+      const byChar = new Map(pool.map(w => [w.char, w]));
+      let item = null;
+      for (let i = 0; i < 2 && !item; i++) {
+        if (!state.picDeck || !state.picDeck.length) state.picDeck = sample([...byChar.keys()], byChar.size);
+        while (state.picDeck.length && !item) item = byChar.get(state.picDeck.pop()) || null;
+      }
+      if (!item) return showCharMeaning();
+      const ch = item.char;
+      const learned = new Set(state.words.map(w => w.char));
+      const fair = c => c !== ch && learned.has(c) && DATA.entries[c] && !picOverlap(ch, c);
+      let look = sample(lookalikesFor(ch).map(x => x.char).filter(fair), 1);
+      if (!look.length && item.radical)
+        look = sample(state.words.filter(w => w.radical === item.radical).map(w => w.char), 12).filter(fair).slice(0, 1);
+      const rest = sample([...byChar.keys()].filter(c => c !== ch && !look.includes(c)), 16)
+        .filter(c => !picOverlap(ch, c)).slice(0, 3 - look.length);
+      if (look.length + rest.length < 3) return showCharMeaning();
+      const meaning = (item.definition || "").split(/[（；。]/)[0];
+      state.mode = "picture";
+      state.current = { type:"picture", answer:ch, answerChar:ch, hint:meaning, misses:0,
+        explain:`${ch}（${item.bopomofo}）：${meaning}。`,
+        onMiss: () => { el.promptExtra.textContent = `提示：念「${item.bopomofo}」`; } };
+      el.promptLabel.textContent = "看圖片，這是哪一個字？";
+      el.prompt.className = "pic-prompt";
+      el.prompt.innerHTML = `<figure class="study-art"><img src="${esc(CARD_ART[ch])}" alt="猜猜看，這是哪一個字？"></figure>`;
+      el.promptExtra.textContent = "";
+      el.answers.classList.add("chars");
+      renderAnswers(sample([ch, ...look, ...rest], 4), x => x, x => x === ch);
+    }
+
     /* ── 成語: 🏮 成語挑戰 (a 中文挑戰 game) and the 📜 成語庫 library ──────────────────────
        chengyu-data.js (practice-src/build_chengyu.py) holds every 成語 from her 康軒 lessons,
        三上 to 五上: meaning, example sentences, 注音 (教育百科), the lessons it came up in.
@@ -3593,6 +3641,7 @@
       if (state.challengeMode && state.challengeType === "heteronym")  return showHeteronymReading();
       if (state.challengeMode && state.challengeType === "confusable") return showConfusableBlank();
       if (state.challengeMode && state.challengeType === "listen")     return nextListenChallenge();
+      if (state.challengeMode && state.challengeType === "picture")    return nextPictureQuestion();
       if (state.challengeMode && state.challengeType === "chengyu")    return nextChengyuQuestion();
       renderCyScope();
       // Daily practice + 快問快答: dealt from the question deck (no repeats, harder kinds first).
