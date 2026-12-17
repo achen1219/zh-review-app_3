@@ -157,6 +157,17 @@ def quiz_gloss(zh):
     return g + '。'
 
 
+def chengyu_gloss(m):
+    """Quiz meaning for a 成語 from her file: the figurative sense (after 比喻) if it has one, else the
+    first sentence; '' when it is too long for a choice."""
+    g = re.sub(r'[⑴-⒇]', '', m)
+    if '比喻' in g:
+        g = g.split('比喻')[-1]
+    g = g.split('。')[0].strip('，、；：:「」 ')
+    g = re.sub(r'^(指|形容|也)', '', g) if len(g) > 24 else g
+    return g + '。' if 2 <= len(g) <= 24 else ''
+
+
 def main():
     ciyu, senses = parse_ciyu(), parse_senses()
     tables = {}
@@ -237,8 +248,10 @@ def main():
             continue
         d = {}
         if e['words']:
-            d['words'] = [{'w': w['w'], 'zh': w['zh'], 'en': w['en'], 'src': '字卡語詞', 'q': quiz_gloss(w['zh'])}
-                          for w in e['words']]
+            d['words'] = [{'w': w['w'], 'zh': w['zh'], 'en': w['en'], 'src': '成語' if 'cy' in w else '字卡語詞',
+                           'q': chengyu_gloss(w['zh']) if 'cy' in w else quiz_gloss(w['zh'])} for w in e['words']]
+        if e.get('readings'):                      # 多音字: every 國語小字典 reading, card's first
+            d['readings'] = e['readings']
         if e['sentence']:
             d['sentences'], d['sentenceSource'] = [e['sentence']], '字卡例句'
         chars[c] = d
